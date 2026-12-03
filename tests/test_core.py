@@ -93,8 +93,8 @@ class FakeBackend:
         return _Resp()
 
 
-def _client():
-    return LexiumClient("fake", backend=FakeBackend())
+def _client(**kwargs):
+    return LexiumClient(FakeBackend(), **kwargs)
 
 
 def test_client_read_write_verified():
@@ -111,8 +111,59 @@ def test_client_refuses_unverified_and_readonly():
     with pytest.raises(LexiumError, match="schreibgeschützt"):
         c.write(Parameter("x", 1, "uint16", verified=True), 1)
     c.write(Parameter("x", 1, "uint16", access="rw"), 7, allow_unverified=True)
-    assert c.read_registers(1, 1) == [7]
+    assert c.read_registers(1, 2) == [0, 7]
 
 
 def test_unit_keyword_detected():
     assert _client()._unit_kw == "slave"
+
+
+# --- 32-bit-Zugriff (LXM32U) -------------------------------------------
+
+def test_wide_decode_uses_low_word():
+    p = Parameter("s", 0, "uint16")
+    assert p.wire_count(True) == 2 and p.wire_count(False) == 1
+    assert p.decode([0x0000, 0x6018]) == 0x6018
+    assert p.decode([0x6018, 0x0000], high_word_first=False) == 0x6018
+
+
+def test_wide_signed_16bit():
+    p = Parameter("i", 0, "int16")
+    assert p.encode(-2, wide=True) == [0xFFFF, 0xFFFE]
+    assert p.decode([0xFFFF, 0xFFFE]) == -2
+    assert p.decode([0x0000, 0xFFFE]) == -2
+
+
+def test_client_wide_reads_two_registers():
+    backend = FakeBackend()
+    backend.memory = {6916: 0x0000, 6917: 0x6018}
+    c = LexiumClient(backend)
+    assert c.read(Parameter("DCOMstatus", 6916, "uint16")) == 0x6018
+    narrow = LexiumClient(backend, wide_access=False)
+    assert narrow.read(Parameter("x", 6917, "uint16")) == 0x6018
+
+
+def test_client_wide_write_uint16():
+    c = _client()
+    c.write(Parameter("x", 10, "uint16", access="rw", verified=True), 0x1234)
+    assert c.read_registers(10, 2) == [0x0000, 0x1234]
+
+
+def test_timeout_becomes_lexium_error():
+    class Silent(FakeBackend):
+        def read_holding_registers(self, address, count=1, slave=1):
+            raise TimeoutError("no response")
+
+    with pytest.raises(LexiumError, match="Keine Antwort"):
+        LexiumClient(Silent()).read_registers(0, 2)
+
+
+def test_exception_response_is_described():
+    class Refusing(FakeBackend):
+        def read_holding_registers(self, address, count=1, slave=1):
+            r = _Resp(error=True)
+            r.exception_code = 3
+            return r
+
+    with pytest.raises(LexiumError, match="Ausnahme 3"):
+        LexiumClient(Refusing()).read_registers(0, 1)

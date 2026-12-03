@@ -13,8 +13,13 @@
 #   unit     Einheit für die Anzeige
 #   access   "r" (nur lesen) oder "rw"
 #   verified true, sobald gegen das Handbuch geprüft
+#   display  "dec" (Standard) oder "hex" für die Anzeige
+#
+# LXM32U: Jeder Parameter wird als 32 bit (2 Register, High-Word zuerst)
+# gelesen, auch 16-bit-Typen (Zugriff mit 1 Register → Modbus-Ausnahme 3).
 
 [parameters.DCOMcontrol]
+display = "hex"
 address = 6914
 type = "uint16"
 scale = 1
@@ -24,6 +29,7 @@ description = "DS402 Steuerwort (Controlword)"
 verified = false
 
 [parameters.DCOMstatus]
+display = "hex"
 address = 6916
 type = "uint16"
 scale = 1
@@ -33,6 +39,7 @@ description = "DS402 Statuswort (Statusword)"
 verified = false
 
 [parameters._LastError]
+display = "hex"
 address = 7178
 type = "uint16"
 scale = 1

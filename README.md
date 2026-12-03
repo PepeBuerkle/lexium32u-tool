@@ -1,11 +1,12 @@
 # Lexium 32U Tool
 
-Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantriebe über **Modbus TCP**.
+Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantriebe über **USB-C (Modbus RTU)** oder **Netzwerk (Modbus TCP)**.
 
 ## Funktionen
 
 | Befehl    | Zweck |
 |-----------|-------|
+| `ports`   | serielle/USB-Ports auflisten, Lexium wird markiert |
 | `params`  | bekannte Parameter auflisten (inkl. Prüfstatus) |
 | `read`    | einen oder mehrere Parameter lesen |
 | `write`   | Parameter schreiben (nur geprüfte, beschreibbare Parameter) |
@@ -22,15 +23,32 @@ python3 -m venv .venv
 
 ## Beispiele
 
+### Über USB-C (LXM32U)
+
+Der LXM32U meldet sich am Mac als virtueller serieller Port (`/dev/cu.usbmodem…`), ohne Treiber.
+
 ```bash
-.venv/bin/lexium32u params
-.venv/bin/lexium32u status --host 192.168.0.10
-.venv/bin/lexium32u read --host 192.168.0.10 _p_act _v_act _I_act
-.venv/bin/lexium32u monitor --host 192.168.0.10 _v_act _I_act --interval 0.5 --csv log.csv
-.venv/bin/lexium32u raw --host 192.168.0.10 6916 2
+.venv/bin/lexium32u ports
+.venv/bin/lexium32u status --serial /dev/cu.usbmodem00000000011
+.venv/bin/lexium32u read --serial /dev/cu.usbmodem00000000011 _p_act _v_act _UDC_act
+.venv/bin/lexium32u monitor --serial /dev/cu.usbmodem00000000011 _v_act _I_act --interval 0.5 --csv log.csv
 ```
 
-Verbindungsoptionen: `--port` (502), `--unit` (Modbus Unit-ID, Standard 1), `--timeout`, `--low-word-first` (Wortreihenfolge bei 32-bit-Werten).
+Getestete Einstellungen (Standard): 19200 Baud, 8E1, Unit-ID 1. Änderbar mit `--baud`, `--parity`, `--stopbits`, `--unit`.
+
+### Über Netzwerk (Modbus TCP)
+
+```bash
+.venv/bin/lexium32u status --host 192.168.0.10
+.venv/bin/lexium32u raw --host 192.168.0.10 6916
+```
+
+Weitere Optionen: `--port` (502), `--timeout`, `--low-word-first` (Wortreihenfolge bei 32-bit-Werten).
+
+### 32-bit-Zugriff
+
+Der LXM32U lässt Parameter nur als 32 bit (2 Register, High-Word zuerst) lesen; ein Zugriff mit 1 Register ergibt Modbus-Ausnahme 3.
+Das Tool überträgt deshalb jeden Parameter als 2 Register, auch 16-bit-Typen. Mit `--narrow` wird das für andere Geräte abgeschaltet.
 
 ## ⚠️ Parameteradressen prüfen
 
@@ -45,7 +63,7 @@ Eine eigene Liste lässt sich mit `--params-file meine_parameter.toml` laden.
 ```
 src/lexium32u_tool/
   cli.py          Kommandozeile
-  connection.py   Modbus-TCP-Client (pymodbus)
+  connection.py   Modbus-Client TCP/RTU (pymodbus)
   parameters.py   Parameterdefinitionen, Register ↔ Wert
   ds402.py        Auswertung des DS402-Statusworts
   data/parameters.toml

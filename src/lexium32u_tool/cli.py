@@ -21,17 +21,28 @@ def _build_parser() -> argparse.ArgumentParser:
     p.add_argument("--params-file", type=Path, help="eigene Parameterliste (TOML)")
 
     conn = argparse.ArgumentParser(add_help=False)
-    conn.add_argument("--host", required=True, help="IP-Adresse des Antriebs")
-    conn.add_argument("--port", type=int, default=502)
+    target = conn.add_mutually_exclusive_group(required=True)
+    target.add_argument("--serial", metavar="PORT", help="serieller/USB-Port, z. B. /dev/cu.usbmodem…")
+    target.add_argument("--host", help="IP-Adresse des Antriebs (Modbus TCP)")
+    conn.add_argument("--port", type=int, default=502, help="TCP-Port (Standard: 502)")
+    conn.add_argument("--baud", type=int, default=19200, help="Baudrate seriell (Standard: 19200)")
+    conn.add_argument("--parity", choices=["E", "N", "O"], default="E", help="Parität (Standard: E)")
+    conn.add_argument("--stopbits", type=int, choices=[1, 2], default=1)
     conn.add_argument("--unit", type=int, default=1, help="Modbus Unit-ID (Standard: 1)")
-    conn.add_argument("--timeout", type=float, default=3.0)
+    conn.add_argument("--timeout", type=float, default=None, help="Sekunden (TCP 3, seriell 1)")
     conn.add_argument(
         "--low-word-first", action="store_true", help="32-bit-Werte mit Low-Word zuerst"
+    )
+    conn.add_argument(
+        "--narrow",
+        action="store_true",
+        help="16-bit-Parameter als 1 Register übertragen (Standard: immer 2 Register)",
     )
 
     sub = p.add_subparsers(dest="command", required=True)
 
     sub.add_parser("params", help="bekannte Parameter auflisten")
+    sub.add_parser("ports", help="serielle/USB-Ports auflisten")
 
     r = sub.add_parser("read", parents=[conn], help="Parameter lesen")
     r.add_argument("names", nargs="+", metavar="PARAM")
@@ -43,7 +54,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     raw = sub.add_parser("raw", parents=[conn], help="Holding-Register direkt lesen")
     raw.add_argument("address", type=int)
-    raw.add_argument("count", type=int, nargs="?", default=1)
+    raw.add_argument("count", type=int, nargs="?", default=2)
 
     sub.add_parser("status", parents=[conn], help="Antriebszustand (DS402) und letzten Fehler anzeigen")
 
@@ -62,18 +73,41 @@ def _lookup(params: dict[str, Parameter], name: str) -> Parameter:
 
 
 def _format(param: Parameter, value: float | int) -> str:
-    text = f"{value:g}" if isinstance(value, float) else str(value)
+    if param.display == "hex" and isinstance(value, int):
+        text = f"0x{value & ((1 << (16 * param.register_count)) - 1):0{4 * param.register_count}X}"
+    else:
+        text = f"{value:g}" if isinstance(value, float) else str(value)
     return f"{text} {param.unit}".rstrip()
 
 
 def _client(args: argparse.Namespace) -> LexiumClient:
-    return LexiumClient(
-        args.host,
-        port=args.port,
+    common = dict(
         unit_id=args.unit,
-        timeout=args.timeout,
         high_word_first=not args.low_word_first,
+        wide_access=not args.narrow,
     )
+    if args.serial:
+        return LexiumClient.rtu(
+            args.serial,
+            baudrate=args.baud,
+            parity=args.parity,
+            stopbits=args.stopbits,
+            timeout=args.timeout or 1.0,
+            **common,
+        )
+    return LexiumClient.tcp(args.host, port=args.port, timeout=args.timeout or 3.0, **common)
+
+
+def cmd_ports(_params, _args) -> None:
+    from serial.tools import list_ports
+
+    ports = sorted(list_ports.comports(), key=lambda p: p.device)
+    if not ports:
+        print("Keine seriellen Ports gefunden.")
+    for port in ports:
+        usb = f"  USB {port.vid:04x}:{port.pid:04x}" if port.vid is not None else ""
+        hint = "  ← Lexium" if "lexium" in (port.product or "").lower() else ""
+        print(f"{port.device:<36} {port.manufacturer or ''} {port.product or ''}{usb}{hint}")
 
 
 def cmd_params(params: dict[str, Parameter], _args) -> None:
@@ -143,6 +177,7 @@ def cmd_monitor(params, args) -> None:
 
 COMMANDS = {
     "params": cmd_params,
+    "ports": cmd_ports,
     "read": cmd_read,
     "write": cmd_write,
     "raw": cmd_raw,

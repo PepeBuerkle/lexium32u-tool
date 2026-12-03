@@ -5,11 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lexium32u-tool"
 version = "0.1.0"
-description = "Kommunikations- und Diagnosetool für Schneider Electric Lexium 32 Servoantriebe (Modbus TCP)"
+description = "Kommunikations- und Diagnosetool für Schneider Electric Lexium 32 Servoantriebe (Modbus TCP/RTU)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "pymodbus>=3.6",
+    "pymodbus[serial]>=3.7",
 ]
 
 [project.optional-dependencies]

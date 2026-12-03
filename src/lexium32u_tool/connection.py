@@ -1,4 +1,4 @@
-"""Modbus-TCP-Verbindung zum Lexium 32."""
+"""Modbus-Verbindung zum Lexium 32: TCP (Netzwerk) oder RTU (seriell/USB)."""
 
 from __future__ import annotations
 
@@ -20,30 +20,65 @@ class ModbusBackend(Protocol):
 
 
 class LexiumClient:
-    """Liest und schreibt Lexium-Parameter über Modbus TCP.
+    """Liest und schreibt Lexium-Parameter über ein pymodbus-Backend.
 
-    `backend` kann für Tests durch einen Fake ersetzt werden.
+    Erzeugen über `LexiumClient.tcp(...)` oder `LexiumClient.rtu(...)`;
+    für Tests kann ein Fake-Backend direkt übergeben werden.
+
+    wide_access: Jeder Parameter wird als 32 bit (2 Register) übertragen,
+    auch 16-bit-Typen. Der LXM32U antwortet auf 1-Register-Zugriffe mit
+    Modbus-Ausnahme 3.
     """
 
     def __init__(
         self,
-        host: str,
-        port: int = 502,
+        backend: ModbusBackend,
         unit_id: int = 1,
-        timeout: float = 3.0,
         *,
+        name: str = "Antrieb",
         high_word_first: bool = True,
-        backend: ModbusBackend | None = None,
+        wide_access: bool = True,
     ) -> None:
-        if backend is None:
-            from pymodbus.client import ModbusTcpClient
-
-            backend = ModbusTcpClient(host, port=port, timeout=timeout)
         self._client = backend
-        self.host = host
+        self.name = name
         self.unit_id = unit_id
         self.high_word_first = high_word_first
+        self.wide_access = wide_access
         self._unit_kw = _unit_keyword(backend)
+
+    @classmethod
+    def tcp(
+        cls, host: str, port: int = 502, unit_id: int = 1, timeout: float = 3.0, **kwargs
+    ) -> "LexiumClient":
+        from pymodbus.client import ModbusTcpClient
+
+        backend = ModbusTcpClient(host, port=port, timeout=timeout)
+        return cls(backend, unit_id, name=f"{host}:{port}", **kwargs)
+
+    @classmethod
+    def rtu(
+        cls,
+        port: str,
+        baudrate: int = 19200,
+        parity: str = "E",
+        stopbits: int = 1,
+        unit_id: int = 1,
+        timeout: float = 1.0,
+        **kwargs,
+    ) -> "LexiumClient":
+        from pymodbus import FramerType
+        from pymodbus.client import ModbusSerialClient
+
+        backend = ModbusSerialClient(
+            port,
+            framer=FramerType.RTU,
+            baudrate=baudrate,
+            parity=parity,
+            stopbits=stopbits,
+            bytesize=8,
+            timeout=timeout,
+        )
+        return cls(backend, unit_id, name=f"{port} ({baudrate} 8{parity}{stopbits})", **kwargs)
 
     def __enter__(self) -> "LexiumClient":
         self.connect()
@@ -54,26 +89,33 @@ class LexiumClient:
 
     def connect(self) -> None:
         if not self._client.connect():
-            raise LexiumError(f"Keine Verbindung zu {self.host}")
+            raise LexiumError(f"Keine Verbindung zu {self.name}")
 
     def close(self) -> None:
         self._client.close()
 
     def read_registers(self, address: int, count: int) -> list[int]:
-        rr = self._client.read_holding_registers(
-            address, count=count, **{self._unit_kw: self.unit_id}
-        )
+        try:
+            rr = self._client.read_holding_registers(
+                address, count=count, **{self._unit_kw: self.unit_id}
+            )
+        except Exception as exc:  # pymodbus meldet Timeouts als Exception
+            raise LexiumError(f"Keine Antwort von {self.name} (Adresse {address}): {exc}") from exc
         if rr.isError():
-            raise LexiumError(f"Lesefehler an Adresse {address}: {rr}")
+            raise LexiumError(f"Lesefehler an Adresse {address}: {_describe(rr)}")
         return list(rr.registers)
 
     def write_registers(self, address: int, values: list[int]) -> None:
-        rr = self._client.write_registers(address, values, **{self._unit_kw: self.unit_id})
+        try:
+            rr = self._client.write_registers(address, values, **{self._unit_kw: self.unit_id})
+        except Exception as exc:
+            raise LexiumError(f"Keine Antwort von {self.name} (Adresse {address}): {exc}") from exc
         if rr.isError():
-            raise LexiumError(f"Schreibfehler an Adresse {address}: {rr}")
+            raise LexiumError(f"Schreibfehler an Adresse {address}: {_describe(rr)}")
 
     def read(self, param: Parameter) -> float | int:
-        regs = self.read_registers(param.address, param.register_count)
+        count = param.wire_count(self.wide_access)
+        regs = self.read_registers(param.address, count)
         return param.decode(regs, high_word_first=self.high_word_first)
 
     def write(self, param: Parameter, value: float, *, allow_unverified: bool = False) -> None:
@@ -84,7 +126,24 @@ class LexiumClient:
                 f"{param.name}: Adresse ist nicht als geprüft markiert (verified = false). "
                 "Bitte gegen das Handbuch prüfen oder --allow-unverified verwenden."
             )
-        self.write_registers(param.address, param.encode(value, high_word_first=self.high_word_first))
+        words = param.encode(value, high_word_first=self.high_word_first, wide=self.wide_access)
+        self.write_registers(param.address, words)
+
+
+_EXCEPTIONS = {
+    1: "Funktion nicht unterstützt",
+    2: "ungültige Adresse",
+    3: "ungültiger Wert/Registeranzahl",
+    4: "Gerätefehler",
+    6: "Gerät beschäftigt",
+}
+
+
+def _describe(response: object) -> str:
+    code = getattr(response, "exception_code", None)
+    if code is None:
+        return str(response)
+    return f"Modbus-Ausnahme {code} ({_EXCEPTIONS.get(code, 'unbekannt')})"
 
 
 def _unit_keyword(backend: object) -> str:
