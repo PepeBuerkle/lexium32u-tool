@@ -59,6 +59,16 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("status", parents=[conn], help="Antriebszustand (DS402) und letzten Fehler anzeigen")
 
+    web = sub.add_parser("web", help="Browser-Oberfläche starten")
+    web.add_argument("--port", type=int, default=8032, help="lokaler Port (Standard: 8032)")
+    web.add_argument("--no-browser", action="store_true", help="Browser nicht automatisch öffnen")
+    web.add_argument("--interval", type=float, default=0.5, help="Abfrageintervall in Sekunden")
+    web.add_argument(
+        "--enable-control",
+        action="store_true",
+        help="Steuerfunktionen (Fault Reset, Endstufe ein/aus, Quick Stop) freigeben",
+    )
+
     m = sub.add_parser("monitor", parents=[conn], help="Parameter zyklisch lesen")
     m.add_argument("names", nargs="+", metavar="PARAM")
     m.add_argument("--interval", type=float, default=1.0, help="Sekunden zwischen Messungen")
@@ -176,6 +186,14 @@ def cmd_monitor(params, args) -> None:
             fh.close()
 
 
+def cmd_web(params, args) -> None:
+    from lexium32u_tool.service import DriveService
+    from lexium32u_tool.web import serve
+
+    service = DriveService(params, poll_interval=args.interval, control_enabled=args.enable_control)
+    serve(service, port=args.port, open_browser=not args.no_browser)
+
+
 COMMANDS = {
     "params": cmd_params,
     "ports": cmd_ports,
@@ -184,6 +202,7 @@ COMMANDS = {
     "raw": cmd_raw,
     "status": cmd_status,
     "monitor": cmd_monitor,
+    "web": cmd_web,
 }
 
 

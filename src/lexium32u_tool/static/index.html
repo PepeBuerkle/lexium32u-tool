@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lexium 32U Tool</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --panel: #ffffff; --ink: #1d2330; --muted: #667085; --line: #e3e6eb;
+    --accent: #1f7a4d; --accent-ink: #ffffff; --warn: #b54708; --warn-bg: #fff4e5;
+    --bad: #b42318; --bad-bg: #fdecea; --ok: #1f7a4d; --ok-bg: #e7f5ee; --chip: #eef1f5;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b; --panel: #1b2029; --ink: #e8eaee; --muted: #98a2b3; --line: #2b313c;
+      --accent: #3ba776; --warn: #f5a524; --warn-bg: #3a2a0f; --bad: #f97066; --bad-bg: #3b1714;
+      --ok: #47cd89; --ok-bg: #0f2e20; --chip: #262c37;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+         background: var(--bg); color: var(--ink); }
+  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px;
+           background: var(--panel); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
+  header .sub { color: var(--muted); }
+  .pill { margin-left: auto; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 13px;
+          background: var(--chip); color: var(--muted); }
+  .pill.on { background: var(--ok-bg); color: var(--ok); }
+  .pill.err { background: var(--bad-bg); color: var(--bad); }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px 24px;
+         max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+               margin: 0 0 12px; font-weight: 650; }
+  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+  input, select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
+                  background: var(--bg); color: var(--ink); font: inherit; }
+  .row { display: flex; gap: 8px; }
+  .row > * { flex: 1; }
+  button { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--chip);
+           color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+  button:hover:not(:disabled) { filter: brightness(0.96); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  .btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 4px; background: var(--chip); padding: 3px; border-radius: 7px; }
+  .tabs button { flex: 1; border: 0; background: transparent; padding: 5px; font-weight: 600; color: var(--muted); }
+  .tabs button.active { background: var(--panel); color: var(--ink); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .msg { margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 13px; display: none; }
+  .msg.show { display: block; }
+  .msg.bad { background: var(--bad-bg); color: var(--bad); }
+  .msg.good { background: var(--ok-bg); color: var(--ok); }
+
+  .status { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
+  .state { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
+  .state.fault { color: var(--bad); } .state.ok { color: var(--ok); }
+  .raw { font-family: var(--mono); color: var(--muted); font-size: 13px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .chip { background: var(--chip); padding: 2px 9px; border-radius: 999px; font-size: 12px; }
+  .chip.bad { background: var(--bad-bg); color: var(--bad); }
+  .errbox { border-radius: 8px; padding: 12px 14px; background: var(--chip); }
+  .errbox.bad { background: var(--bad-bg); }
+  .errbox .code { font-family: var(--mono); font-weight: 700; font-size: 18px; }
+  .errbox.bad .code { color: var(--bad); }
+  .errbox .text { margin-top: 4px; }
+
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+  .tile .name { font-size: 12px; color: var(--muted); }
+  .tile .val { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
+  .tile .val small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
+  .tile canvas { width: 100%; height: 42px; display: block; }
+
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.num { font-family: var(--mono); }
+  td .wr { display: flex; gap: 6px; }
+  td .wr input { width: 110px; }
+  .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .lock { background: var(--warn-bg); color: var(--warn); padding: 10px 12px; border-radius: 6px; font-size: 13px; }
+  .rec { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
+  .dot.live { background: var(--bad); animation: blink 1s infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Lexium 32U Tool</h1>
+  <span class="sub" id="target">nicht verbunden</span>
+  <span class="pill" id="pill">Getrennt</span>
+</header>
+
+<main>
+  <div class="col">
+    <section>
+      <h2>Verbindung</h2>
+      <div class="tabs" id="modeTabs">
+        <button data-mode="serial" class="active">USB / Seriell</button>
+        <button data-mode="tcp">Netzwerk</button>
+        <button data-mode="sim">Simulator</button>
+      </div>
+      <div id="mode-serial">
+        <label for="serial">Port</label>
+        <div class="row"><select id="serial"></select>
+          <button id="refreshPorts" style="flex:0" title="Ports neu suchen">↻</button></div>
+        <div class="row">
+          <div><label for="baud">Baudrate</label>
+            <select id="baud"><option>9600</option><option selected>19200</option><option>38400</option><option>115200</option></select></div>
+          <div><label for="parity">Parität</label>
+            <select id="parity"><option value="E" selected>Even</option><option value="N">None</option><option value="O">Odd</option></select></div>
+        </div>
+      </div>
+      <div id="mode-tcp" hidden>
+        <label for="host">IP-Adresse</label><input id="host" placeholder="192.168.0.10">
+        <label for="tport">TCP-Port</label><input id="tport" value="502">
+      </div>
+      <div id="mode-sim" hidden>
+        <p class="hint">Simulierter Antrieb zum Ausprobieren ohne Hardware. Startet im Zustand Fault mit Fehler 1301.</p>
+      </div>
+      <label for="unit">Unit-ID</label><input id="unit" value="1">
+      <div class="btns">
+        <button class="primary" id="connect">Verbinden</button>
+        <button id="disconnect" disabled>Trennen</button>
+      </div>
+      <div class="msg" id="connMsg"></div>
+    </section>
+
+    <section>
+      <h2>Steuerung</h2>
+      <div class="lock" id="lockNote">Gesperrt. Zum Freigeben das Tool mit <code>--enable-control</code> starten.</div>
+      <div class="btns">
+        <button data-action="fault_reset" class="ctl">Fault Reset</button>
+        <button data-action="enable" class="ctl primary">Endstufe ein</button>
+        <button data-action="disable" class="ctl">Endstufe aus</button>
+        <button data-action="quick_stop" class="ctl danger">Quick Stop</button>
+      </div>
+      <p class="hint" id="ctlHint">Bei Fehlerklasse 4 hilft kein Fault Reset – Antrieb aus- und wieder einschalten.</p>
+      <div class="msg" id="ctlMsg"></div>
+    </section>
+
+    <section>
+      <h2>Aufzeichnung</h2>
+      <div class="rec">
+        <span class="dot" id="recDot"></span>
+        <span id="recInfo" class="muted">Keine Aufzeichnung</span>
+      </div>
+      <div class="btns">
+        <button id="recStart" class="primary" disabled>Start</button>
+        <button id="recStop" disabled>Stopp</button>
+        <button id="recDl" disabled>CSV herunterladen</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="col">
+    <section>
+      <h2>Status</h2>
+      <div class="status">
+        <div>
+          <div class="state" id="state">–</div>
+          <div class="raw" id="raw">Statuswort –</div>
+        </div>
+        <div class="errbox" id="errbox">
+          <div class="muted" style="font-size:12px">Letzter Fehler</div>
+          <div class="code" id="errCode">–</div>
+          <div class="text" id="errText"></div>
+        </div>
+      </div>
+      <div class="chips" id="bits"></div>
+      <div class="msg bad" id="commErr"></div>
+    </section>
+
+    <section>
+      <h2>Live-Werte</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section>
+      <h2>Parameter <button id="readAll" style="float:right;padding:3px 10px;font-size:12px" disabled>Alle lesen</button></h2>
+      <table>
+        <thead><tr><th>Name</th><th>Beschreibung</th><th>Adresse</th><th>Wert</th><th></th></tr></thead>
+        <tbody id="params"></tbody>
+      </table>
+      <p class="hint">Schreiben ist nur für Parameter möglich, die als geprüft markiert und beschreibbar sind (data/parameters.toml).</p>
+      <div class="msg" id="paramMsg"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let mode = "serial", state = {}, params = [];
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : {
+    method: "POST", headers: {"Content-Type": "application/json", "X-Lexium": "1"},
+    body: JSON.stringify(body),
+  };
+  const res = await fetch(path, opts);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+
+function flash(el, text, good) {
+  el.textContent = text; el.className = "msg show " + (good ? "good" : "bad");
+  clearTimeout(el._t); el._t = setTimeout(() => el.className = "msg", good ? 3000 : 8000);
+}
+
+function fmt(v, display) {
+  if (typeof v !== "number") return "–";
+  if (display === "hex") return "0x" + (v & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
+  return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.?0+$/, "");
+}
+
+// --- Verbindung ----------------------------------------------------------
+document.querySelectorAll("#modeTabs button").forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll("#modeTabs button").forEach(x => x.classList.toggle("active", x === b));
+  ["serial", "tcp", "sim"].forEach(m => $("mode-" + m).hidden = m !== mode);
+});
+
+async function loadPorts() {
+  const ports = await api("/api/ports");
+  const sel = $("serial");
+  sel.innerHTML = ports.length ? "" : "<option value=''>Kein Port gefunden</option>";
+  for (const p of ports) {
+    const o = document.createElement("option");
+    o.value = p.device; o.textContent = (p.lexium ? "★ " : "") + p.device.replace("/dev/", "") + " – " + p.label;
+    if (p.lexium) o.selected = true;
+    sel.appendChild(o);
+  }
+}
+$("refreshPorts").onclick = loadPorts;
+
+$("connect").onclick = async () => {
+  const cfg = {unit: +$("unit").value || 1};
+  if (mode === "serial") Object.assign(cfg, {serial: $("serial").value, baud: +$("baud").value, parity: $("parity").value});
+  if (mode === "tcp") Object.assign(cfg, {host: $("host").value.trim(), port: +$("tport").value || 502});
+  if (mode === "sim") cfg.simulate = true;
+  $("connect").disabled = true;
+  try { render(await api("/api/connect", cfg)); flash($("connMsg"), "Verbunden", true); }
+  catch (e) { flash($("connMsg"), e.message); $("connect").disabled = false; }
+};
+$("disconnect").onclick = async () => render(await api("/api/disconnect", {}));
+
+// --- Steuerung -----------------------------------------------------------
+const CONFIRM = {
+  fault_reset: "Fault Reset senden? Der Antrieb wechselt danach in „Switch on disabled“.",
+  enable: "ENDSTUFE EINSCHALTEN?\n\nDer Motor wird bestromt und kann sich bewegen. Nur fortfahren, wenn der Arbeitsbereich frei und gesichert ist.",
+  disable: "Endstufe ausschalten?",
+  quick_stop: "Quick Stop auslösen?",
+};
+document.querySelectorAll(".ctl").forEach(b => b.onclick = async () => {
+  const action = b.dataset.action;
+  if (action !== "quick_stop" && !confirm(CONFIRM[action])) return;
+  try { render(await api("/api/control", {action})); flash($("ctlMsg"), "Gesendet: " + b.textContent, true); }
+  catch (e) { flash($("ctlMsg"), e.message); }
+});
+
+// --- Aufzeichnung --------------------------------------------------------
+$("recStart").onclick = async () => render(await api("/api/record/start", {}));
+$("recStop").onclick = async () => render(await api("/api/record/stop", {}));
+$("recDl").onclick = () => location.href = "/api/record.csv";
+
+// --- Parameter -----------------------------------------------------------
+async function loadParams() {
+  params = await api("/api/params");
+  const tb = $("params"); tb.innerHTML = "";
+  for (const p of params) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><b>${p.name}</b> ${p.verified ? '<span class="badge ok">geprüft</span>' : '<span class="badge">ungeprüft</span>'}</td>
+      <td class="muted">${p.description}</td><td class="num">${p.address}</td>
+      <td class="num" id="v-${p.name}">–</td>
+      <td><div class="wr"><button class="rd">Lesen</button>${p.writable ? '<input placeholder="Wert"><button class="wt">Schreiben</button>' : ""}</div></td>`;
+    tr.querySelector(".rd").onclick = () => readParam(p);
+    const wt = tr.querySelector(".wt");
+    if (wt) wt.onclick = () => writeParam(p, tr.querySelector("input").value);
+    tb.appendChild(tr);
+  }
+}
+async function readParam(p) {
+  try { const r = await api("/api/read", {name: p.name}); $("v-" + p.name).textContent = fmt(r.value, p.display) + (p.unit ? " " + p.unit : ""); }
+  catch (e) { flash($("paramMsg"), p.name + ": " + e.message); }
+}
+async function writeParam(p, value) {
+  if (value === "" || isNaN(+value)) return flash($("paramMsg"), "Bitte eine Zahl eingeben");
+  if (!confirm(`${p.name} auf ${value} setzen?`)) return;
+  try { const r = await api("/api/write", {name: p.name, value: +value}); $("v-" + p.name).textContent = fmt(r.value, p.display); flash($("paramMsg"), p.name + " geschrieben", true); }
+  catch (e) { flash($("paramMsg"), p.name + ": " + e.message); }
+}
+$("readAll").onclick = async () => { for (const p of params) await readParam(p); };
+
+// --- Darstellung ---------------------------------------------------------
+const LABELS = {_p_act: "Position", _v_act: "Geschwindigkeit", _I_act: "Motorstrom", _UDC_act: "DC-Bus"};
+
+function spark(canvas, values) {
+  const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
+  canvas.width = w * dpr; canvas.height = h * dpr;
+  const c = canvas.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);
+  if (values.length < 2) return;
+  let lo = Math.min(...values), hi = Math.max(...values);
+  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  c.strokeStyle = getComputedStyle(document.body).getPropertyValue("--accent"); c.lineWidth = 1.5;
+  c.beginPath();
+  values.forEach((v, i) => {
+    const x = i / (values.length - 1) * w, y = h - 3 - (v - lo) / (hi - lo) * (h - 6);
+    i ? c.lineTo(x, y) : c.moveTo(x, y);
+  });
+  c.stroke();
+}
+
+function render(s) {
+  state = s;
+  const on = s.connected;
+  $("target").textContent = on ? s.target : "nicht verbunden";
+  $("pill").textContent = !on ? "Getrennt" : s.comm_error ? "Keine Antwort" : "Verbunden";
+  $("pill").className = "pill " + (!on ? "" : s.comm_error ? "err" : "on");
+  $("connect").disabled = on; $("disconnect").disabled = !on; $("readAll").disabled = !on;
+  $("commErr").textContent = s.comm_error || ""; $("commErr").className = "msg bad" + (s.comm_error ? " show" : "");
+
+  const st = s.status;
+  $("state").textContent = st ? st.state : "–";
+  $("state").className = "state " + (st ? (st.fault ? "fault" : st.state === "Operation enabled" ? "ok" : "") : "");
+  $("raw").textContent = "Statuswort " + (st ? st.raw : "–");
+  $("bits").innerHTML = (st ? st.bits : []).map(b => `<span class="chip ${b === "Fault" ? "bad" : ""}">${b}</span>`).join("");
+  const er = s.error, hasErr = er && er.code !== "0000";
+  $("errbox").className = "errbox" + (hasErr && st && st.fault ? " bad" : "");
+  $("errCode").textContent = er ? er.code : "–";
+  $("errText").textContent = er ? er.text : "";
+
+  const tiles = $("tiles");
+  for (const [name, info] of Object.entries(s.live || {})) {
+    let t = document.getElementById("t-" + name);
+    if (!t) {
+      t = document.createElement("div"); t.className = "tile"; t.id = "t-" + name;
+      t.innerHTML = `<div class="name">${LABELS[name] || name} <span class="muted">${name}</span></div><div class="val"></div><canvas></canvas>`;
+      tiles.appendChild(t);
+    }
+    t.querySelector(".val").innerHTML = fmt(info.value) + `<small>${info.unit}</small>`;
+    spark(t.querySelector("canvas"), (s.history || []).map(h => h[name]).filter(v => typeof v === "number"));
+  }
+  if (!on) tiles.innerHTML = "";
+
+  const ctlOk = on && s.control_enabled;
+  document.querySelectorAll(".ctl").forEach(b => b.disabled = !ctlOk);
+  $("lockNote").hidden = s.control_enabled;
+  $("recStart").disabled = !on || s.recording; $("recStop").disabled = !s.recording;
+  $("recDl").disabled = !s.record_rows;
+  $("recDot").className = "dot" + (s.recording ? " live" : "");
+  $("recInfo").textContent = s.recording ? `Läuft seit ${s.record_started.slice(11)} · ${s.record_rows} Messungen`
+    : s.record_rows ? `${s.record_rows} Messungen bereit` : "Keine Aufzeichnung";
+}
+
+async function tick() {
+  try { render(await api("/api/state")); } catch (e) { $("pill").textContent = "Server weg"; $("pill").className = "pill err"; }
+  setTimeout(tick, state.connected ? 500 : 1500);
+}
+
+loadPorts(); loadParams(); tick();
+</script>
+</body>
+</html>

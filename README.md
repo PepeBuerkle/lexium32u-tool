@@ -2,7 +2,24 @@
 
 Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantriebe über **USB-C (Modbus RTU)** oder **Netzwerk (Modbus TCP)**.
 
-## Funktionen
+## Browser-Oberfläche
+
+```bash
+.venv/bin/lexium32u web
+```
+
+Öffnet `http://127.0.0.1:8032/` im Browser. Dort: Verbindung per USB, Netzwerk oder Simulator; Status mit Fehler im Klartext; Live-Werte mit Verlauf; Aufzeichnung als CSV; Parameter lesen/schreiben.
+
+**Steuerung** (Fault Reset, Endstufe ein/aus, Quick Stop) ist standardmäßig gesperrt. Freigabe nur bewusst mit:
+
+```bash
+.venv/bin/lexium32u web --enable-control
+```
+
+Jede Aktion muss im Browser bestätigt werden. Die Steuerung ist bisher nur mit dem Simulator getestet, nicht am echten Antrieb.
+Der Server lauscht nur auf diesem Rechner (127.0.0.1) und nimmt Befehle nur von der eigenen Seite an.
+
+## Funktionen (Kommandozeile)
 
 | Befehl    | Zweck |
 |-----------|-------|
@@ -13,6 +30,7 @@ Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantr
 | `raw`     | Holding-Register direkt lesen (zur Adressprüfung) |
 | `status`  | DS402-Zustand und letzten Fehlercode anzeigen |
 | `monitor` | Parameter zyklisch lesen, optional als CSV aufzeichnen |
+| `web`     | Browser-Oberfläche starten |
 
 ## Installation
 
@@ -71,6 +89,10 @@ src/lexium32u_tool/
   parameters.py   Parameterdefinitionen, Register ↔ Wert
   ds402.py        Auswertung des DS402-Statusworts
   errors.py       Fehlercodes nachschlagen
+  service.py      Hintergrunddienst der Oberfläche (Abfrage, Aufzeichnung, Steuerung)
+  web.py          lokaler Webserver + JSON-API
+  simulator.py    simulierter Antrieb für Tests
+  static/index.html  Browser-Oberfläche
   data/parameters.toml, data/errors.toml
 tests/            pytest (läuft ohne Hardware, mit Fake-Backend)
 ```

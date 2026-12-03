@@ -16,3 +16,11 @@ text = "STO_A und STO_B hatten länger als 1 s unterschiedliche Pegel"
 [errors.1302]
 class = 0
 text = "STO ausgelöst bei deaktivierter Endstufe"
+
+[errors.7903]
+class = 3
+text = "Feldbusmodul in Steckplatz 3 fehlt oder ist nicht funktionsfähig; Austausch am HMI bestätigen oder abbrechen"
+
+[errors.7905]
+class = 3
+text = "Feldbusmodul in Steckplatz 3 wurde getauscht"

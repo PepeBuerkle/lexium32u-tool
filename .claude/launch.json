@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lexium-web",
+      "runtimeExecutable": ".venv/bin/lexium32u",
+      "runtimeArgs": ["web", "--no-browser", "--port", "8032"],
+      "port": 8032,
+      "url": "http://127.0.0.1:8032"
+    }
+  ]
+}
