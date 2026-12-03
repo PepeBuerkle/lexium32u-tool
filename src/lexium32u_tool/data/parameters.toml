@@ -1,0 +1,78 @@
+# Parameterliste Lexium 32 (Modbus-Adressen)
+#
+# WICHTIG: Alle Adressen, Datentypen und Skalierungen MÜSSEN vor dem Einsatz
+# gegen das Produkthandbuch "LXM32M/A/C – Kapitel Parameter" bzw. das
+# Feldbushandbuch "Modbus TCP" der eingesetzten Firmware-Version geprüft werden.
+# Erst danach `verified = true` setzen. Schreibzugriffe auf ungeprüfte
+# Parameter werden vom Tool verweigert.
+#
+# Felder:
+#   address  Modbus-Registeradresse (dezimal, 0-basiert)
+#   type     int16 | uint16 | int32 | uint32  (32 bit = 2 Register)
+#   scale    Rohwert * scale = angezeigter Wert
+#   unit     Einheit für die Anzeige
+#   access   "r" (nur lesen) oder "rw"
+#   verified true, sobald gegen das Handbuch geprüft
+
+[parameters.DCOMcontrol]
+address = 6914
+type = "uint16"
+scale = 1
+unit = ""
+access = "rw"
+description = "DS402 Steuerwort (Controlword)"
+verified = false
+
+[parameters.DCOMstatus]
+address = 6916
+type = "uint16"
+scale = 1
+unit = ""
+access = "r"
+description = "DS402 Statuswort (Statusword)"
+verified = false
+
+[parameters._LastError]
+address = 7178
+type = "uint16"
+scale = 1
+unit = ""
+access = "r"
+description = "Zuletzt aufgetretener Fehlercode"
+verified = false
+
+[parameters._p_act]
+address = 7706
+type = "int32"
+scale = 1
+unit = "usr_p"
+access = "r"
+description = "Istposition in Anwendereinheiten"
+verified = false
+
+[parameters._v_act]
+address = 7744
+type = "int32"
+scale = 1
+unit = "usr_v"
+access = "r"
+description = "Istgeschwindigkeit in Anwendereinheiten"
+verified = false
+
+[parameters._I_act]
+address = 7686
+type = "int16"
+scale = 0.01
+unit = "A"
+access = "r"
+description = "Gesamt-Motorstrom"
+verified = false
+
+[parameters._UDC_act]
+address = 7198
+type = "uint16"
+scale = 0.1
+unit = "V"
+access = "r"
+description = "Spannung am DC-Bus"
+verified = false
