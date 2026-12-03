@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import json
 import tomllib
 from dataclasses import dataclass
+from functools import lru_cache
 from importlib import resources
 
 
@@ -18,13 +20,17 @@ class ErrorInfo:
         return self.error_class == 4
 
 
+@lru_cache(maxsize=1)
 def load_errors() -> dict[int, ErrorInfo]:
-    text = resources.files("lexium32u_tool").joinpath("data/errors.toml").read_text("utf-8")
-    data = tomllib.loads(text).get("errors", {})
-    return {
-        int(key, 16): ErrorInfo(int(key, 16), entry["class"], entry["text"])
-        for key, entry in data.items()
-    }
+    """Fehlerliste aus dem Handbuch (lxm32_errors.json), überschrieben von errors.toml."""
+    files = resources.files("lexium32u_tool")
+    result = {}
+    db = json.loads(files.joinpath("data/lxm32_errors.json").read_text("utf-8"))["errors"]
+    for key, entry in db.items():
+        result[int(key, 16)] = ErrorInfo(int(key, 16), entry["class"], entry["text"])
+    for key, entry in tomllib.loads(files.joinpath("data/errors.toml").read_text("utf-8")).get("errors", {}).items():
+        result[int(key, 16)] = ErrorInfo(int(key, 16), entry["class"], entry["text"])
+    return result
 
 
 def describe(code: int) -> str:

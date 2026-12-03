@@ -3,371 +3,863 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lexium 32U Tool</title>
+<title>Lexium 32U Inbetriebnahme</title>
 <style>
-  :root {
-    --bg: #f4f5f7; --panel: #ffffff; --ink: #1d2330; --muted: #667085; --line: #e3e6eb;
-    --accent: #1f7a4d; --accent-ink: #ffffff; --warn: #b54708; --warn-bg: #fff4e5;
-    --bad: #b42318; --bad-bg: #fdecea; --ok: #1f7a4d; --ok-bg: #e7f5ee; --chip: #eef1f5;
-    --mono: ui-monospace, "SF Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #12151b; --panel: #1b2029; --ink: #e8eaee; --muted: #98a2b3; --line: #2b313c;
-      --accent: #3ba776; --warn: #f5a524; --warn-bg: #3a2a0f; --bad: #f97066; --bad-bg: #3b1714;
-      --ok: #47cd89; --ok-bg: #0f2e20; --chip: #262c37;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-         background: var(--bg); color: var(--ink); }
-  header { display: flex; align-items: center; gap: 16px; padding: 14px 24px;
-           background: var(--panel); border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 17px; margin: 0; font-weight: 650; }
-  header .sub { color: var(--muted); }
-  .pill { margin-left: auto; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 13px;
-          background: var(--chip); color: var(--muted); }
-  .pill.on { background: var(--ok-bg); color: var(--ok); }
-  .pill.err { background: var(--bad-bg); color: var(--bad); }
-  main { display: grid; grid-template-columns: 320px 1fr; gap: 20px; padding: 20px 24px;
-         max-width: 1400px; margin: 0 auto; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
-  .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
-  section h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
-               margin: 0 0 12px; font-weight: 650; }
-  label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-  input, select { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px;
-                  background: var(--bg); color: var(--ink); font: inherit; }
-  .row { display: flex; gap: 8px; }
-  .row > * { flex: 1; }
-  button { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--chip);
-           color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
-  button:hover:not(:disabled) { filter: brightness(0.96); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-  button.danger { background: var(--bad); border-color: var(--bad); color: #fff; }
-  button:disabled { opacity: .45; cursor: not-allowed; }
-  .btns { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-  .tabs { display: flex; gap: 4px; background: var(--chip); padding: 3px; border-radius: 7px; }
-  .tabs button { flex: 1; border: 0; background: transparent; padding: 5px; font-weight: 600; color: var(--muted); }
-  .tabs button.active { background: var(--panel); color: var(--ink); }
-  .hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
-  .msg { margin-top: 10px; padding: 8px 10px; border-radius: 6px; font-size: 13px; display: none; }
-  .msg.show { display: block; }
-  .msg.bad { background: var(--bad-bg); color: var(--bad); }
-  .msg.good { background: var(--ok-bg); color: var(--ok); }
+/* Farben und Schriften: helle Variante (Company Story light 2026, Skill marketing-schneider-electric).
+   Anordnung der Software-Oberfläche: Empfehlung, nicht aus der Quelle. */
+:root {
+  --green: #3DCD58; --green-dark: #0A2F24; --green-soft: #D8F5DE; --green-mid: #8AE19B;
+  --ink: #404040; --ink-2: #626469; --ink-strong: #1A1A1A; --line: #E8E8E8; --card-line: #DDE3DE;
+  --bg: #FFFFFF; --bg-2: #F6F7F6; --grey: #9FA0A4;
+  --yellow: #FFD100; --orange: #E47F00; --magenta: #B10043; --blue: #42B4E6;
+  --head: "Century Gothic", CenturyGothic, Arial, sans-serif;
+  --body: "Trebuchet MS", Arial, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.45 var(--body); color: var(--ink); background: var(--bg-2);
+       display: grid; grid-template-rows: auto auto 1fr auto auto; }
+h1, h2, h3 { font-family: var(--head); font-weight: 400; color: var(--ink); margin: 0; }
+button { font: inherit; cursor: pointer; }
+input, select { font: inherit; color: var(--ink); }
+.muted { color: var(--ink-2); }
+.mono { font-family: var(--mono); }
+[hidden] { display: none !important; }
 
-  .status { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; }
-  .state { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
-  .state.fault { color: var(--bad); } .state.ok { color: var(--ok); }
-  .raw { font-family: var(--mono); color: var(--muted); font-size: 13px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip { background: var(--chip); padding: 2px 9px; border-radius: 999px; font-size: 12px; }
-  .chip.bad { background: var(--bad-bg); color: var(--bad); }
-  .errbox { border-radius: 8px; padding: 12px 14px; background: var(--chip); }
-  .errbox.bad { background: var(--bad-bg); }
-  .errbox .code { font-family: var(--mono); font-weight: 700; font-size: 18px; }
-  .errbox.bad .code { color: var(--bad); }
-  .errbox .text { margin-top: 4px; }
+/* Kopfzeile */
+header { display: flex; align-items: center; gap: 18px; padding: 10px 22px; background: var(--bg);
+         border-bottom: 1px solid var(--line); }
+.logo-slot { height: 30px; display: flex; align-items: center; }
+.logo-slot img { height: 30px; }
+.brand { font-family: var(--body); font-weight: 700; color: var(--green-dark); font-size: 14px; letter-spacing: .01em; }
+header h1 { font-size: 20px; }
+header h1 span { color: var(--green); }
+.conn-pill { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+             background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; }
+.conn-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--grey); }
+.conn-pill.on .dot { background: var(--green); }
+.conn-pill.err .dot { background: var(--magenta); }
 
-  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
-  .tile { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-  .tile .name { font-size: 12px; color: var(--muted); }
-  .tile .val { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; margin: 2px 0 6px; }
-  .tile .val small { font-size: 13px; color: var(--muted); font-weight: 500; margin-left: 4px; }
-  .tile canvas { width: 100%; height: 42px; display: block; }
+/* Werkzeugleiste */
+.toolbar { display: flex; align-items: stretch; gap: 2px; padding: 6px 14px; background: var(--bg);
+           border-bottom: 1px solid var(--line); overflow-x: auto; }
+.toolbar .sep { width: 1px; background: var(--line); margin: 6px 8px; }
+.tb { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 76px; padding: 6px 8px;
+      border: 0; background: transparent; border-radius: 8px; color: var(--ink); font-size: 12px; }
+.tb svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tb:hover:not(:disabled) { background: var(--bg-2); }
+.tb.active { background: var(--green-soft); color: var(--green-dark); }
+.tb.active svg { stroke: var(--green-dark); }
+.tb:disabled { opacity: .35; cursor: default; }
 
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  th { font-size: 12px; color: var(--muted); font-weight: 600; }
-  td.num { font-family: var(--mono); }
-  td .wr { display: flex; gap: 6px; }
-  td .wr input { width: 110px; }
-  .badge { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--chip); color: var(--muted); }
-  .badge.ok { background: var(--ok-bg); color: var(--ok); }
-  .lock { background: var(--warn-bg); color: var(--warn); padding: 10px 12px; border-radius: 6px; font-size: 13px; }
-  .rec { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); display: inline-block; }
-  .dot.live { background: var(--bad); animation: blink 1s infinite; }
-  @keyframes blink { 50% { opacity: .3; } }
-  .muted { color: var(--muted); }
+/* Arbeitsbereich */
+main { overflow: auto; padding: 22px; min-height: 0; }
+.view { max-width: 1500px; margin: 0 auto; }
+.view-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
+.view-head h2 { font-size: 24px; }
+.view-head .sub { color: var(--green); font-family: var(--head); font-size: 15px; }
+.view-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.card { background: var(--bg); border: 1px solid var(--card-line); border-radius: 10px; padding: 16px 18px; }
+.card h3 { font-size: 15px; margin-bottom: 12px; }
+.label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+.btn { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--card-line); background: var(--bg);
+       color: var(--ink); font-weight: 700; font-size: 13px; }
+.btn:hover:not(:disabled) { border-color: var(--green); }
+.btn.primary { background: var(--green); border-color: var(--green); color: var(--green-dark); }
+.btn.dark { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
+.btn.danger { background: var(--magenta); border-color: var(--magenta); color: #fff; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Kennzahlen */
+.kpi .val { font-family: var(--body); font-weight: 700; font-size: 34px; color: var(--green); line-height: 1.1;
+            font-variant-numeric: tabular-nums; }
+.kpi .val small { font-size: 14px; color: var(--ink-2); font-weight: 400; margin-left: 4px; }
+.kpi .name { font-size: 13px; color: var(--ink); margin-top: 2px; }
+.kpi canvas { width: 100%; height: 44px; display: block; margin-top: 8px; }
+.state-big { font-family: var(--head); font-size: 30px; color: var(--green-dark); }
+.state-big.fault { color: var(--magenta); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+.chip.bad { background: #F9E5EC; border-color: #F0C4D3; color: var(--magenta); }
+.errcard.bad { border-color: #F0C4D3; background: #FDF6F8; }
+.errcode { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--ink-strong); }
+.errcard.bad .errcode { color: var(--magenta); }
+
+/* Schritte (wie "Simply Start") */
+.steps { counter-reset: s; display: grid; gap: 8px; }
+.step { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.step::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%;
+                display: grid; place-items: center; font-weight: 700; background: var(--bg-2); color: var(--ink-2); flex: none; }
+.step.done::before { content: "✓"; background: var(--green); color: var(--green-dark); }
+.step .t { flex: 1; } .step .t small { display: block; color: var(--ink-2); }
+
+/* Parameterfenster */
+.pwin { display: grid; grid-template-columns: 290px 1fr; gap: 16px; min-height: 60vh; }
+.tree { background: var(--bg); border: 1px solid var(--card-line); border-radius: 10px; padding: 10px; overflow: auto; max-height: calc(100vh - 330px); }
+.tree input { width: 100%; padding: 7px 9px; border: 1px solid var(--card-line); border-radius: 6px; margin-bottom: 8px; }
+.tree .sect { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--green); margin: 10px 6px 4px; }
+.tree button { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; border: 0; background: none;
+               padding: 6px 8px; border-radius: 6px; color: var(--ink); font-size: 13px; }
+.tree button:hover { background: var(--bg-2); }
+.tree button.active { background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+.tree button .n { margin-left: auto; font-size: 11px; color: var(--ink-2); }
+.tree button .mark { width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); }
+.ptable-wrap { background: var(--bg); border: 1px solid var(--card-line); border-radius: 10px; overflow: auto; max-height: calc(100vh - 330px); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { position: sticky; top: 0; background: var(--bg); text-align: left; font-weight: 700; font-size: 12px; color: var(--ink-2);
+     border-bottom: 1px solid var(--card-line); padding: 8px 10px; z-index: 1; }
+td { border-bottom: 1px solid var(--line); padding: 6px 10px; vertical-align: middle; }
+td.num { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+td.name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-strong); white-space: nowrap; }
+td.val input, td.val select { width: 150px; padding: 4px 7px; border: 1px solid var(--card-line); border-radius: 5px; background: var(--bg); }
+td.val .ro { display: inline-block; min-width: 150px; padding: 4px 7px; border-radius: 5px; background: var(--bg-2); color: var(--ink-2); font-family: var(--mono); font-size: 12px; }
+tr.mod td.val input, tr.mod td.val select { background: #FFF6CC; border-color: var(--yellow); }
+tr.err td.val .ro, tr.err td.val input { border-color: var(--magenta); }
+tr.diff td.name::after { content: " ≠"; color: var(--orange); }
+.progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 8px; }
+.progress div { height: 100%; width: 0; background: var(--green); transition: width .2s; }
+
+/* Betriebsarten */
+.tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--card-line); margin-bottom: 16px; }
+.tabs button { border: 0; background: none; padding: 9px 16px; font-weight: 700; color: var(--ink-2);
+               border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button.active { color: var(--green-dark); border-bottom-color: var(--green); }
+.tabs button:disabled { opacity: .45; cursor: default; }
+.jog { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 26px 0; }
+.jogbtn { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--green); background: var(--bg);
+          font-size: 40px; color: var(--green-dark); user-select: none; touch-action: none; }
+.jogbtn.on { background: var(--green); }
+.jogbtn:disabled { border-color: var(--line); color: var(--grey); }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 12px; color: var(--ink-2); }
+.field input, .field select { padding: 7px 9px; border: 1px solid var(--card-line); border-radius: 6px; }
+.row { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+
+/* E/A */
+.leds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.led { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.led i { width: 16px; height: 16px; border-radius: 50%; background: var(--line); border: 1px solid var(--card-line); flex: none; }
+.led.on i { background: var(--green); border-color: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+.led b { font-family: var(--mono); } .led small { display: block; color: var(--ink-2); font-size: 11px; }
+
+/* Aufzeichnung */
+.chart { width: 100%; height: 340px; display: block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
+.legend label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.legend i { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+
+/* Steuerleiste unten (wie Control bar in Lexium CT) */
+.controlbar { display: flex; flex-wrap: wrap; background: var(--bg); border-top: 1px solid var(--card-line); }
+.cb { padding: 10px 16px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; justify-content: center;
+      flex: 0 0 auto; min-width: 0; }
+.cb.grow { flex: 1 1 220px; }
+.cb .label { font-size: 10px; }
+.switch { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 0; color: var(--ink); font-weight: 700; font-size: 13px; }
+.switch i { width: 40px; height: 22px; border-radius: 999px; background: var(--line); position: relative; transition: background .15s; flex: none; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff;
+                   box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .15s; }
+.switch.on i { background: var(--green); } .switch.on i::after { left: 21px; }
+.switch.warn.on i { background: var(--orange); }
+.switch:disabled { opacity: .4; cursor: default; }
+.opstate { font-family: var(--head); font-size: 17px; color: var(--green-dark); white-space: nowrap; }
+.opstate.fault { color: var(--magenta); }
+.stop { width: 64px; height: 44px; border-radius: 8px; border: 0; background: var(--magenta); color: #fff; font-weight: 700; letter-spacing: .05em; }
+.stop:disabled { opacity: .35; cursor: default; }
+.info { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; font-size: 12px; }
+.info span:nth-child(odd) { color: var(--ink-2); }
+.info span:nth-child(even) { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.commlog { font-family: var(--mono); font-size: 11px; color: var(--magenta); max-height: 58px; overflow: auto; }
+.commlog .none { color: var(--ink-2); font-family: var(--body); }
+.statusbar { display: flex; gap: 18px; padding: 4px 16px; font-size: 12px; color: var(--ink-2); background: var(--bg-2);
+             border-top: 1px solid var(--line); }
+.statusbar .lock { color: var(--orange); font-weight: 700; }
+.statusbar .free { color: var(--green-dark); font-weight: 700; }
+.statusbar .right { margin-left: auto; }
+
+/* Dialog und Meldungen */
+dialog { border: 0; border-radius: 12px; padding: 0; width: min(460px, 92vw); box-shadow: 0 20px 60px rgba(10,47,36,.25); }
+dialog::backdrop { background: rgba(10,47,36,.35); }
+dialog .dh { padding: 16px 20px; border-bottom: 1px solid var(--line); }
+dialog .dh h3 { font-size: 18px; }
+dialog .db { padding: 16px 20px; display: grid; gap: 12px; }
+dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
+.toast { position: fixed; right: 20px; bottom: 120px; max-width: 420px; padding: 12px 16px; border-radius: 8px;
+         background: var(--green-dark); color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.2); font-size: 13px;
+         opacity: 0; transform: translateY(10px); transition: all .2s; pointer-events: none; z-index: 10; }
+.toast.show { opacity: 1; transform: none; }
+.toast.bad { background: var(--magenta); }
+.empty { padding: 30px; text-align: center; color: var(--ink-2); }
 </style>
 </head>
 <body>
+
 <header>
-  <h1>Lexium 32U Tool</h1>
-  <span class="sub" id="target">nicht verbunden</span>
-  <span class="pill" id="pill">Getrennt</span>
+  <div class="logo-slot"><img src="/static/logo.svg" alt="Schneider Electric" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand',textContent:'Schneider Electric'}))"></div>
+  <h1>Lexium 32U <span>Inbetriebnahme</span></h1>
+  <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">Nicht verbunden</span></div>
 </header>
 
+<nav class="toolbar" id="toolbar">
+  <button class="tb" data-act="open" title="Parameterdatei öffnen"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg>Öffnen</button>
+  <button class="tb" data-act="save" title="Parameterdatei speichern"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg>Speichern</button>
+  <span class="sep"></span>
+  <button class="tb" data-act="connect" title="Verbindung herstellen"><svg viewBox="0 0 24 24"><path d="M7 12h10M4 9v6M20 9v6M9 7v10M15 7v10"/></svg>Verbinden</button>
+  <button class="tb" data-act="disconnect" title="Verbindung trennen"><svg viewBox="0 0 24 24"><path d="M4 12h5M15 12h5M9 7v10M15 7v10M5 5l14 14"/></svg>Trennen</button>
+  <span class="sep"></span>
+  <button class="tb" data-view="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Übersicht</button>
+  <button class="tb" data-view="params"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>Parameter</button>
+  <button class="tb" data-view="modes"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 3"/></svg>Betriebsarten</button>
+  <button class="tb" data-view="record"><svg viewBox="0 0 24 24"><path d="M3 20h18M4 16l5-6 4 4 7-9"/></svg>Aufzeichnung</button>
+  <button class="tb" data-view="io"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="2"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>Ein-/Ausgänge</button>
+  <span class="sep"></span>
+  <button class="tb" data-view="device"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg>Geräteinfo</button>
+  <button class="tb" data-view="errors"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg>Fehlerspeicher</button>
+  <button class="tb" data-view="monitor"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg>Monitor</button>
+  <span class="sep"></span>
+  <button class="tb" data-act="eeprom" title="Parameter im EEPROM speichern"><svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1"/><path d="M9 4v-1M12 4v-1M15 4v-1M9 21v-1M12 21v-1M15 21v-1M9 10l2 2 4-4"/></svg>EEPROM</button>
+</nav>
+
 <main>
-  <div class="col">
-    <section>
-      <h2>Verbindung</h2>
-      <div class="tabs" id="modeTabs">
-        <button data-mode="serial" class="active">USB / Seriell</button>
-        <button data-mode="tcp">Netzwerk</button>
-        <button data-mode="sim">Simulator</button>
+  <!-- Übersicht -->
+  <section class="view" id="v-overview">
+    <div class="view-head"><h2>Übersicht</h2><span class="sub">Zustand und Istwerte des Antriebs</span></div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="label">Betriebszustand</div>
+        <div class="state-big" id="ovState">–</div>
+        <div class="muted mono" id="ovRaw">Statuswort –</div>
+        <div class="chips" id="ovBits"></div>
       </div>
-      <div id="mode-serial">
-        <label for="serial">Port</label>
-        <div class="row"><select id="serial"></select>
-          <button id="refreshPorts" style="flex:0" title="Ports neu suchen">↻</button></div>
-        <div class="row">
-          <div><label for="baud">Baudrate</label>
-            <select id="baud"><option>9600</option><option selected>19200</option><option>38400</option><option>115200</option></select></div>
-          <div><label for="parity">Parität</label>
-            <select id="parity"><option value="E" selected>Even</option><option value="N">None</option><option value="O">Odd</option></select></div>
+      <div class="card errcard" id="ovErrCard">
+        <div class="label">Letzter Fehler</div>
+        <div class="errcode" id="ovErrCode">–</div>
+        <div id="ovErrText" class="muted"></div>
+        <div style="margin-top:10px"><button class="btn" id="ovFaultReset" disabled>Fault Reset</button></div>
+      </div>
+    </div>
+    <div class="grid g4" id="ovKpis" style="margin-top:16px"></div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card">
+        <h3>Inbetriebnahme Schritt für Schritt</h3>
+        <div class="steps" id="steps"></div>
+      </div>
+      <div class="card">
+        <h3>Zugriff und Betriebsart</h3>
+        <div class="info" style="font-size:13px;gap:6px 16px" id="ovInfo"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Parameter -->
+  <section class="view" id="v-params" hidden>
+    <div class="view-head">
+      <h2>Parameter</h2><span class="sub" id="pSub">Werte aus dem Antrieb laden, ändern und übertragen</span>
+      <div class="actions">
+        <button class="btn" id="pLoadGroup">Gruppe laden</button>
+        <button class="btn" id="pLoadAll">Alle laden</button>
+        <button class="btn primary" id="pSendGroup">Gruppe senden</button>
+        <button class="btn primary" id="pSendAll">Alle Änderungen senden</button>
+        <button class="btn" id="pExport">CSV exportieren</button>
+      </div>
+    </div>
+    <div class="pwin">
+      <div class="tree" id="tree"></div>
+      <div>
+        <div class="ptable-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Wert</th><th>Einheit</th><th>Beschreibung</th><th>Bereich</th><th>Werkseinst.</th><th>Modbus</th></tr></thead>
+            <tbody id="ptable"></tbody>
+          </table>
         </div>
+        <div class="progress" id="pProg" hidden><div></div></div>
+        <p class="muted" style="font-size:12px;margin:8px 2px">Grau = nur lesbar. Gelb = geändert, noch nicht gesendet. Gesendete Werte liegen im RAM; dauerhaft erst nach „EEPROM“.
+          Quelle der Parameterliste: LXM32M-Benutzerhandbuch 0198441113766.14.</p>
       </div>
-      <div id="mode-tcp" hidden>
-        <label for="host">IP-Adresse</label><input id="host" placeholder="192.168.0.10">
-        <label for="tport">TCP-Port</label><input id="tport" value="502">
-      </div>
-      <div id="mode-sim" hidden>
-        <p class="hint">Simulierter Antrieb zum Ausprobieren ohne Hardware. Startet im Zustand Fault mit Fehler 1301.</p>
-      </div>
-      <label for="unit">Unit-ID</label><input id="unit" value="1">
-      <div class="btns">
-        <button class="primary" id="connect">Verbinden</button>
-        <button id="disconnect" disabled>Trennen</button>
-      </div>
-      <div class="msg" id="connMsg"></div>
-    </section>
+    </div>
+  </section>
 
-    <section>
-      <h2>Steuerung</h2>
-      <div class="lock" id="lockNote">Gesperrt. Zum Freigeben das Tool mit <code>--enable-control</code> starten.</div>
-      <div class="btns">
-        <button data-action="fault_reset" class="ctl">Fault Reset</button>
-        <button data-action="enable" class="ctl primary">Endstufe ein</button>
-        <button data-action="disable" class="ctl">Endstufe aus</button>
-        <button data-action="quick_stop" class="ctl danger">Quick Stop</button>
-      </div>
-      <p class="hint" id="ctlHint">Bei Fehlerklasse 4 hilft kein Fault Reset – Antrieb aus- und wieder einschalten.</p>
-      <div class="msg" id="ctlMsg"></div>
-    </section>
-
-    <section>
-      <h2>Aufzeichnung</h2>
-      <div class="rec">
-        <span class="dot" id="recDot"></span>
-        <span id="recInfo" class="muted">Keine Aufzeichnung</span>
-      </div>
-      <div class="btns">
-        <button id="recStart" class="primary" disabled>Start</button>
-        <button id="recStop" disabled>Stopp</button>
-        <button id="recDl" disabled>CSV herunterladen</button>
-      </div>
-    </section>
-  </div>
-
-  <div class="col">
-    <section>
-      <h2>Status</h2>
-      <div class="status">
-        <div>
-          <div class="state" id="state">–</div>
-          <div class="raw" id="raw">Statuswort –</div>
+  <!-- Betriebsarten -->
+  <section class="view" id="v-modes" hidden>
+    <div class="view-head"><h2>Betriebsarten</h2><span class="sub" id="mSub">Aktive Betriebsart: –</span></div>
+    <div class="tabs">
+      <button class="active">Jog (Tippbetrieb)</button>
+      <button disabled title="Folgt in einer späteren Version">Profile Velocity</button>
+      <button disabled title="Folgt in einer späteren Version">Profile Position</button>
+      <button disabled title="Folgt in einer späteren Version">Homing</button>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Manuellfahrt</h3>
+        <p class="muted" style="margin:0">Taste gedrückt halten, um den Motor zu bewegen. Loslassen stoppt. Bricht die Verbindung ab, stoppt der Antrieb automatisch nach 0,4 s.</p>
+        <div class="jog">
+          <button class="jogbtn" id="jogNeg" disabled>◀</button>
+          <button class="jogbtn" id="jogPos" disabled>▶</button>
         </div>
-        <div class="errbox" id="errbox">
-          <div class="muted" style="font-size:12px">Letzter Fehler</div>
-          <div class="code" id="errCode">–</div>
-          <div class="text" id="errText"></div>
+        <div class="row" style="justify-content:center">
+          <button class="switch" id="jogFast"><i></i>Schnell</button>
         </div>
+        <p class="muted" id="jogHint" style="text-align:center;margin-top:14px"></p>
       </div>
-      <div class="chips" id="bits"></div>
-      <div class="msg bad" id="commErr"></div>
-    </section>
+      <div class="card">
+        <h3>Einstellungen Jog</h3>
+        <div class="grid" style="gap:12px" id="jogParams"></div>
+        <div class="grid g4" style="margin-top:18px" id="jogKpis"></div>
+      </div>
+    </div>
+  </section>
 
-    <section>
-      <h2>Live-Werte</h2>
-      <div class="tiles" id="tiles"></div>
-    </section>
+  <!-- Aufzeichnung -->
+  <section class="view" id="v-record" hidden>
+    <div class="view-head"><h2>Aufzeichnung</h2><span class="sub" id="rSub">Verlauf der letzten zwei Minuten</span>
+      <div class="actions">
+        <button class="btn primary" id="recStart">Aufzeichnung starten</button>
+        <button class="btn" id="recStop">Stoppen</button>
+        <button class="btn" id="recDl">CSV herunterladen</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="legend" id="legend"></div>
+      <canvas class="chart" id="chart"></canvas>
+      <p class="muted" style="font-size:12px;margin:8px 0 0">Kanäle: Istwerte und die Parameter aus dem Monitor. Jeder Kanal wird auf seinen eigenen Wertebereich skaliert. Abtastung entspricht dem Abfrageintervall (Standard 0,5 s).</p>
+    </div>
+  </section>
 
-    <section>
-      <h2>Parameter <button id="readAll" style="float:right;padding:3px 10px;font-size:12px" disabled>Alle lesen</button></h2>
-      <table>
-        <thead><tr><th>Name</th><th>Beschreibung</th><th>Adresse</th><th>Wert</th><th></th></tr></thead>
-        <tbody id="params"></tbody>
-      </table>
-      <p class="hint">Schreiben ist nur für Parameter möglich, die als geprüft markiert und beschreibbar sind (data/parameters.toml).</p>
-      <div class="msg" id="paramMsg"></div>
-    </section>
-  </div>
+  <!-- E/A -->
+  <section class="view" id="v-io" hidden>
+    <div class="view-head"><h2>Ein-/Ausgänge</h2><span class="sub">Zustand der digitalen Signale</span>
+      <div class="actions"><button class="btn" id="ioLoad">Funktionen laden</button></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>Digitaleingänge</h3><div class="leds" id="diLeds"></div></div>
+      <div class="card"><h3>Digitalausgänge</h3><div class="leds" id="dqLeds"></div></div>
+    </div>
+  </section>
+
+  <!-- Geräteinfo -->
+  <section class="view" id="v-device" hidden>
+    <div class="view-head"><h2>Geräteinfo</h2><span class="sub" id="dSub">–</span>
+      <div class="actions"><button class="btn" id="devLoad">Neu lesen</button></div></div>
+    <div class="grid g4" id="devKpis" style="margin-bottom:16px"></div>
+    <div class="ptable-wrap"><table><thead><tr><th>Parameter</th><th>Beschreibung</th><th>Wert</th></tr></thead><tbody id="devTable"></tbody></table></div>
+  </section>
+
+  <!-- Fehlerspeicher -->
+  <section class="view" id="v-errors" hidden>
+    <div class="view-head"><h2>Fehlerspeicher</h2><span class="sub">Erkannte Fehler, ältester zuerst</span>
+      <div class="actions"><button class="btn" id="errLoad">Fehlerspeicher lesen</button></div></div>
+    <div class="ptable-wrap"><table><thead><tr><th>#</th><th>Code</th><th>Klasse</th><th>Beschreibung</th><th>Zeitpunkt</th><th>Zusatzinfo</th><th>Endstufen-Zyklen</th></tr></thead><tbody id="errTable"><tr><td colspan="7" class="empty">Noch nicht gelesen</td></tr></tbody></table></div>
+  </section>
+
+  <!-- Monitor -->
+  <section class="view" id="v-monitor" hidden>
+    <div class="view-head"><h2>Objekt-Monitor</h2><span class="sub">Beliebige Parameter zyklisch beobachten (max. 12)</span></div>
+    <div class="card" style="margin-bottom:16px">
+      <div class="row">
+        <div class="field" style="flex:1;min-width:260px"><label for="monAdd">Parameter hinzufügen</label>
+          <input id="monAdd" list="paramNames" placeholder="Name eingeben, z. B. _n_act"></div>
+        <button class="btn primary" id="monAddBtn">Hinzufügen</button>
+      </div>
+      <datalist id="paramNames"></datalist>
+    </div>
+    <div class="ptable-wrap"><table><thead><tr><th>Name</th><th>Beschreibung</th><th>Wert</th><th>Einheit</th><th></th></tr></thead><tbody id="monTable"></tbody></table></div>
+  </section>
 </main>
 
+<!-- Steuerleiste -->
+<footer class="controlbar">
+  <div class="cb">
+    <span class="label">Zugriff</span>
+    <button class="switch warn" id="cbExcl" disabled><i></i>Exklusiv</button>
+  </div>
+  <div class="cb" style="min-width:190px">
+    <span class="label">Betriebszustand</span>
+    <span class="opstate" id="cbState">–</span>
+  </div>
+  <div class="cb">
+    <span class="label">Endstufe</span>
+    <button class="switch" id="cbEnable" disabled><i></i>Enable</button>
+  </div>
+  <div class="cb">
+    <span class="label">Stopp</span>
+    <button class="stop" id="cbStop" disabled title="Quick Stop">STOP</button>
+  </div>
+  <div class="cb grow">
+    <span class="label">Status</span>
+    <div class="info">
+      <span>Halt</span><span id="iHalt">–</span>
+      <span>Position</span><span id="iPos">–</span>
+      <span>Zugriff</span><span id="iAccess">–</span>
+      <span>Steuerungsart</span><span id="iMode">–</span>
+    </div>
+  </div>
+  <div class="cb grow" style="border-right:0">
+    <span class="label">Kommunikationsfehler</span>
+    <div class="commlog" id="commLog"><span class="none">keine</span></div>
+  </div>
+</footer>
+<div class="statusbar">
+  <span id="sbConn">Nicht verbunden</span>
+  <span id="sbCtl"></span>
+  <span class="right" id="sbTime"></span>
+</div>
+
+<!-- Verbindungsdialog -->
+<dialog id="connDlg">
+  <div class="dh"><h3>Verbindung</h3></div>
+  <div class="db">
+    <div class="tabs" id="connTabs" style="margin:0">
+      <button data-mode="serial" class="active">USB / Seriell</button>
+      <button data-mode="tcp">Netzwerk</button>
+      <button data-mode="sim">Simulator</button>
+    </div>
+    <div id="cm-serial" class="grid" style="gap:10px">
+      <div class="field"><label for="cSerial">Port</label>
+        <div class="row"><select id="cSerial" style="flex:1"></select><button class="btn" id="cRefresh" title="Neu suchen">↻</button></div></div>
+      <div class="row">
+        <div class="field" style="flex:1"><label for="cBaud">Baudrate</label>
+          <select id="cBaud"><option>9600</option><option selected>19200</option><option>38400</option><option>115200</option></select></div>
+        <div class="field" style="flex:1"><label for="cParity">Parität</label>
+          <select id="cParity"><option value="E" selected>Even</option><option value="N">None</option><option value="O">Odd</option></select></div>
+      </div>
+    </div>
+    <div id="cm-tcp" class="grid" style="gap:10px" hidden>
+      <div class="field"><label for="cHost">IP-Adresse</label><input id="cHost" placeholder="192.168.0.10"></div>
+      <div class="field"><label for="cPort">TCP-Port</label><input id="cPort" value="502"></div>
+    </div>
+    <p id="cm-sim" class="muted" hidden style="margin:0">Simulierter Antrieb zum Ausprobieren ohne Hardware.</p>
+    <div class="field"><label for="cUnit">Modbus-Adresse (Unit-ID)</label><input id="cUnit" value="1"></div>
+  </div>
+  <div class="df"><button class="btn" id="cCancel">Abbrechen</button><button class="btn primary" id="cGo">Verbinden</button></div>
+</dialog>
+<input type="file" id="fileIn" accept=".json,.lx32u" hidden>
+<div class="toast" id="toast"></div>
+
 <script>
+"use strict";
 const $ = (id) => document.getElementById(id);
-let mode = "serial", state = {}, params = [];
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+let S = {}, P = [], PBY = {}, values = {}, edits = {}, rowErr = {}, fileVals = {};
+let view = "overview", group = null, connMode = "serial", filter = "";
 
 async function api(path, body) {
-  const opts = body === undefined ? {} : {
-    method: "POST", headers: {"Content-Type": "application/json", "X-Lexium": "1"},
-    body: JSON.stringify(body),
-  };
+  const opts = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json", "X-Lexium": "1"}, body: JSON.stringify(body)};
   const res = await fetch(path, opts);
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
-
-function flash(el, text, good) {
-  el.textContent = text; el.className = "msg show " + (good ? "good" : "bad");
-  clearTimeout(el._t); el._t = setTimeout(() => el.className = "msg", good ? 3000 : 8000);
+function toast(text, bad) {
+  const t = $("toast"); t.textContent = text; t.className = "toast show" + (bad ? " bad" : "");
+  clearTimeout(t._h); t._h = setTimeout(() => t.className = "toast" + (bad ? " bad" : ""), bad ? 7000 : 3000);
 }
-
-function fmt(v, display) {
-  if (typeof v !== "number") return "–";
-  if (display === "hex") return "0x" + (v & 0xFFFF).toString(16).toUpperCase().padStart(4, "0");
-  return Number.isInteger(v) ? String(v) : v.toFixed(2).replace(/\.?0+$/, "");
+async function run(fn, okText) {
+  try { const r = await fn(); if (okText) toast(okText); return r; } catch (e) { toast(e.message, true); }
 }
+function fmt(v, p) {
+  if (v === null || v === undefined) return "–";
+  if (typeof v !== "number") return String(v);
+  if (p && p.display === "hex") return "0x" + (v >>> 0).toString(16).toUpperCase().padStart(4, "0");
+  if (p && p.options && p.options.length) { const o = p.options.find(o => o.value === v); if (o) return `${v} · ${o.name}`; }
+  return Number.isInteger(v) ? v.toLocaleString("de-DE") : v.toLocaleString("de-DE", {maximumFractionDigits: 4});
+}
+const range = (p) => (p.min ?? null) === null && (p.max ?? null) === null ? "" : `${p.min ?? "…"} … ${p.max ?? "…"}`;
+
+// --- Ansichten -----------------------------------------------------------
+function show(v) {
+  view = v;
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
+  document.querySelectorAll(".tb[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "params") renderTree(), renderTable();
+  if (v === "device" && S.connected && !$("devTable").children.length) loadDevice();
+  if (v === "modes") renderJogParams();
+  if (v === "io") renderIO();
+  if (v === "monitor") renderMonitor();
+}
+document.querySelectorAll(".tb[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
 
 // --- Verbindung ----------------------------------------------------------
-document.querySelectorAll("#modeTabs button").forEach(b => b.onclick = () => {
-  mode = b.dataset.mode;
-  document.querySelectorAll("#modeTabs button").forEach(x => x.classList.toggle("active", x === b));
-  ["serial", "tcp", "sim"].forEach(m => $("mode-" + m).hidden = m !== mode);
+document.querySelectorAll("#connTabs button").forEach(b => b.onclick = () => {
+  connMode = b.dataset.mode;
+  document.querySelectorAll("#connTabs button").forEach(x => x.classList.toggle("active", x === b));
+  ["serial", "tcp", "sim"].forEach(m => $("cm-" + m).hidden = m !== connMode);
 });
-
 async function loadPorts() {
-  const ports = await api("/api/ports");
-  const sel = $("serial");
+  const ports = await api("/api/ports"); const sel = $("cSerial");
   sel.innerHTML = ports.length ? "" : "<option value=''>Kein Port gefunden</option>";
   for (const p of ports) {
-    const o = document.createElement("option");
-    o.value = p.device; o.textContent = (p.lexium ? "★ " : "") + p.device.replace("/dev/", "") + " – " + p.label;
-    if (p.lexium) o.selected = true;
-    sel.appendChild(o);
+    const o = new Option((p.lexium ? "★ " : "") + p.device.replace("/dev/", "") + " – " + p.label, p.device);
+    if (p.lexium) o.selected = true; sel.add(o);
   }
 }
-$("refreshPorts").onclick = loadPorts;
-
-$("connect").onclick = async () => {
-  const cfg = {unit: +$("unit").value || 1};
-  if (mode === "serial") Object.assign(cfg, {serial: $("serial").value, baud: +$("baud").value, parity: $("parity").value});
-  if (mode === "tcp") Object.assign(cfg, {host: $("host").value.trim(), port: +$("tport").value || 502});
-  if (mode === "sim") cfg.simulate = true;
-  $("connect").disabled = true;
-  try { render(await api("/api/connect", cfg)); flash($("connMsg"), "Verbunden", true); }
-  catch (e) { flash($("connMsg"), e.message); $("connect").disabled = false; }
+$("cRefresh").onclick = loadPorts;
+$("cCancel").onclick = () => $("connDlg").close();
+$("cGo").onclick = async () => {
+  const cfg = {unit: +$("cUnit").value || 1};
+  if (connMode === "serial") Object.assign(cfg, {serial: $("cSerial").value, baud: +$("cBaud").value, parity: $("cParity").value});
+  if (connMode === "tcp") Object.assign(cfg, {host: $("cHost").value.trim(), port: +$("cPort").value || 502});
+  if (connMode === "sim") cfg.simulate = true;
+  $("cGo").disabled = true;
+  const r = await run(() => api("/api/connect", cfg), "Verbunden");
+  $("cGo").disabled = false;
+  if (r) { $("connDlg").close(); render(r); values = {}; edits = {}; if (view === "params") renderTable(); }
 };
-$("disconnect").onclick = async () => render(await api("/api/disconnect", {}));
 
-// --- Steuerung -----------------------------------------------------------
-const CONFIRM = {
-  fault_reset: "Fault Reset senden? Der Antrieb wechselt danach in „Switch on disabled“.",
-  enable: "ENDSTUFE EINSCHALTEN?\n\nDer Motor wird bestromt und kann sich bewegen. Nur fortfahren, wenn der Arbeitsbereich frei und gesichert ist.",
-  disable: "Endstufe ausschalten?",
-  quick_stop: "Quick Stop auslösen?",
+// --- Werkzeugleiste: Aktionen --------------------------------------------
+const ACT = {
+  connect: () => { loadPorts(); $("connDlg").showModal(); },
+  disconnect: async () => render(await api("/api/disconnect", {})),
+  eeprom: () => {
+    if (!confirm("Aktuelle Parameterwerte dauerhaft im EEPROM des Antriebs speichern?")) return;
+    run(() => api("/api/eeprom", {}), "Parameter im EEPROM gespeichert");
+  },
+  save: () => {
+    const merged = {...values, ...edits};
+    if (!Object.keys(merged).length) return toast("Noch keine Parameter geladen – erst unter „Parameter“ laden.", true);
+    const data = {tool: "Lexium 32U Inbetriebnahme", saved: new Date().toISOString(), device: S.target || "", values: merged};
+    download(`lexium32u_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.json`, JSON.stringify(data, null, 1), "application/json");
+  },
+  open: () => $("fileIn").click(),
 };
-document.querySelectorAll(".ctl").forEach(b => b.onclick = async () => {
-  const action = b.dataset.action;
-  if (action !== "quick_stop" && !confirm(CONFIRM[action])) return;
-  try { render(await api("/api/control", {action})); flash($("ctlMsg"), "Gesendet: " + b.textContent, true); }
-  catch (e) { flash($("ctlMsg"), e.message); }
-});
+document.querySelectorAll(".tb[data-act]").forEach(b => b.onclick = () => ACT[b.dataset.act]());
+$("fileIn").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = "";
+  try {
+    const data = JSON.parse(await f.text()); let n = 0, skipped = 0;
+    fileVals = data.values || {};
+    for (const [name, v] of Object.entries(fileVals)) {
+      const p = PBY[name]; if (!p || !p.writable) { skipped++; continue; }
+      if (values[name] !== v) { edits[name] = v; n++; }
+    }
+    show("params");
+    toast(`${f.name}: ${n} Werte weichen vom geladenen Stand ab (gelb markiert). ${skipped} nicht beschreibbare übersprungen. Erst „Alle laden“, dann vergleichen, dann senden.`);
+  } catch (err) { toast("Datei nicht lesbar: " + err.message, true); }
+};
+function download(name, text, type) {
+  const a = Object.assign(document.createElement("a"), {href: URL.createObjectURL(new Blob([text], {type})), download: name});
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
 
-// --- Aufzeichnung --------------------------------------------------------
+// --- Parameterfenster ----------------------------------------------------
+const groupsOf = () => {
+  const g = {}; for (const p of P) (g[p.group] ||= []).push(p);
+  return Object.keys(g).sort((a, b) => (a.startsWith("Istwerte") - b.startsWith("Istwerte")) || a.localeCompare(b, "de")).map(k => [k, g[k]]);
+};
+function renderTree() {
+  const t = $("tree");
+  const q = filter.toLowerCase();
+  let html = `<input id="pFilter" placeholder="Suchen (Name oder Beschreibung)" value="${esc(filter)}">`;
+  let section = "";
+  for (const [g, list] of groupsOf()) {
+    const n = q ? list.filter(p => p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q)).length : list.length;
+    if (!n) continue;
+    const sec = g.startsWith("Istwerte") ? "Istwerte & Status" : "Einstellungen";
+    if (sec !== section) { html += `<div class="sect">${sec}</div>`; section = sec; }
+    const mark = list.some(p => p.name in edits) ? '<span class="mark" title="Ungesendete Änderungen"></span>' : "";
+    html += `<button data-g="${esc(g)}" class="${g === group ? "active" : ""}">${esc(g.replace("Istwerte: ", ""))}${mark}<span class="n">${n}</span></button>`;
+  }
+  t.innerHTML = html;
+  const inp = $("pFilter");
+  inp.oninput = () => { filter = inp.value; const pos = inp.selectionStart; renderTree(); renderTable(); $("pFilter").focus(); $("pFilter").setSelectionRange(pos, pos); };
+  t.querySelectorAll("button[data-g]").forEach(b => b.onclick = () => { group = b.dataset.g; renderTree(); renderTable(); });
+}
+function renderTable() {
+  if (!group) group = groupsOf()[0]?.[0];
+  const list = filter ? P.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()) || p.short.toLowerCase().includes(filter.toLowerCase())) : P.filter(p => p.group === group);
+  $("pSub").textContent = filter ? `Suche: ${list.length} Treffer` : `${group} · ${list.length} Parameter`;
+  const tb = $("ptable");
+  tb.innerHTML = list.map(p => {
+    const v = p.name in edits ? edits[p.name] : values[p.name];
+    const cls = [p.name in edits ? "mod" : "", rowErr[p.name] ? "err" : "", fileVals[p.name] !== undefined && values[p.name] !== undefined && fileVals[p.name] !== values[p.name] ? "diff" : ""].join(" ");
+    let cell;
+    if (!p.writable || !S.control_enabled) {
+      cell = `<span class="ro" title="${esc(rowErr[p.name] || (p.writable ? "Schreiben gesperrt (--enable-control)" : "nur lesbar"))}">${esc(rowErr[p.name] ? "n. v." : fmt(values[p.name], p))}</span>`;
+    } else if (p.options.length) {
+      cell = `<select data-n="${p.name}"><option value="">–</option>${p.options.map(o => `<option value="${o.value}" ${o.value === v ? "selected" : ""}>${o.value} · ${esc(o.name)}</option>`).join("")}</select>`;
+    } else {
+      cell = `<input data-n="${p.name}" value="${v ?? ""}" inputmode="decimal" title="${esc(range(p))}">`;
+    }
+    return `<tr class="${cls}"><td class="name" title="${esc(p.description)}">${p.name}</td><td class="val">${cell}</td><td>${esc(p.unit)}</td>
+      <td title="${esc(p.description)}">${esc(p.short)}</td><td class="num">${esc(range(p))}</td><td class="num">${p.default ?? ""}</td><td class="num">${p.address}</td></tr>`;
+  }).join("") || `<tr><td colspan="7" class="empty">Keine Parameter</td></tr>`;
+  tb.querySelectorAll("[data-n]").forEach(el => el.onchange = () => {
+    const p = PBY[el.dataset.n], raw = el.value.replace(",", ".");
+    if (raw === "") { delete edits[p.name]; return renderTable(), renderTree(); }
+    const v = +raw;
+    if (isNaN(v)) return toast("Bitte eine Zahl eingeben", true), renderTable();
+    if ((p.min ?? -Infinity) > v || (p.max ?? Infinity) < v) return toast(`${p.name}: Wert außerhalb ${range(p)}`, true), renderTable();
+    if (v === values[p.name]) delete edits[p.name]; else edits[p.name] = v;
+    renderTable(); renderTree();
+  });
+}
+async function loadParams(list, label) {
+  if (!S.connected) return toast("Nicht verbunden", true);
+  const prog = $("pProg"), bar = prog.firstElementChild; prog.hidden = false;
+  const chunk = 20;
+  for (let i = 0; i < list.length; i += chunk) {
+    const names = list.slice(i, i + chunk).map(p => p.name);
+    try {
+      const r = await api("/api/read_many", {names});
+      for (const [n, x] of Object.entries(r)) { if ("value" in x) { values[n] = x.value; delete rowErr[n]; } else rowErr[n] = x.error; }
+    } catch (e) { toast(e.message, true); break; }
+    bar.style.width = Math.min(100, (i + chunk) / list.length * 100) + "%";
+    if (view === "params") renderTable();
+  }
+  setTimeout(() => { prog.hidden = true; bar.style.width = 0; }, 600);
+  toast(`${label} geladen`);
+}
+async function sendParams(list) {
+  const todo = list.filter(p => p.name in edits);
+  if (!todo.length) return toast("Keine Änderungen zum Senden");
+  if (!confirm(`${todo.length} geänderte Parameter an den Antrieb senden?\n\n${todo.slice(0, 12).map(p => `${p.name} = ${edits[p.name]}`).join("\n")}${todo.length > 12 ? "\n…" : ""}`)) return;
+  let ok = 0;
+  for (const p of todo) {
+    try { const r = await api("/api/write", {name: p.name, value: edits[p.name]}); values[p.name] = r.value; delete edits[p.name]; delete rowErr[p.name]; ok++; }
+    catch (e) { rowErr[p.name] = e.message; toast(`${p.name}: ${e.message}`, true); }
+  }
+  renderTable(); renderTree();
+  if (ok) toast(`${ok} Parameter gesendet (RAM). Für dauerhafte Übernahme „EEPROM“ wählen.`);
+}
+$("pLoadGroup").onclick = () => loadParams(P.filter(p => p.group === group), group);
+$("pLoadAll").onclick = () => loadParams(P, "Alle Parameter");
+$("pSendGroup").onclick = () => sendParams(P.filter(p => p.group === group));
+$("pSendAll").onclick = () => sendParams(P);
+$("pExport").onclick = () => {
+  const rows = [["Name", "Wert", "Einheit", "Beschreibung", "Modbus"]].concat(
+    P.filter(p => p.name in values).map(p => [p.name, String(values[p.name]).replace(".", ","), p.unit, p.short, p.address]));
+  if (rows.length < 2) return toast("Noch keine Werte geladen", true);
+  download("lexium32u_parameter.csv", "﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n"), "text/csv");
+};
+
+// --- Betriebsarten: Jog ---------------------------------------------------
+const JOG_PARAMS = ["JOGv_slow", "JOGv_fast", "JOGmethod", "JOGstep"];
+async function renderJogParams() {
+  const box = $("jogParams");
+  box.innerHTML = JOG_PARAMS.filter(n => PBY[n]).map(n => {
+    const p = PBY[n];
+    const input = p.options.length
+      ? `<select data-j="${n}">${p.options.map(o => `<option value="${o.value}">${esc(o.text || o.name)}</option>`).join("")}</select>`
+      : `<input data-j="${n}" inputmode="decimal">`;
+    return `<div class="row"><div class="field" style="flex:1"><label>${esc(p.short)} <span class="mono">${n}</span>${p.unit ? " · " + esc(p.unit) : ""}</label>${input}</div>
+      <button class="btn" data-js="${n}">Übernehmen</button></div>`;
+  }).join("");
+  if (S.connected) {
+    const r = await run(() => api("/api/read_many", {names: JOG_PARAMS}));
+    for (const [n, x] of Object.entries(r || {})) { const el = box.querySelector(`[data-j="${n}"]`); if (el && "value" in x) { el.value = x.value; values[n] = x.value; } }
+  }
+  box.querySelectorAll("[data-js]").forEach(b => b.onclick = async () => {
+    const n = b.dataset.js, v = +box.querySelector(`[data-j="${n}"]`).value;
+    const r = await run(() => api("/api/write", {name: n, value: v}), `${n} übernommen`);
+    if (r) values[n] = r.value;
+  });
+}
+let jogTimer = null, jogFast = false;
+function jogStart(dir, btn) {
+  if (btn.disabled) return;
+  btn.classList.add("on");
+  const send = () => api("/api/jog", {direction: dir, fast: jogFast}).catch(e => { jogStop(); toast(e.message, true); });
+  send(); clearInterval(jogTimer); jogTimer = setInterval(send, 100);
+}
+function jogStop() {
+  if (jogTimer === null) return;
+  clearInterval(jogTimer); jogTimer = null;
+  document.querySelectorAll(".jogbtn").forEach(b => b.classList.remove("on"));
+  api("/api/jog", {direction: 0}).catch(() => {});
+}
+for (const [id, dir] of [["jogPos", 1], ["jogNeg", -1]]) {
+  const b = $(id);
+  b.addEventListener("pointerdown", e => { b.setPointerCapture(e.pointerId); jogStart(dir, b); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => b.addEventListener(ev, jogStop));
+}
+window.addEventListener("blur", jogStop);
+document.addEventListener("visibilitychange", () => document.hidden && jogStop());
+$("jogFast").onclick = () => { jogFast = !jogFast; $("jogFast").classList.toggle("on", jogFast); };
+
+// --- E/A -----------------------------------------------------------------
+let ioFunc = {};
+function renderIO() {
+  const di = S.io?.di, dq = S.io?.dq;
+  const led = (pre, i, bits) => {
+    const f = ioFunc[`IOfunct_${pre}${i}`]; const p = PBY[`IOfunct_${pre}${i}`];
+    const fname = f !== undefined && p ? (p.options.find(o => o.value === f)?.text || p.options.find(o => o.value === f)?.name || f) : "";
+    return `<div class="led ${bits !== null && bits !== undefined && bits >> i & 1 ? "on" : ""}"><i></i><div><b>${pre}${i}</b><small>${esc(fname)}</small></div></div>`;
+  };
+  $("diLeds").innerHTML = [0, 1, 2, 3, 4, 5].map(i => led("DI", i, di)).join("");
+  $("dqLeds").innerHTML = [0, 1, 2].map(i => led("DQ", i, dq)).join("");
+}
+$("ioLoad").onclick = async () => {
+  const names = P.filter(p => /^IOfunct_D[IQ]\d$/.test(p.name)).map(p => p.name);
+  const r = await run(() => api("/api/read_many", {names}), "Signalfunktionen geladen");
+  for (const [n, x] of Object.entries(r || {})) if ("value" in x) ioFunc[n] = x.value;
+  renderIO();
+};
+
+// --- Geräteinfo / Fehlerspeicher / Monitor -------------------------------
+async function loadDevice() {
+  const d = await run(() => api("/api/device_info")); if (!d) return;
+  $("dSub").textContent = d.target;
+  $("devKpis").innerHTML = `<div class="card kpi"><div class="val" style="font-size:24px">${esc(d.firmware || "–")}</div><div class="name">Firmware</div></div>
+    <div class="card kpi"><div class="val" style="font-size:24px">${esc(S.control_mode || "–")}</div><div class="name">Steuerungsart</div></div>`;
+  $("devTable").innerHTML = d.items.map(i => `<tr><td class="name">${i.name}</td><td>${esc(i.short)}</td><td class="num">${"value" in i ? esc(fmt(i.value, PBY[i.name])) + " " + esc(i.unit || "") : `<span class="muted">${esc(i.error)}</span>`}</td></tr>`).join("");
+}
+$("devLoad").onclick = loadDevice;
+$("errLoad").onclick = async () => {
+  const list = await run(() => api("/api/error_memory", {})); if (!list) return;
+  $("errTable").innerHTML = list.length ? list.map((e, i) => `<tr><td>${i + 1}</td><td class="name">${e.code}</td><td>${e.class ?? ""}</td><td>${esc(e.text)}</td>
+    <td class="num">${e.time !== undefined ? esc(fmtHours(e.time)) : ""}</td><td class="num">${e.qual ?? ""}</td><td class="num">${e.enable_cycl ?? ""}</td></tr>`).join("")
+    : `<tr><td colspan="7" class="empty">Fehlerspeicher ist leer</td></tr>`;
+};
+const fmtHours = (s) => `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, "0")} min`;
+function renderMonitor() {
+  const w = S.watch || [];
+  $("monTable").innerHTML = w.length ? w.map(n => {
+    const p = PBY[n] || {}, v = S.watch_values?.[n];
+    return `<tr><td class="name">${n}</td><td>${esc(p.short || "")}</td><td class="num">${esc(fmt(v?.value, p))}</td><td>${esc(p.unit || "")}</td>
+      <td><button class="btn" data-rm="${n}">Entfernen</button></td></tr>`;
+  }).join("") : `<tr><td colspan="5" class="empty">Noch keine Parameter im Monitor</td></tr>`;
+  $("monTable").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => setWatch(w.filter(x => x !== b.dataset.rm)));
+}
+async function setWatch(names) { const r = await run(() => api("/api/watch", {names})); if (r) render(r); renderMonitor(); }
+$("monAddBtn").onclick = () => {
+  const n = $("monAdd").value.trim(); if (!PBY[n]) return toast(`Unbekannter Parameter: ${n}`, true);
+  setWatch([...(S.watch || []), n]); $("monAdd").value = "";
+};
+
+// --- Aufzeichnung ---------------------------------------------------------
+const COLORS = ["#3DCD58", "#42B4E6", "#E47F00", "#B10043", "#0A2F24", "#9FA0A4", "#FFD100", "#8AE19B"];
+let hidden = new Set();
+function renderChart() {
+  const hist = S.history || [];
+  const chans = [...new Set(hist.flatMap(h => Object.keys(h).filter(k => k !== "time")))];
+  $("legend").innerHTML = chans.map((c, i) => `<label><input type="checkbox" data-c="${c}" ${hidden.has(c) ? "" : "checked"}><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(c)}
+    <span class="muted">${esc(fmt(hist.at(-1)?.[c], PBY[c]))} ${esc(PBY[c]?.unit || "")}</span></label>`).join("");
+  $("legend").querySelectorAll("input").forEach(cb => cb.onchange = () => { cb.checked ? hidden.delete(cb.dataset.c) : hidden.add(cb.dataset.c); renderChart(); });
+  const cv = $("chart"), dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+  cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  g.strokeStyle = "#E8E8E8"; g.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { const y = 10 + i * (h - 20) / 4; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  chans.forEach((c, i) => {
+    if (hidden.has(c)) return;
+    const vals = hist.map(x => x[c]).filter(v => typeof v === "number"); if (vals.length < 2) return;
+    let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+    g.strokeStyle = COLORS[i % COLORS.length]; g.lineWidth = 2; g.beginPath();
+    vals.forEach((v, k) => { const x = k / (vals.length - 1) * w, y = h - 10 - (v - lo) / (hi - lo) * (h - 20); k ? g.lineTo(x, y) : g.moveTo(x, y); });
+    g.stroke();
+  });
+}
 $("recStart").onclick = async () => render(await api("/api/record/start", {}));
 $("recStop").onclick = async () => render(await api("/api/record/stop", {}));
 $("recDl").onclick = () => location.href = "/api/record.csv";
 
-// --- Parameter -----------------------------------------------------------
-async function loadParams() {
-  params = await api("/api/params");
-  const tb = $("params"); tb.innerHTML = "";
-  for (const p of params) {
-    const tr = document.createElement("tr");
-    tr.innerHTML = `<td><b>${p.name}</b> ${p.verified ? '<span class="badge ok">geprüft</span>' : '<span class="badge">ungeprüft</span>'}</td>
-      <td class="muted">${p.description}</td><td class="num">${p.address}</td>
-      <td class="num" id="v-${p.name}">–</td>
-      <td><div class="wr"><button class="rd">Lesen</button>${p.writable ? '<input placeholder="Wert"><button class="wt">Schreiben</button>' : ""}</div></td>`;
-    tr.querySelector(".rd").onclick = () => readParam(p);
-    const wt = tr.querySelector(".wt");
-    if (wt) wt.onclick = () => writeParam(p, tr.querySelector("input").value);
-    tb.appendChild(tr);
+// --- Steuerleiste ---------------------------------------------------------
+$("cbExcl").onclick = async () => {
+  const on = !S.exclusive;
+  if (on && !confirm("EXKLUSIVEN ZUGRIFF ANFORDERN?\n\nDieses Tool wird zum alleinigen Steuerkanal. Bedienfeld und andere Kanäle können den Antrieb dann womöglich nicht mehr steuern. STO sowie die Eingänge Enable/Halt wirken laut Handbuch weiterhin.\n\nBeim Trennen wird der Zugriff automatisch freigegeben.")) return;
+  const r = await run(() => api("/api/exclusive", {on}), on ? "Exklusiver Zugriff aktiv" : "Exklusiver Zugriff freigegeben"); if (r) render(r);
+};
+$("cbEnable").onclick = async () => {
+  const on = S.status?.state !== "Operation enabled";
+  if (on && !confirm("ENDSTUFE EINSCHALTEN?\n\nDer Motor wird bestromt und kann sich bewegen. Nur fortfahren, wenn der Arbeitsbereich frei und gesichert ist.")) return;
+  const r = await run(() => api("/api/control", {action: on ? "enable" : "disable"}), on ? "Endstufe eingeschaltet" : "Endstufe ausgeschaltet"); if (r) render(r);
+};
+$("cbStop").onclick = async () => { jogStop(); const r = await run(() => api("/api/control", {action: "quick_stop"}), "Quick Stop ausgelöst"); if (r) render(r); };
+$("ovFaultReset").onclick = async () => {
+  if (!confirm("Fault Reset senden?")) return;
+  const r = await run(() => api("/api/control", {action: "fault_reset"}), "Fault Reset gesendet"); if (r) render(r);
+};
+
+// --- Darstellung ----------------------------------------------------------
+const KPI = [["_p_act", "Position"], ["_v_act", "Geschwindigkeit"], ["_I_act", "Motorstrom"], ["_UDC_act", "DC-Bus-Spannung"]];
+function spark(cv, vals) {
+  const dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr;
+  const g = cv.getContext("2d"); g.scale(dpr, dpr); if (vals.length < 2) return;
+  let lo = Math.min(...vals), hi = Math.max(...vals); if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
+  g.strokeStyle = "#3DCD58"; g.lineWidth = 1.8; g.beginPath();
+  vals.forEach((v, i) => { const x = i / (vals.length - 1) * w, y = h - 3 - (v - lo) / (hi - lo) * (h - 6); i ? g.lineTo(x, y) : g.moveTo(x, y); });
+  g.stroke();
+}
+function kpis(box, names) {
+  for (const [n, label] of names) {
+    let el = box.querySelector(`[data-k="${n}"]`);
+    if (!el) { el = Object.assign(document.createElement("div"), {className: "card kpi"}); el.dataset.k = n;
+      el.innerHTML = `<div class="val"></div><div class="name">${label} <span class="muted mono">${n}</span></div><canvas></canvas>`; box.appendChild(el); }
+    const v = S.live?.[n];
+    el.querySelector(".val").innerHTML = `${esc(fmt(v?.value))}<small>${esc(v?.unit || "")}</small>`;
+    spark(el.querySelector("canvas"), (S.history || []).map(h => h[n]).filter(x => typeof x === "number"));
   }
 }
-async function readParam(p) {
-  try { const r = await api("/api/read", {name: p.name}); $("v-" + p.name).textContent = fmt(r.value, p.display) + (p.unit ? " " + p.unit : ""); }
-  catch (e) { flash($("paramMsg"), p.name + ": " + e.message); }
-}
-async function writeParam(p, value) {
-  if (value === "" || isNaN(+value)) return flash($("paramMsg"), "Bitte eine Zahl eingeben");
-  if (!confirm(`${p.name} auf ${value} setzen?`)) return;
-  try { const r = await api("/api/write", {name: p.name, value: +value}); $("v-" + p.name).textContent = fmt(r.value, p.display); flash($("paramMsg"), p.name + " geschrieben", true); }
-  catch (e) { flash($("paramMsg"), p.name + ": " + e.message); }
-}
-$("readAll").onclick = async () => { for (const p of params) await readParam(p); };
-
-// --- Darstellung ---------------------------------------------------------
-const LABELS = {_p_act: "Position", _v_act: "Geschwindigkeit", _I_act: "Motorstrom", _UDC_act: "DC-Bus"};
-
-function spark(canvas, values) {
-  const dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
-  canvas.width = w * dpr; canvas.height = h * dpr;
-  const c = canvas.getContext("2d"); c.scale(dpr, dpr); c.clearRect(0, 0, w, h);
-  if (values.length < 2) return;
-  let lo = Math.min(...values), hi = Math.max(...values);
-  if (hi - lo < 1e-9) { lo -= 1; hi += 1; }
-  c.strokeStyle = getComputedStyle(document.body).getPropertyValue("--accent"); c.lineWidth = 1.5;
-  c.beginPath();
-  values.forEach((v, i) => {
-    const x = i / (values.length - 1) * w, y = h - 3 - (v - lo) / (hi - lo) * (h - 6);
-    i ? c.lineTo(x, y) : c.moveTo(x, y);
-  });
-  c.stroke();
-}
-
 function render(s) {
-  state = s;
-  const on = s.connected;
-  $("target").textContent = on ? s.target : "nicht verbunden";
-  $("pill").textContent = !on ? "Getrennt" : s.comm_error ? "Keine Antwort" : "Verbunden";
-  $("pill").className = "pill " + (!on ? "" : s.comm_error ? "err" : "on");
-  $("connect").disabled = on; $("disconnect").disabled = !on; $("readAll").disabled = !on;
-  $("commErr").textContent = s.comm_error || ""; $("commErr").className = "msg bad" + (s.comm_error ? " show" : "");
-
-  const st = s.status;
-  $("state").textContent = st ? st.state : "–";
-  $("state").className = "state " + (st ? (st.fault ? "fault" : st.state === "Operation enabled" ? "ok" : "") : "");
-  $("raw").textContent = "Statuswort " + (st ? st.raw : "–");
-  $("bits").innerHTML = (st ? st.bits : []).map(b => `<span class="chip ${b === "Fault" ? "bad" : ""}">${b}</span>`).join("");
+  S = s; const on = s.connected, st = s.status, ctl = s.control_enabled && on;
+  const enabled = st?.state === "Operation enabled";
+  // Kopf und Statusleiste
+  $("connPill").className = "conn-pill " + (!on ? "" : s.comm_error ? "err" : "on");
+  $("connText").textContent = !on ? "Nicht verbunden" : s.comm_error ? "Keine Antwort" : s.target;
+  $("sbConn").textContent = on ? `Verbunden: ${s.target}` : "Nicht verbunden";
+  $("sbCtl").innerHTML = s.control_enabled ? '<span class="free">Steuerung freigegeben</span>' : '<span class="lock">Nur lesen – Steuerung gesperrt (Start mit --enable-control)</span>';
+  $("sbTime").textContent = s.time ? "Stand " + s.time.slice(11, 19) : "";
+  document.querySelector('.tb[data-act="disconnect"]').disabled = !on;
+  document.querySelector('.tb[data-act="eeprom"]').disabled = !ctl;
+  // Steuerleiste
+  $("cbExcl").classList.toggle("on", !!s.exclusive); $("cbExcl").disabled = !ctl;
+  $("cbState").textContent = st ? st.state : "–"; $("cbState").className = "opstate" + (st?.fault ? " fault" : "");
+  $("cbEnable").classList.toggle("on", enabled); $("cbEnable").disabled = !ctl || !!st?.fault;
+  $("cbStop").disabled = !ctl;
+  $("iHalt").textContent = st ? (st.halt ? "aktiv" : "nein") : "–";
+  $("iPos").textContent = s.live?._p_act ? `${fmt(s.live._p_act.value)} ${s.live._p_act.unit}` : "–";
+  $("iAccess").textContent = s.access_info || "–";
+  $("iMode").textContent = on ? s.control_mode : "–";
+  const log = s.comm_log || [];
+  $("commLog").innerHTML = log.length ? log.slice(-6).reverse().map(e => `<div>${e.time} ${esc(e.text)}</div>`).join("") : '<span class="none">keine</span>';
+  // Übersicht
+  $("ovState").textContent = st ? st.state : "–"; $("ovState").className = "state-big" + (st?.fault ? " fault" : "");
+  $("ovRaw").textContent = "Statuswort " + (st ? st.raw : "–");
+  $("ovBits").innerHTML = (st?.bits || []).map(b => `<span class="chip ${b === "Fault" ? "bad" : ""}">${esc(b)}</span>`).join("");
   const er = s.error, hasErr = er && er.code !== "0000";
-  $("errbox").className = "errbox" + (hasErr && st && st.fault ? " bad" : "");
-  $("errCode").textContent = er ? er.code : "–";
-  $("errText").textContent = er ? er.text : "";
-
-  const tiles = $("tiles");
-  for (const [name, info] of Object.entries(s.live || {})) {
-    let t = document.getElementById("t-" + name);
-    if (!t) {
-      t = document.createElement("div"); t.className = "tile"; t.id = "t-" + name;
-      t.innerHTML = `<div class="name">${LABELS[name] || name} <span class="muted">${name}</span></div><div class="val"></div><canvas></canvas>`;
-      tiles.appendChild(t);
-    }
-    t.querySelector(".val").innerHTML = fmt(info.value) + `<small>${info.unit}</small>`;
-    spark(t.querySelector("canvas"), (s.history || []).map(h => h[name]).filter(v => typeof v === "number"));
-  }
-  if (!on) tiles.innerHTML = "";
-
-  const ctlOk = on && s.control_enabled;
-  document.querySelectorAll(".ctl").forEach(b => b.disabled = !ctlOk);
-  $("lockNote").hidden = s.control_enabled;
-  $("recStart").disabled = !on || s.recording; $("recStop").disabled = !s.recording;
-  $("recDl").disabled = !s.record_rows;
-  $("recDot").className = "dot" + (s.recording ? " live" : "");
-  $("recInfo").textContent = s.recording ? `Läuft seit ${s.record_started.slice(11)} · ${s.record_rows} Messungen`
-    : s.record_rows ? `${s.record_rows} Messungen bereit` : "Keine Aufzeichnung";
+  $("ovErrCard").className = "card errcard" + (hasErr && st?.fault ? " bad" : "");
+  $("ovErrCode").textContent = er ? er.code : "–"; $("ovErrText").textContent = er ? er.text : "";
+  $("ovFaultReset").disabled = !ctl || !st?.fault;
+  if (on) kpis($("ovKpis"), KPI); else $("ovKpis").innerHTML = "";
+  $("ovInfo").innerHTML = `<span>Zugriffskanal</span><span>${esc(s.access_info || "–")}</span><span>Exklusiver Zugriff</span><span>${s.exclusive ? "ja" : "nein"}</span>
+    <span>Steuerungsart</span><span>${esc(on ? s.control_mode : "–")}</span><span>Aktive Betriebsart</span><span>${esc(s.opmode?.name || "–")}</span>
+    <span>Digitaleingänge</span><span class="mono">${s.io?.di != null ? s.io.di.toString(2).padStart(6, "0") : "–"}</span>`;
+  const steps = [
+    ["Verbinden", "USB, Netzwerk oder Simulator", on, () => ACT.connect()],
+    ["Fehler beheben", hasErr && st?.fault ? `Fehler ${er.code} steht an` : "kein Fehler aktiv", on && !st?.fault, () => show("errors")],
+    ["Exklusiven Zugriff holen", "nötig zum Steuern über USB", !!s.exclusive, null],
+    ["Endstufe einschalten", "Schalter „Enable“ unten", enabled, null],
+    ["Tippbetrieb testen", "Motor kurz in beide Richtungen bewegen", false, () => show("modes")],
+    ["Parameter sichern", "Datei speichern und ins EEPROM schreiben", false, () => show("params")],
+  ];
+  $("steps").innerHTML = steps.map(([t, d, done], i) => `<div class="step ${done ? "done" : ""}"><div class="t">${t}<small>${esc(d)}</small></div>${steps[i][3] ? `<button class="btn" data-step="${i}">Öffnen</button>` : ""}</div>`).join("");
+  $("steps").querySelectorAll("[data-step]").forEach(b => b.onclick = steps[+b.dataset.step][3]);
+  // Betriebsarten
+  $("mSub").textContent = "Aktive Betriebsart: " + (s.opmode?.name || "–");
+  const canJog = ctl && enabled;
+  $("jogPos").disabled = $("jogNeg").disabled = !canJog;
+  if (!canJog && jogTimer !== null) jogStop();
+  $("jogHint").textContent = !s.control_enabled ? "Steuerung gesperrt – Tool mit --enable-control starten."
+    : !on ? "Nicht verbunden." : !s.exclusive ? "Zuerst exklusiven Zugriff holen (unten links)." : !enabled ? "Endstufe einschalten (Schalter „Enable“ unten)." : "Bereit.";
+  if (view === "modes") kpis($("jogKpis"), [["_v_act", "Geschwindigkeit"], ["_p_act", "Position"]]);
+  if (view === "io") renderIO();
+  if (view === "monitor") renderMonitor();
+  if (view === "record") renderChart();
+  $("recStart").disabled = !on || s.recording; $("recStop").disabled = !s.recording; $("recDl").disabled = !s.record_rows;
+  $("rSub").textContent = s.recording ? `Aufzeichnung läuft seit ${s.record_started.slice(11)} · ${s.record_rows} Messungen` : s.record_rows ? `${s.record_rows} Messungen aufgezeichnet` : "Verlauf der letzten zwei Minuten";
 }
 
 async function tick() {
-  try { render(await api("/api/state")); } catch (e) { $("pill").textContent = "Server weg"; $("pill").className = "pill err"; }
-  setTimeout(tick, state.connected ? 500 : 1500);
+  try { render(await api("/api/state")); } catch { $("connPill").className = "conn-pill err"; $("connText").textContent = "Server nicht erreichbar"; }
+  setTimeout(tick, S.connected ? 500 : 1500);
 }
-
-loadPorts(); loadParams(); tick();
+(async () => {
+  P = await api("/api/params"); PBY = Object.fromEntries(P.map(p => [p.name, p]));
+  $("paramNames").innerHTML = P.map(p => `<option value="${p.name}">${esc(p.short)}</option>`).join("");
+  show("overview"); tick();
+})();
 </script>
 </body>
 </html>

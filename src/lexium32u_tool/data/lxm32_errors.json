@@ -1,0 +1,2433 @@
+{
+ "source": "Lexium32M Servoantrieb Benutzerhandbuch, 0198441113766.14 (07.2022), Fehlerbehebung",
+ "errors": {
+  "1100": {
+   "class": 0,
+   "text": "Parameter außerhalb zulässigem Wertebereich Der eingegebene Wert lag außerhalb des zulässigen Wertebereichs für diesen Parameter. Der eingegebene Wert muss"
+  },
+  "1101": {
+   "class": 0,
+   "text": "Parameter nicht vorhanden Von der Parameter-Verwaltung erkannter Fehler Parameter (Index) nicht vorhanden. Anderen Parameter wählen (Index)."
+  },
+  "1102": {
+   "class": 0,
+   "text": "Parameter nicht vorhanden Von der Parameter-Verwaltung erkannter Fehler Parameter (Subindex) nicht vorhanden. Anderen Parameter wählen (Subindex)."
+  },
+  "1103": {
+   "class": 0,
+   "text": "Schreiben des Parameters nicht zulässig (READ only) Schreibzugriff auf Read-Only-Parameter. Nur in schreibbare Parameter schreiben."
+  },
+  "1104": {
+   "class": 0,
+   "text": "Schreibzugriff verweigert (keine Zugriffsrechte) Zugriff auf den Parameter ist nur im Expertenmodus möglich. Schreibzugriff Experte erforderlich."
+  },
+  "1105": {
+   "class": 0,
+   "text": "Block Upload/Download nicht initialisiert --"
+  },
+  "1106": {
+   "class": 0,
+   "text": "Befehl nicht erlaubt, wenn Endstufe aktiviert ist Befehl nicht erlaubt, während Endstufe aktiviert ist (Betriebszustand Operation Enabled oder Quick Stop …"
+  },
+  "1107": {
+   "class": 0,
+   "text": "Zugriff durch andere Schnittstelle verriegelt Zugriff durch anderen Kanal belegt (Beispiel: Inbetriebnahmesoftware ist aktiv und es erfolgt gleichzeitig ein …"
+  },
+  "1108": {
+   "class": 0,
+   "text": "Datei kann nicht hochgeladen werden: Falsche Datei-ID --"
+  },
+  "1109": {
+   "class": 1,
+   "text": "Daten, die nach einem Netzausfall gespeichert wurden, sind ungültig --"
+  },
+  "110A": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Kein Bootloader verfügbar --"
+  },
+  "110B": {
+   "class": 3,
+   "text": "Konfigurationsfehler festgestellt. Zusätzliche Informationen im Fehlerspeicher geben die Modbus-Registeradresse an."
+  },
+  "110D": {
+   "class": 1,
+   "text": "Grundkonfiguration des Antriebsverstärkers nach Werkseinstellung notwendig. „First Setup“ (FSU) wurde nicht oder nicht vollständig durchgeführt. Einen First …"
+  },
+  "110E": {
+   "class": 0,
+   "text": "Es wurde ein Parameter geändert, der einen Neustart des Antriebsverstärkers erfordert. Wird nur von der Inbetriebnahmesoftware angezeigt. Nach Veränderung …"
+  },
+  "110F": {
+   "class": 0,
+   "text": "Funktion bei dieser Geräteausführung nicht verfügbar Diese spezielle Geräteausführung unterstützt die Funktion oder den Parameterwert nicht. Sicherstellen, …"
+  },
+  "1110": {
+   "class": 0,
+   "text": "Falsche Datei-ID für Upload oder Download Diese spezielle Geräteausführung unterstützt diese Art von Datei nicht. Sicherstellen, dass Sie den richtigen …"
+  },
+  "1111": {
+   "class": 0,
+   "text": "Dateiübertragung nicht richtig initialisiert Eine vorhergehende Dateiübertragung wurde abgebrochen. -"
+  },
+  "1112": {
+   "class": 0,
+   "text": "Sperrung der Konfiguration nicht möglich Ein externes Tool hat versucht, die Konfiguration des Antriebsverstärkers für Upload oder Download zu sperren. Wenn ein"
+  },
+  "1113": {
+   "class": 0,
+   "text": "System nicht gesperrt für Übertragung der Konfiguration Ein externes Tool hat versucht, die Konfiguration des Antriebsverstärkers zu übertragen, ohne den …"
+  },
+  "1114": {
+   "class": 4,
+   "text": "Download der Konfiguration abgebrochen"
+  },
+  "1115": {
+   "class": 0,
+   "text": "Falsches Format der Konfigurationsdatei"
+  },
+  "1116": {
+   "class": 0,
+   "text": "Anfrage wird asynchron bearbeitet --"
+  },
+  "1117": {
+   "class": 0,
+   "text": "Asynchrone Anforderung gesperrt Eine Anforderung für ein Modul ist gesperrt, weil das Modul gerade eine andere Anforderung bearbeitet. -"
+  },
+  "1118": {
+   "class": 0,
+   "text": "Konfigurationsdaten inkompatibel mit dem Gerät Die Konfigurationsdaten enthalten Daten eines anderen Gerätes. Gerätetyp und Typ der Endstufe überprüfen."
+  },
+  "1119": {
+   "class": 0,
+   "text": "Falsche Datenlänge, zu viele Bytes --"
+  },
+  "111A": {
+   "class": 0,
+   "text": "Falsche Datenlänge, zu wenig Bytes --"
+  },
+  "111B": {
+   "class": 4,
+   "text": "Fehler bei Konfigurations-Download erkannt. Zusätzliche Informationen im Fehlerspeicher geben die Modbus-Registeradresse an. Bei einem …"
+  },
+  "111C": {
+   "class": 1,
+   "text": "Initialisierung der Neuberechnung der Skalierung nicht möglich Ein Parameter konnte nicht initialisiert werden. Die Adresse des Parameters, der den …"
+  },
+  "111D": {
+   "class": 3,
+   "text": "Der Ursprungszustand eines Parameters kann nicht wiederhergestellt werden, nachdem bei der Neuberechnung von Parametern mit Anwendereinheiten ein Fehler …"
+  },
+  "111E": {
+   "class": 1,
+   "text": "Start der Neuberechnung eines Datensatzes nicht möglich Ein Datensatz der Betriebsart Motion Sequence konnten nicht neu berechnet werden. Die Adresse des …"
+  },
+  "111F": {
+   "class": 1,
+   "text": "Neuberechnung nicht möglich. Ungültiger Skalierungsfaktor Sicherstellen, dass kein ungewollter Skalierungsfaktor angegeben wurde. Einen anderen …"
+  },
+  "1120": {
+   "class": 1,
+   "text": "Start der Neuberechnung der Skalierung nicht möglich Ein Parameter konnte nicht neu berechnet werden. Die Adresse des Parameters, der diesen Zustand …"
+  },
+  "1121": {
+   "class": 0,
+   "text": "Falsche Reihenfolge der Schritte bei der Skalierung (Feldbus). Die Neuberechnung wurde vor der Initialisierung der Neuberechnung gestartet. Die …"
+  },
+  "1122": {
+   "class": 0,
+   "text": "Start der Neuberechnung der Skalierung nicht möglich Eine Neuberechnung der Skalierung ist bereits aktiv. Ende der laufenden Neuberechnung der Skalierung …"
+  },
+  "1123": {
+   "class": 0,
+   "text": "Parameter kann nicht geändert werden Eine Neuberechnung der Skalierung ist aktiv. Ende der laufenden Neuberechnung der Skalierung abwarten."
+  },
+  "1124": {
+   "class": 1,
+   "text": "Zeitüberschreitung bei der Neuberechnung der Skalierung Die Zeit zwischen der Initialisierung der Neuberechnung und dem Start der Neuberechnung wurde …"
+  },
+  "1125": {
+   "class": 1,
+   "text": "Skalierung nicht möglich Die Skalierungsfaktoren für Position, Geschwindigkeit oder Beschleunigung/Verzögerung überschreiten die internen …"
+  },
+  "1126": {
+   "class": 0,
+   "text": "Konfiguration ist durch einen anderen Zugriffskanal gesperrt. -Anderen Zugriffskanal schließen (zum Beispiel andere Instanz der Inbetriebnahmesoftware)."
+  },
+  "1127": {
+   "class": 0,
+   "text": "Es wurde ein ungültiger Schlüssel empfangen --"
+  },
+  "1128": {
+   "class": 0,
+   "text": "Für den Manufacturing Test Firmware ist ein spezieller Login erforderlich --"
+  },
+  "1129": {
+   "class": 0,
+   "text": "Testschritt noch nicht gestartet --"
+  },
+  "112D": {
+   "class": 0,
+   "text": "Die Konfiguration der Flanken wird nicht unterstützt Der gewählte Capture-Eingang unterstützt keine gleichzeitige Erkennung von steigender Flanke und …"
+  },
+  "112F": {
+   "class": 0,
+   "text": "Einstellungen für Zeitfilter können nicht geändert werden Positionserfassung mit einem Zeitfilter ist bereits aktiv. Die Filtereinstellungen können nicht …"
+  },
+  "1130": {
+   "class": 0,
+   "text": "Falsche Parametereinstellung Der Parameter ENC_ModeOfMaEnc ist auf „Velocity And Position“ eingestellt. Der Parameter ErrorResp_PDiffEncM ist auf „Error …"
+  },
+  "1131": {
+   "class": 0,
+   "text": "Funktion nicht verfügbar Funktion nicht verfügbar -"
+  },
+  "1132": {
+   "class": 0,
+   "text": "Falsche Größe der Konfigurationsdatei (ungerade Anzahl Bytes) Ungültige Byteanzahl Wiederholen. Wenden Sie sich an den Kundendienst von Schneider Electric, …"
+  },
+  "1140": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Lese-oder Schreibzugriff auf Datei zurückgewiesen (z. B. aufgrund eines ungültigen Zugriffskanals) Ungültigen Zugriffskanal …"
+  },
+  "1141": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Speicherplatz unzureichend --"
+  },
+  "1142": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Ungültiges Passwort Kein Passwort festgelegt (Passwort = 0). Das verwendete Passwort stimmt nicht mit dem festgelegten Passwort"
+  },
+  "1143": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Fehler mit unbestimmbarer Fehlerursache erkannt --"
+  },
+  "1144": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Ungültige Prüfsumme --"
+  },
+  "1145": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Hardware-Version unterstützt keine Dateiübertragung über Feldbus Die Hardware-Version des Antriebsverstärkers bietet keine …"
+  },
+  "1146": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Ungültiger Datei-Header --"
+  },
+  "1147": {
+   "class": 0,
+   "text": "Dateiübertragung über Feldbus: Datei kann nicht gespeichert werden oder existiert bereits. Kein Speicher für die Konfigurationsdatei verfügbar oder …"
+  },
+  "1300": {
+   "class": 3,
+   "text": "Sicherheitsbezogene Funktion STO aktiviert (STO_A, STO_B)"
+  },
+  "1301": {
+   "class": 4,
+   "text": "STO_A und STO_B mit unterschiedlichen Pegeln"
+  },
+  "1302": {
+   "class": 0,
+   "text": "Sicherheitsbezogene Funktion STO aktiviert (STO_A, STO_B)"
+  },
+  "1310": {
+   "class": 2,
+   "text": "Frequenz des externen Führungssignals zu hoch"
+  },
+  "1311": {
+   "class": 0,
+   "text": "Konfiguration der ausgewählten Signaleingangsfunktion oder Signalausgangsfunktion nicht möglich Die gewählte Signaleingangsfunktion oder …"
+  },
+  "1312": {
+   "class": 0,
+   "text": "Endschaltersignal oder Referenzschaltersignal nicht definiert für Signaleingangsfunktion Referenzbewegungen erfordern Endschalter. Den Eingängen sind keine …"
+  },
+  "1313": {
+   "class": 0,
+   "text": "Die konfigurierte Entprellzeit kann mit dieser Signaleingangsfunktion nicht verwendet werden Die Signaleingangsfunktion für diesen Eingang unterstützt die …"
+  },
+  "1314": {
+   "class": 4,
+   "text": "Mindestens zwei Signaleingänge haben dieselbe Signaleingangsfunktion. Mindestens zwei Signaleingänge haben dieselbe Signaleingangsfunktion."
+  },
+  "1315": {
+   "class": 0,
+   "text": "Frequenz des Führungssignals ist zu hoch."
+  },
+  "1316": {
+   "class": 1,
+   "text": "Positionserfassung über Signaleingang zur Zeit nicht möglich"
+  },
+  "1317": {
+   "class": 0,
+   "text": "Störeinkopplung am Anschluss PTI"
+  },
+  "1318": {
+   "class": 0,
+   "text": "Die gewählte Verwendungsart der Analogeingänge ist nicht möglich. Für mindestens zwei Analogeingänge wurde dieselbe Verwendungsart konfiguriert. …"
+  },
+  "1501": {
+   "class": 4,
+   "text": "Systemfehler erkannt: DriveCom Zustandsmaschine unbestimmbarer Zustand --"
+  },
+  "1502": {
+   "class": 4,
+   "text": "Systemfehler erkannt: HWL Low-Level-Zustandsmaschine unbestimmbarer Zustand --"
+  },
+  "1503": {
+   "class": 1,
+   "text": "Quick Stop über Feldbus ausgelöst Über den Feldbus wurde ein Quick Stop ausgelöst. Der Optionscode Quick Stop wurde auf -1 oder -2 gesetzt, was dazu führt, …"
+  },
+  "1600": {
+   "class": 0,
+   "text": "Oszilloskop: Keine zusätzlichen Daten verfügbar. --"
+  },
+  "1601": {
+   "class": 0,
+   "text": "Oszilloskop: Parametrierung unvollständig --"
+  },
+  "1602": {
+   "class": 0,
+   "text": "Oszilloskop: Trigger-Variable wurde nicht definiert --"
+  },
+  "1606": {
+   "class": 0,
+   "text": "Logging ist noch aktiv --"
+  },
+  "1607": {
+   "class": 0,
+   "text": "Logging: Kein Trigger definiert --"
+  },
+  "1608": {
+   "class": 0,
+   "text": "Logging: Trigger-Option ungültig --"
+  },
+  "1609": {
+   "class": 0,
+   "text": "Logging: Kein Kanal ausgewählt --"
+  },
+  "160A": {
+   "class": 0,
+   "text": "Logging: Keine Daten verfügbar --"
+  },
+  "160B": {
+   "class": 0,
+   "text": "Logging des Parameters nicht möglich --"
+  },
+  "160C": {
+   "class": 1,
+   "text": "Autotuning: Trägheitsmoment außerhalb des zulässigen Bereichs Das Lastträgheitsmoment ist zu hoch. Überprüfen, ob das System frei beweglich ist."
+  },
+  "160E": {
+   "class": 1,
+   "text": "Autotuning: Testbewegung konnte nicht gestartet werden --"
+  },
+  "160F": {
+   "class": 1,
+   "text": "Autotuning: Endstufe kann nicht aktiviert werden. Autotuning wurde nicht im Betriebszustand Ready to Switch On gestartet. Autotuning starten, wenn der"
+  },
+  "1610": {
+   "class": 1,
+   "text": "Autotuning: Bearbeitung gestoppt Autotuning durch Anwenderbefehl beendet oder wegen erkannten Fehlers im Antriebsverstärker abgebrochen (siehe zusätzliche …"
+  },
+  "1611": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Parameter konnte beim Autotuning nicht geschrieben werden. Zusätzliche Informationen im Fehlerspeicher geben die …"
+  },
+  "1612": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Parameter konnte beim Autotuning nicht gelesen werden --"
+  },
+  "1613": {
+   "class": 1,
+   "text": "Autotuning: Maximal zulässiger Bewegungsbereich überschritten"
+  },
+  "1614": {
+   "class": 0,
+   "text": "Autotuning: Bereits aktiv Autotuning wurde zweimal gleichzeitig gestartet oder ein Autotuning-Parameter wird während des Autotunings (Parameter AT_dis und …"
+  },
+  "1615": {
+   "class": 0,
+   "text": "Autotuning: Dieser Parameter kann nicht geändert werden, solange Autotuning aktiv ist Parameter AT_gain oder AT_J werden beim Autotuning geschrieben."
+  },
+  "1617": {
+   "class": 1,
+   "text": "Autotuning: Reibmoment oder Lastmoment zu hoch Der maximale Strom wurde erreicht (Parameter CTRL_I_max). Überprüfen, ob das System frei beweglich ist."
+  },
+  "1618": {
+   "class": 1,
+   "text": "Autotuning: Optimierung abgebrochen Der interne Autotuning-Vorgang wurde nicht abgeschlossen; möglicherweise war die Positionsabweichung zu hoch."
+  },
+  "1619": {
+   "class": 0,
+   "text": "Autotuning: Der Geschwindigkeitssprung im Parameter AT_n_ref ist nicht ausreichend Parameter AT_n_ref < 2 * AT_n_ tolerance."
+  },
+  "1620": {
+   "class": 1,
+   "text": "Autotuning: Lastmoment zu hoch Produktdimensionierung für die Maschinenlast ungeeignet. Erkanntes Maschinenträgheitsmoment ist zu hoch im Verhältnis zum …"
+  },
+  "1621": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Berechnungsfehler --"
+  },
+  "1622": {
+   "class": 0,
+   "text": "Autotuning: Autotuning kann nicht durchgeführt werden Autotuning kann nur durchgeführt werden, wenn keine Betriebsart aktiv ist. Aktive Betriebsart beenden oder"
+  },
+  "1623": {
+   "class": 1,
+   "text": "Autotuning: Abbruch des Autotunings durch eine HALT-Anforderung Autotuning kann nur durchgeführt werden, wenn keine Betriebsart aktiv ist. Aktive …"
+  },
+  "1A00": {
+   "class": 0,
+   "text": "Systemfehler erkannt: FIFO Speicherüberlauf --"
+  },
+  "1A01": {
+   "class": 3,
+   "text": "Motor wurde getauscht (anderer Motortyp)"
+  },
+  "1A03": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Hardware und Firmware passen nicht zusammen --"
+  },
+  "1B00": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Falsche Parameter für Motor und Endstufe"
+  },
+  "1B02": {
+   "class": 3,
+   "text": "Zielwert zu hoch."
+  },
+  "1B04": {
+   "class": 2,
+   "text": "Produkt von Auflösung der Encoder-Simulation und Maximalgeschwindigkeit zu hoch"
+  },
+  "1B05": {
+   "class": 2,
+   "text": "Fehler erkannt bei Parameterumschaltung"
+  },
+  "1B06": {
+   "class": 3,
+   "text": "Wake & Shake kann nicht gestartet werden."
+  },
+  "1B07": {
+   "class": 0,
+   "text": "Die Motorgeschwindigkeit ist am Ende von Wake and Shake zu hoch. Der Motor war am Ende von Wake and Shake nicht im Stillstand. Je nach Mechanik kann der …"
+  },
+  "1B08": {
+   "class": 3,
+   "text": "Positionsunterschied bei Wake and Shake ist zu hoch. Eingegebene Motordaten nicht korrekt (insbesondere Motorwiderstand, Motor-Trägheitsmoment (bei …"
+  },
+  "1B09": {
+   "class": 0,
+   "text": "Der Sollstrom bei Wake and Shake wurde durch die I2t-Überwachung verringert. Der bei Wake and Shake verwendete Strom ist zu hoch. -"
+  },
+  "1B0A": {
+   "class": 0,
+   "text": "Der Sollstrom für Wake and Shake ist für die verwendete Endstufe möglicherweise zu hoch. Wake and Shake wird mit dem Nennstrom des Motors durchgeführt. Wenn …"
+  },
+  "1B0B": {
+   "class": 1,
+   "text": "Der Betriebszustand muss zu Beginn der Feststellung des Kommutierungs-Offsets Ready To Switch On sein. -Antriebsverstärker in den Betriebszustand Ready To …"
+  },
+  "1B0C": {
+   "class": 3,
+   "text": "Geschwindigkeit des Motors ist zu hoch. --"
+  },
+  "1B0D": {
+   "class": 3,
+   "text": "Der vom Velocity Observer ermittelte Geschwindigkeitswert ist zu hoch Systemträgheit für Berechnungen durch den Velocity Observer nicht korrekt. Dynamik des …"
+  },
+  "1B0E": {
+   "class": 3,
+   "text": "Kommutierungswinkel kann am Ende von Wake and Shake nicht ermittelt werden. Eingegebene Motordaten nicht korrekt (zum Beispiel Motorwiderstand, Motor-"
+  },
+  "1B0F": {
+   "class": 3,
+   "text": "Geschwindigkeitsabweichung zu hoch --"
+  },
+  "2300": {
+   "class": 3,
+   "text": "Endstufe Überstrom"
+  },
+  "2301": {
+   "class": 3,
+   "text": "Überstrom Bremswiderstand"
+  },
+  "3200": {
+   "class": 3,
+   "text": "Überspannung DC-Bus"
+  },
+  "3201": {
+   "class": 3,
+   "text": "Unterspannung DC-Bus (Abschaltschwelle)"
+  },
+  "3202": {
+   "class": 2,
+   "text": "Unterspannung DC-Bus (Quick Stop-Schwelle)"
+  },
+  "3206": {
+   "class": 0,
+   "text": "Unterspannung DC-Bus, fehlende Netzversorgung, Unterspannung Netzversorgung oder Überspannung Netzversorgung"
+  },
+  "3300": {
+   "class": 0,
+   "text": "Die Wicklungsspannung des Motors ist niedriger als die Nennversorgungsspannung des Antriebsverstärkers. Wenn die Wicklungsspannung des Motors ist niedriger …"
+  },
+  "4100": {
+   "class": 3,
+   "text": "Übertemperatur Endstufe"
+  },
+  "4101": {
+   "class": 0,
+   "text": "Übertemperatur Endstufe"
+  },
+  "4102": {
+   "class": 0,
+   "text": "Überlast Endstufe Power (I2t)"
+  },
+  "4200": {
+   "class": 3,
+   "text": "Übertemperatur Gerät"
+  },
+  "4300": {
+   "class": 2,
+   "text": "Übertemperatur Motor"
+  },
+  "4301": {
+   "class": 0,
+   "text": "Übertemperatur Motor"
+  },
+  "4302": {
+   "class": 0,
+   "text": "Überbelastung des Motors (I2t)"
+  },
+  "4303": {
+   "class": 0,
+   "text": "Keine Überwachung der Motortemperatur Die Temperaturparameter (im elektronischen Typenschild des Motors, nichtflüchtigen Speicher des Encoders) sind nicht …"
+  },
+  "4304": {
+   "class": 0,
+   "text": "Der Encoder unterstützt keine Überwachung der Motortemperatur --"
+  },
+  "4402": {
+   "class": 0,
+   "text": "Überlast Bremswiderstand (I2t > 75%)"
+  },
+  "4404": {
+   "class": 0,
+   "text": "Überlast Transistor für Bremswiderstand"
+  },
+  "5101": {
+   "class": 0,
+   "text": "Spannungsversorgung für Modbus fehlt --"
+  },
+  "5102": {
+   "class": 4,
+   "text": "Versorgungsspannung Motor-Encoder"
+  },
+  "5200": {
+   "class": 4,
+   "text": "Fehler in der Verbindung zwischen Motor und Encoder erkannt"
+  },
+  "5201": {
+   "class": 4,
+   "text": "Kommunikationsfehler mit Motorencoder erkannt"
+  },
+  "5202": {
+   "class": 4,
+   "text": "Motor-Encoder wird nicht unterstützt"
+  },
+  "5203": {
+   "class": 4,
+   "text": "Anschlussfehler Motor-Encoder erkannt"
+  },
+  "5204": {
+   "class": 3,
+   "text": "Verbindung mit Motor-Encoder verloren"
+  },
+  "5206": {
+   "class": 0,
+   "text": "Kommunikationsfehler im Encoder erkannt"
+  },
+  "5207": {
+   "class": 1,
+   "text": "Funktion wird nicht unterstützt Hardware-Revision unterstützt die Funktion nicht. -"
+  },
+  "5302": {
+   "class": 4,
+   "text": "Der Motor erfordert eine PWM-Frequenz (16 kHz), die die Endstufe nicht unterstützt. Der Motor arbeitet nur mit einer PWM-Frequenz von 16 kHz (Eintrag im …"
+  },
+  "5430": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Lesefehler"
+  },
+  "5431": {
+   "class": 3,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher Schreibfehler"
+  },
+  "5432": {
+   "class": 3,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher Zustandsmaschine"
+  },
+  "5433": {
+   "class": 3,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher Adressfehler"
+  },
+  "5434": {
+   "class": 3,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher falsche Datenlänge"
+  },
+  "5435": {
+   "class": 4,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher nicht formatiert"
+  },
+  "5436": {
+   "class": 4,
+   "text": "Systemfehler: Nicht-flüchtiger Speicher inkompatible Struktur"
+  },
+  "5437": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Herstellerdaten)"
+  },
+  "5438": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Anwenderparameter)"
+  },
+  "5439": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Feldbus-Parameter)"
+  },
+  "543B": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Keine gültigen Herstellerdaten"
+  },
+  "543E": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Parameter NoInit)"
+  },
+  "543F": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Motorparameter)"
+  },
+  "5441": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (globaler Regelkreisparametersatz)"
+  },
+  "5442": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Regelkreisparametersatz 1)"
+  },
+  "5443": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Regelkreisparametersatz 2)"
+  },
+  "5444": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Parameter NoReset)"
+  },
+  "5445": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Hardware-Informationen)"
+  },
+  "5446": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (für Netzausfalldaten)"
+  },
+  "5447": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Datensätze Betriebsart Motion Sequence)"
+  },
+  "5448": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Kommunikationsfehler Speicherkarte"
+  },
+  "5449": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkartenbus belegt"
+  },
+  "544A": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Verwaltungsdaten)"
+  },
+  "544B": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (DeviceNet-Daten)"
+  },
+  "544C": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher ist schreibgeschützt"
+  },
+  "544D": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkarte"
+  },
+  "544E": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkarte"
+  },
+  "544F": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkarte"
+  },
+  "5451": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Keine Speicherkarte verfügbar"
+  },
+  "5452": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Daten auf der Speicherkarte und im Gerät passen nicht zusammen"
+  },
+  "5453": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Inkompatible Daten auf der Speicherkarte"
+  },
+  "5454": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkapazität der erkannten Speicherkarte nicht ausreichend"
+  },
+  "5455": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherkarte nicht korrekt formatiert"
+  },
+  "5456": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Speicherkarte ist schreibgeschützt"
+  },
+  "5457": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Inkompatible Speicherkarte"
+  },
+  "5462": {
+   "class": 0,
+   "text": "Speicherkarte implizit vom Gerät beschrieben"
+  },
+  "5468": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (Gerätename)"
+  },
+  "5469": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (SNMP-Informationen)"
+  },
+  "546A": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler"
+  },
+  "546B": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Nicht-flüchtiger Speicher Prüfsummenfehler (LLDP MIB-Daten)"
+  },
+  "546C": {
+   "class": 0,
+   "text": "Nicht-flüchtiger Speicher Datei nicht verfügbar --"
+  },
+  "546D": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Prüfsummenfehler im nicht-flüchtigen Speicher (IM-Daten)"
+  },
+  "5500": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Timeout bei Datenübertragung --"
+  },
+  "5501": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Empfangenes Toggle-Bit passt nicht Software-Watchdog Sicherheitsmodul eSM (CPU_A) -"
+  },
+  "5502": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Timeout bei Lese-/Schreibanforderung --"
+  },
+  "5503": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Ungültige Reaktion bei Lese-/ Schreibanforderung --"
+  },
+  "5504": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Sicherheitsmodul nicht verfügbar --"
+  },
+  "5505": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Unbestimmbarer Sicherheitsmodul-Typ --"
+  },
+  "5506": {
+   "class": 1,
+   "text": "Fehler bei Schreibzugriff auf Sicherheitsmodul über Feldbus erkannt. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an. --"
+  },
+  "5507": {
+   "class": 3,
+   "text": "Ein Fault Reset wurde vom Sicherheitsmodul eSM nicht bearbeitet. Das Sicherheitsmodul eSM konnte ein Fault Reset nicht bearbeiten, zum Beispiel, weil es …"
+  },
+  "5600": {
+   "class": 3,
+   "text": "Phasenfehler Motoranschluss erkannt"
+  },
+  "5603": {
+   "class": 3,
+   "text": "Kommutierungsfehler erkannt. Zusätzliche Informationen im Fehlerspeicher geben Internal_ DeltaQuep an."
+  },
+  "6102": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Interner Softwarefehler"
+  },
+  "6103": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Überlauf System-Stack"
+  },
+  "6104": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Division durch Null (intern) --"
+  },
+  "6105": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Überlauf bei 32-Bit Berechnung (intern) --"
+  },
+  "6106": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Größe der Datenschnittstelle passt nicht"
+  },
+  "6107": {
+   "class": 0,
+   "text": "Parameter außerhalb Wertebereich (Berechnungsfehler erkannt) --"
+  },
+  "6108": {
+   "class": 0,
+   "text": "Funktion nicht verfügbar --"
+  },
+  "6109": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Interne Bereichsüberschreitung --"
+  },
+  "610A": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Berechneter Wert kann nicht als 32-Bit-Wert dargestellt werden --"
+  },
+  "610D": {
+   "class": 0,
+   "text": "Fehler im Auswahlparameter erkannt Falscher Parameterwert ausgewählt. Zu schreibenden Wert des Parameters überprüfen."
+  },
+  "610E": {
+   "class": 4,
+   "text": "Systemfehler erkannt: 24 VDC unterhalb der Spannungsschwelle für Abschaltung --"
+  },
+  "610F": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Interne Timer-Basis fehlt (Timer0)"
+  },
+  "6111": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Speicherbereich gesperrt"
+  },
+  "6112": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Zu wenig Speicher"
+  },
+  "6113": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Berechneter Wert kann nicht als 16-Bit-Wert dargestellt werden --"
+  },
+  "6114": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Nicht zulässiger Funktionsaufruf von Interrupt-Service-Routine Falsche Programmierung -"
+  },
+  "6117": {
+   "class": 0,
+   "text": "Haltebremse kann nicht manuell geöffnet werden. Die Haltebremse kann nicht manuell geöffnet werden, weil sie noch manuell geschlossen ist. Zunächst vom …"
+  },
+  "7100": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Ungültige Endstufendaten"
+  },
+  "7110": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Interner Bremswiderstand Interner Bremswiderstand nicht funktionsfähig oder nicht angeschlossen. Wenden Sie sich an den"
+  },
+  "7111": {
+   "class": 0,
+   "text": "Der Parameterwert kann nicht geändert werden, weil der externe Bremswiderstand aktiv ist. Es wurde versucht, den Wert eines der Parameter RESext_ton, …"
+  },
+  "7112": {
+   "class": 2,
+   "text": "Kein externer Bremswiderstand angeschlossen Der externe Bremswiderstand wurde aktiviert (Parameter RESint_ext), es wurde aber kein externer Bremswiderstand …"
+  },
+  "7120": {
+   "class": 4,
+   "text": "Ungültige Motordaten"
+  },
+  "7121": {
+   "class": 2,
+   "text": "Systemfehler erkannt: Kommunikation Motor-Encoder"
+  },
+  "7122": {
+   "class": 4,
+   "text": "Ungültige Motordaten"
+  },
+  "7124": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Motor-Encoder nicht funktionsfähig"
+  },
+  "7125": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Längenangabe für Anwenderdaten zu groß"
+  },
+  "7129": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Motorgeber"
+  },
+  "712C": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Kommunikation mit Encoder nicht möglich"
+  },
+  "712D": {
+   "class": 4,
+   "text": "Elektronisches Typenschild des Motors nicht gefunden"
+  },
+  "712F": {
+   "class": 0,
+   "text": "Kein Datensegment des elektronischen Motor-Typenschilds --"
+  },
+  "7132": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Motorkonfiguration kann nicht geschrieben werden --"
+  },
+  "7133": {
+   "class": 0,
+   "text": "Motorkonfiguration kann nicht geschrieben werden --"
+  },
+  "7134": {
+   "class": 4,
+   "text": "Unvollständige Motorkonfiguration"
+  },
+  "7135": {
+   "class": 4,
+   "text": "Format wird nicht unterstützt"
+  },
+  "7136": {
+   "class": 4,
+   "text": "Der mit dem Parameter MotEnctype ausgewählte Encoder-Typ ist nicht korrekt"
+  },
+  "7137": {
+   "class": 4,
+   "text": "Fehler bei der internen Umrechnung der Motorkonfiguration erkannt"
+  },
+  "7138": {
+   "class": 4,
+   "text": "Parameter der Motorkonfiguration außerhalb zulässigem Wertebereich"
+  },
+  "7139": {
+   "class": 0,
+   "text": "Encoder-Offset: Datensegment im Encoder ist nicht korrekt. --"
+  },
+  "713A": {
+   "class": 3,
+   "text": "Justagewert beim Encoder des Fremdmotors wurde noch nicht festgelegt."
+  },
+  "7200": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Kalibrierung Analog/Digital-Wandler bei Herstellung / falsche BLE-Datei"
+  },
+  "7320": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Ungültiger Encoder-Parameter"
+  },
+  "7321": {
+   "class": 3,
+   "text": "Zeitüberschreitung beim Lesen der Absolutposition aus dem Encoder"
+  },
+  "7327": {
+   "class": 0,
+   "text": "Fehler-Bit in Hiperface-Antwort gesetzt"
+  },
+  "7328": {
+   "class": 4,
+   "text": "Motor-Encoder: Fehler bei Positionsauswertung erkannt"
+  },
+  "7329": {
+   "class": 0,
+   "text": "Motor-Encoder Signal ‚Warn‘"
+  },
+  "7330": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Motor-Encoder (Hiperface)"
+  },
+  "7331": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Initialisierung des Motor-Encoders"
+  },
+  "7335": {
+   "class": 0,
+   "text": "Kommunikation mit Motor-Encoder aktiv"
+  },
+  "733F": {
+   "class": 4,
+   "text": "Amplitude des Analogsignals des Encoders zu klein"
+  },
+  "7340": {
+   "class": 3,
+   "text": "Lesen der Absolutposition abgebrochen"
+  },
+  "7341": {
+   "class": 0,
+   "text": "Übertemperatur Encoder"
+  },
+  "7342": {
+   "class": 2,
+   "text": "Übertemperatur Encoder"
+  },
+  "7343": {
+   "class": 0,
+   "text": "Unterschied zwischen Absolutposition und inkrementeller Position"
+  },
+  "7344": {
+   "class": 3,
+   "text": "Unterschied zwischen Absolutposition und inkrementeller Position"
+  },
+  "7345": {
+   "class": 0,
+   "text": "Amplitude des Analogsignals des Encoders zu groß, Grenzwert der AD-Wandlung überschritten Encodersignale unterliegen EMI (Schirmanschluss, Verdrahtung usw.)."
+  },
+  "7346": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Encoder nicht bereit"
+  },
+  "7347": {
+   "class": 0,
+   "text": "Systemfehler erkannt: Positionsinitialisierung nicht möglich Störeinkopplung auf analoge und digitale Encodersignale. Maßnahmen zur EMV überprüfen. Wenden …"
+  },
+  "7348": {
+   "class": 3,
+   "text": "Timeout beim Lesen der Encoder-Temperatur"
+  },
+  "7349": {
+   "class": 0,
+   "text": "Unterschied zwischen absoluten und analogen Encoder-Phasen Störeinkopplung auf analoge Encodersignale. Encoder nicht funktionsfähig. Maßnahmen zur EMV …"
+  },
+  "734A": {
+   "class": 3,
+   "text": "Amplitude der Analogsignale vom Encoders zu groß oder abgeschnitten"
+  },
+  "734B": {
+   "class": 0,
+   "text": "Auswertung der Positionssignale des analogen Encoders nicht korrekt"
+  },
+  "734D": {
+   "class": 0,
+   "text": "Indexpuls nicht verfügbar für Encoder"
+  },
+  "734E": {
+   "class": 4,
+   "text": "Fehler in analogen Signalen vom Encoder erkannt. Zusätzliche Informationen im Fehlerspeicher geben Internal_DeltaQuep an."
+  },
+  "7500": {
+   "class": 0,
+   "text": "RS485/Modbus: Überlauf-Fehler erkannt"
+  },
+  "7501": {
+   "class": 0,
+   "text": "RS485/Modbus: Framing-Fehler erkannt"
+  },
+  "7502": {
+   "class": 0,
+   "text": "RS485/Modbus: Parity-Fehler erkannt"
+  },
+  "7503": {
+   "class": 0,
+   "text": "RS485/Modbus: Empfangsfehler erkannt"
+  },
+  "7601": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Unbestimmbarer Encoder-Typ"
+  },
+  "7602": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Encodermodul und gewählter Maschinen-Encoder-Typ passen nicht zusammen"
+  },
+  "7603": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Encodermodul und gewählter Motor-Encoder-Typ passen nicht zusammen"
+  },
+  "7604": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Encodermodul parametriert, aber kein Encodermodul erkannt"
+  },
+  "7605": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Kein Motor-Encoder-Typ gewählt für Encodermodul"
+  },
+  "7606": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Kein Maschinen-Encoder-Typ gewählt für Encodermodul"
+  },
+  "7607": {
+   "class": 4,
+   "text": "Encodermodul kann nicht erkannt werden"
+  },
+  "7608": {
+   "class": 4,
+   "text": "Überstrom Spannungsversorgung Encodermodul"
+  },
+  "7609": {
+   "class": 4,
+   "text": "Encoder nicht am Encodermodul angeschlossen."
+  },
+  "760A": {
+   "class": 3,
+   "text": "Encodermodul in Steckplatz 2 fehlt."
+  },
+  "760C": {
+   "class": 2,
+   "text": "Maximale Encoder-Frequenz überschritten"
+  },
+  "760D": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Verwendung des Encodermoduls nicht korrekt"
+  },
+  "760E": {
+   "class": 2,
+   "text": "Positionsauswertungsfehler (Fehler bei Signalerkennung erkannt)"
+  },
+  "760F": {
+   "class": 0,
+   "text": "Falsche Positionsauswertung (Störeinkopplung erkannt)"
+  },
+  "7610": {
+   "class": 0,
+   "text": "Resolver: Positionsnachführung verloren, Position ist ungenau"
+  },
+  "7611": {
+   "class": 2,
+   "text": "Resolver: Signalabschwächung, Position ist ungenau"
+  },
+  "7612": {
+   "class": 3,
+   "text": "Resolver: Signalverlust, Position unzuverlässig"
+  },
+  "7613": {
+   "class": 3,
+   "text": "Resolver: Störeinkopplung auf Signalkommunikation"
+  },
+  "7614": {
+   "class": 3,
+   "text": "Fehler erkannt bei Spannungsversorgung für Resolver."
+  },
+  "7615": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Encodermodul RES nicht bereit für Positionsauswertung"
+  },
+  "7616": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Resolver Timeout"
+  },
+  "7617": {
+   "class": 1,
+   "text": "Geschwindigkeit des Resolvers ist zu hoch."
+  },
+  "7618": {
+   "class": 4,
+   "text": "Encoder 2 Fehler Hall-Sensor erkannt"
+  },
+  "7619": {
+   "class": 4,
+   "text": "Kommunikation zwischen Modul und Encoder nicht korrekt"
+  },
+  "761A": {
+   "class": 0,
+   "text": "Kommunikation zwischen Modul und Encoder nicht korrekt"
+  },
+  "761B": {
+   "class": 4,
+   "text": "Angeschlossener EnDat-Encoder-Typ wird nicht unterstützt"
+  },
+  "761C": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Ungültige Parametereinstellung SSI-Encoder"
+  },
+  "761D": {
+   "class": 2,
+   "text": "Maximale Geschwindigkeit des Encoders überschritten"
+  },
+  "761E": {
+   "class": 2,
+   "text": "Übertemperatur Encodermodul"
+  },
+  "761F": {
+   "class": 2,
+   "text": "Fehler bei Positionsauswertung erkannt (AB Encodersignale)"
+  },
+  "7620": {
+   "class": 4,
+   "text": "Prüfsummenfehler in EnDat Encoder-Daten erkannt"
+  },
+  "7621": {
+   "class": 1,
+   "text": "Laufzeitkompensation nicht erfolgreich"
+  },
+  "7622": {
+   "class": 0,
+   "text": "Resolver Timeout"
+  },
+  "7623": {
+   "class": 0,
+   "text": "Encoder-Absolutsignal ist nicht verfügbar"
+  },
+  "7624": {
+   "class": 0,
+   "text": "Absolutposition für Encoder 2 kann nicht gesetzt werden"
+  },
+  "7625": {
+   "class": 0,
+   "text": "Absolutposition für Encoder 1 kann nicht gesetzt werden."
+  },
+  "7626": {
+   "class": 4,
+   "text": "Überlauffehler bei Encoder-Skalierung erkannt"
+  },
+  "7627": {
+   "class": 4,
+   "text": "Konfigurationsfehler erkannt: Ungültige Parametereinstellung BiSS-Encoder"
+  },
+  "7628": {
+   "class": 0,
+   "text": "Bits 'War' oder 'Err' des BiSS-Encoders sind gesetzt"
+  },
+  "7629": {
+   "class": 3,
+   "text": "Initialisierungsfehler erkannt: BiSS"
+  },
+  "7701": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Timeout bei Verbindung zur Endstufe"
+  },
+  "7702": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Ungültige Daten von Endstufe empfangen"
+  },
+  "7703": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Datenaustausch mit Endstufe unterbrochen"
+  },
+  "7704": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Austausch der Identifikationsdaten von Endstufe nicht erfolgreich"
+  },
+  "7705": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Prüfsumme der Identifikationsdaten von Endstufe falsch"
+  },
+  "7706": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Kein Identifikations-Frame von Endstufe empfangen"
+  },
+  "7707": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Art der Endstufe und Herstellungsdaten passen nicht zusammen -Wenden Sie sich an den Kundendienst von Schneider Electric."
+  },
+  "7708": {
+   "class": 4,
+   "text": "PIC Versorgungsspannung zu niedrig"
+  },
+  "7709": {
+   "class": 4,
+   "text": "Systemfehler erkannt: Ungültige Anzahl von Daten empfangen"
+  },
+  "770A": {
+   "class": 2,
+   "text": "PIC empfing Daten mit falscher Parität"
+  },
+  "7800": {
+   "class": 1,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler der Klasse 1 geforced"
+  },
+  "7801": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler der Klasse 2 geforced"
+  },
+  "7802": {
+   "class": 3,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler der Klasse 3 geforced"
+  },
+  "7803": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler der Klasse 4 geforced"
+  },
+  "7804": {
+   "class": 3,
+   "text": "Modul eSM: Verzögerung für Quick Stop nicht ausreichend"
+  },
+  "7805": {
+   "class": 1,
+   "text": "Modul eSM: Fehler bei Safe Operating Stop (SOS) erkannt"
+  },
+  "7806": {
+   "class": 1,
+   "text": "Modul eSM: Safely Limited Speed (SLS) in der Maschinenbetriebsart Einrichtbetrieb (Setup Mode) überschritten"
+  },
+  "780A": {
+   "class": 2,
+   "text": "Modul eSM: /ESTOP-Signal für NOT-HALT ausgelöst"
+  },
+  "780B": {
+   "class": 0,
+   "text": "Modul eSM: Nicht bereit für Fault Reset"
+  },
+  "780C": {
+   "class": 0,
+   "text": "Modul eSM: Nicht bereit für eSM Disable"
+  },
+  "780F": {
+   "class": 0,
+   "text": "Modul eSM: Parameter kann in diesem Betriebszustand nicht geschrieben werden"
+  },
+  "7810": {
+   "class": 0,
+   "text": "Modul eSM: Ungültiges Passwort"
+  },
+  "7811": {
+   "class": 0,
+   "text": "Modul eSM: Timeout beim Parameterdownload (Defaultwerte geladen)"
+  },
+  "7813": {
+   "class": 0,
+   "text": "Modul eSM: Parameterprüfsumme kann in diesem Betriebszustand nicht geschrieben werden"
+  },
+  "7814": {
+   "class": 0,
+   "text": "Modul eSM: Parameterprüfsumme falsch (Defaultwerte geladen)"
+  },
+  "7815": {
+   "class": 0,
+   "text": "Modul eSM: Untertemperatur"
+  },
+  "7816": {
+   "class": 0,
+   "text": "Modul eSM: Übertemperatur"
+  },
+  "7818": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: ESM5VDC Unterspannung"
+  },
+  "7819": {
+   "class": 2,
+   "text": "Modul eSM: Überlast Ausgänge Kanal A"
+  },
+  "781A": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: 5V Überspannung"
+  },
+  "781B": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: 5V Unterspannung"
+  },
+  "781D": {
+   "class": 2,
+   "text": "Modul eSM: ESMSTART: Maximal zulässige Pulsdauer überschritten"
+  },
+  "781E": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: RAM"
+  },
+  "781F": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Stapelüberlauf"
+  },
+  "7820": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Programmablaufkontrolle (Kommunikation)"
+  },
+  "7821": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Programmablaufkontrolle (Idle Task)"
+  },
+  "7825": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Firmware Prüfsumme"
+  },
+  "7826": {
+   "class": 0,
+   "text": "Modul eSM: Parameter außerhalb des zulässigen Wertebereichs"
+  },
+  "7827": {
+   "class": 2,
+   "text": "Modul eSM: Parameter-Prüfsummenfehler erkannt"
+  },
+  "7828": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: SPI Framing-Fehler erkannt"
+  },
+  "7829": {
+   "class": 4,
+   "text": "Modul eSM: Zustände der Eingänge Kanal A und Kanal B sind unterschiedlich"
+  },
+  "782A": {
+   "class": 2,
+   "text": "Modul eSM: Zustände der Ausgänge Kanal A und Kanal B sind unterschiedlich"
+  },
+  "782B": {
+   "class": 3,
+   "text": "Modul eSM: Systemfehler erkannt: Positionsauswertungs-Fehler erkannt (unterschiedliche Werte)"
+  },
+  "782C": {
+   "class": 3,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler erkannt bei Geschwindigkeitsauswertung (unterschiedliche Werte)"
+  },
+  "782F": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Fehler erkannt bei Dynamisierung des STO-Signals"
+  },
+  "7833": {
+   "class": 0,
+   "text": "Modul eSM: Systemfehler erkannt: Prüfsumme des nicht-flüchtigen Speichers falsch (Defaultwerte geladen)"
+  },
+  "7834": {
+   "class": 0,
+   "text": "Modul eSM: Sicherheitsmodul ausgetauscht (Defaultwerte geladen)"
+  },
+  "7835": {
+   "class": 4,
+   "text": "Modul eSM: Kommutierungsposition"
+  },
+  "7836": {
+   "class": 4,
+   "text": "Modul eSM: Parameter-Prüfsummen unterschiedlich"
+  },
+  "7837": {
+   "class": 0,
+   "text": "Modul eSM: Systemfehler erkannt: Boot-Programm: ungültige Adresse"
+  },
+  "7838": {
+   "class": 1,
+   "text": "Modul eSM: Safely Limited Speed (SLS) in der Maschinenbetriebsart Automatikbetrieb (Automatic Mode) überschritten"
+  },
+  "7839": {
+   "class": 2,
+   "text": "Modul eSM: Eingang ESMSTART ist Low statt High (automatischer Start)"
+  },
+  "783A": {
+   "class": 2,
+   "text": "Modul eSM: Eingang ESMSTART ist High statt Low (manueller Start)"
+  },
+  "783B": {
+   "class": 2,
+   "text": "Modul eSM: Schutztürquittierung: Das Quittierungssignal steht zu lange an."
+  },
+  "783C": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Betriebszustände der Zustandsmaschinen des Sicherheitsmoduls eSM nicht identisch"
+  },
+  "783F": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang AUXOUT1 (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "7840": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang /INTERLOCK_ OUT (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "7841": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang RELAY_OUT_ A (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "7842": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang CCM24V_ OUT_A (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "7843": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang AUXOUT1 (Querschluss zu 24 V erkannt)"
+  },
+  "7844": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang /INTERLOCK_ OUT (Querschluss zu 24 V erkannt)"
+  },
+  "7845": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang RELAY_OUT_ A (Querschluss zu 24 V erkannt)"
+  },
+  "7846": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang CCM24V_ OUT_A (Querschluss zu 24 V erkannt)"
+  },
+  "7848": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang ESMSTART_A"
+  },
+  "7849": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang SETUPENABLE_A"
+  },
+  "784A": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang SETUPMODE_A"
+  },
+  "784B": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang GUARD_A"
+  },
+  "784C": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang GUARD_ACK"
+  },
+  "784D": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang /INTERLOCK_IN_A"
+  },
+  "784E": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang /ESTOP_A"
+  },
+  "784F": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang NOTUSED_A"
+  },
+  "7850": {
+   "class": 2,
+   "text": "Modul eSM: Überlast Ausgänge Kanal B"
+  },
+  "7851": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: UART Überlauf/Framing-Fehler"
+  },
+  "7852": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: ResEnc (Encoderauflösung) steht auf 0"
+  },
+  "7853": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: CPU-Synchronisation"
+  },
+  "7854": {
+   "class": 2,
+   "text": "Modul eSM: Keine Motorbewegung seit 36 Stunden"
+  },
+  "7855": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Timeout hochpriore Tests (5 Sekunden)"
+  },
+  "7856": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Timeout niederpriore Tests"
+  },
+  "7857": {
+   "class": 2,
+   "text": "Modul eSM: Parameter dec_Qstop (Mindest-Verzögerung) steht auf 0"
+  },
+  "7858": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang AUXOUT2 (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "7859": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang /INTERLOCK_ OUT (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "785A": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang RELAY_OUT_ B (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "785B": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang CCM24V_ OUT_B (Querschluss zu anderem Ausgang erkannt)"
+  },
+  "785C": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang AUXOUT2 (Querschluss zu 24 V erkannt)"
+  },
+  "785D": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang /INTERLOCK_ OUT (Querschluss zu 24 V erkannt)"
+  },
+  "785E": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang RELAY_OUT_ B (Querschluss zu 24 V erkannt)"
+  },
+  "785F": {
+   "class": 2,
+   "text": "Modul eSM: Ausgang CCM24V_ OUT_B (Querschluss zu 24 V erkannt)"
+  },
+  "7861": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang ESMSTART_B"
+  },
+  "7862": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang SETUPENABLE_B"
+  },
+  "7863": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang SETUPMODE_B"
+  },
+  "7864": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang GUARD_B"
+  },
+  "7865": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang GUARD_ACK"
+  },
+  "7866": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang /INTERLOCK_IN_B"
+  },
+  "7867": {
+   "class": 2,
+   "text": "Modul eSM: Systemfehler erkannt: Eingang /ESTOP_B"
+  },
+  "786A": {
+   "class": 4,
+   "text": "Modul eSM: Untertemperatur"
+  },
+  "786C": {
+   "class": 2,
+   "text": "Modul eSM: ESM24VDC Überspannung"
+  },
+  "786D": {
+   "class": 4,
+   "text": "Modul eSM: Übertemperatur"
+  },
+  "786E": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Unterschiedliche Betriebszustände"
+  },
+  "7870": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Unterschiedliche Softwareversionen"
+  },
+  "7871": {
+   "class": 3,
+   "text": "Modul eSM: Fehler erkannt bei Safe Operating Stop (SOS) nach erkanntem Fehler"
+  },
+  "7872": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Software und Hardware sind inkompatibel"
+  },
+  "7873": {
+   "class": 1,
+   "text": "Modul eSM: Fehler erkannt bei Verzögerung auf Safely Limited Speed (SLS)"
+  },
+  "7874": {
+   "class": 2,
+   "text": "Modul eSM: Wiederholter Fehler erkannt bei Safe Operating Stop (SOS)"
+  },
+  "7875": {
+   "class": 4,
+   "text": "Modul eSM: Wiederholter Fehler erkannt bei Verzögerung für Quick Stop"
+  },
+  "7876": {
+   "class": 3,
+   "text": "Modul eSM: /INTERLOCK_IN nicht High (Timeout wenn t_Relay = 2)"
+  },
+  "7877": {
+   "class": 2,
+   "text": "Modul eSM: Eingang /INTERLOCK_ IN ist High, obwohl Ignore konfiguriert wurde"
+  },
+  "7878": {
+   "class": 2,
+   "text": "Modul eSM: Geschwindigkeitsgrenze für Maschinenbetriebsart Einrichtbetrieb (Setup Mode) (eSM_ v_maxSetup) ist höher als die Geschwindigkeitsgrenze für …"
+  },
+  "7879": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Unbestimmbarer Zustand der Zustandsmaschine des Sicherheitsmoduls eSM"
+  },
+  "787A": {
+   "class": 2,
+   "text": "Modul eSM: ESM24VDC Unterspannung"
+  },
+  "787D": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Asynchrone Kommunikation (UART/ SPI)"
+  },
+  "787E": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: RAM (Bit)"
+  },
+  "787F": {
+   "class": 4,
+   "text": "Modul eSM: Fehler Encodersignal erkannt"
+  },
+  "7880": {
+   "class": 2,
+   "text": "Modul eSM: Unbestimmbarer Dienst"
+  },
+  "7881": {
+   "class": 2,
+   "text": "Modul eSM: Parameter nicht vorhanden"
+  },
+  "7882": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: 3_3V Überspannung"
+  },
+  "7883": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: 3_3V Unterspannung"
+  },
+  "7884": {
+   "class": 4,
+   "text": "Modul eSM: Systemfehler erkannt: Temperaturfühler"
+  },
+  "7886": {
+   "class": 2,
+   "text": "Modul eSM: Keine Geschwindigkeitsgrenze für negative Bewegungsrichtung bei richtungsabhängiger SLS angegeben"
+  },
+  "7887": {
+   "class": 2,
+   "text": "Modul eSM: Geschwindigkeitsgrenze für SLS in negative Richtung wurde angegeben, aber richtungsabhängiges SLS wurde nicht aktiviert"
+  },
+  "7889": {
+   "class": 2,
+   "text": "Modul eSM: Reihenfolge der Geschwindigkeitsbegrenzungen für multiple SLS in positiver Richtung ist nicht korrekt"
+  },
+  "788A": {
+   "class": 2,
+   "text": "Modul eSM: Reihenfolge der Geschwindigkeitsbegrenzungen für multiple SLS in negativer Richtung ist nicht korrekt"
+  },
+  "788B": {
+   "class": 2,
+   "text": "Modul eSM: Ungültige Geschwindigkeitsbegrenzung für multiple SLS in positiver Richtung"
+  },
+  "788C": {
+   "class": 2,
+   "text": "Modul eSM: Ungültige Geschwindigkeitsbegrenzung für multiple SLS in negativer Richtung hat den Wert Null"
+  },
+  "788D": {
+   "class": 2,
+   "text": "Modul eSM: Zwei Typen von multiplen SLS gleichzeitig ausgewählt"
+  },
+  "7900": {
+   "class": 4,
+   "text": "Modul im Steckplatz für Feldbusmodule nicht richtig erkannt"
+  },
+  "7901": {
+   "class": 4,
+   "text": "Unbestimmbarer Feldbusmodul-Typ im Steckplatz für Feldbusmodule erkannt."
+  },
+  "7903": {
+   "class": 3,
+   "text": "Feldbusmodul in Steckplatz 3 fehlt"
+  },
+  "7904": {
+   "class": 0,
+   "text": "Parameterzugriffsfehler bei Feldbusmodul erkannt Feldbusmodul-Parameter existiert nicht oder kann nicht geschrieben werden. -"
+  },
+  "7905": {
+   "class": 3,
+   "text": "Feldbusmodul im Steckplatz 3 wurde getauscht"
+  },
+  "7906": {
+   "class": 0,
+   "text": "Interner Timeout bei Kommunikation mit dem Feldbusmodul Internen Kommunikation mit dem Feldbusmodul nicht korrekt. Feldbusmodul nicht funktionsfähig. EMI."
+  },
+  "7907": {
+   "class": 4,
+   "text": "Das im Steckplatz für Feldbusmodule erkannte Modul wird nicht unterstützt."
+  },
+  "7A05": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Kalibrierung Analog/Digital-Wandler bei Herstellung"
+  },
+  "7A06": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Initialisierung"
+  },
+  "7A07": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Nicht-flüchtiger Speicher Lesefehler erkannt, CRC passt nicht"
+  },
+  "7A08": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Nicht-flüchtiger Speicher Schreibfehler erkannt"
+  },
+  "7A09": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Nicht-flüchtiger Speicher Löschfehler erkannt"
+  },
+  "7A0A": {
+   "class": 3,
+   "text": "Modul IOM1: Systemfehler erkannt: Falsche Flash-API implementiert"
+  },
+  "7A0B": {
+   "class": 0,
+   "text": "Modul IOM1: Übertemperatur"
+  },
+  "7A0C": {
+   "class": 2,
+   "text": "Modul IOM1: Übertemperatur"
+  },
+  "7A0D": {
+   "class": 2,
+   "text": "Modul IOM1: Modul nicht verfügbar"
+  },
+  "7A0E": {
+   "class": 4,
+   "text": "Modul IOM1: Nicht funktionsfähig"
+  },
+  "7A0F": {
+   "class": 2,
+   "text": "Modul IOM1: Nicht funktionsfähig"
+  },
+  "7A10": {
+   "class": 4,
+   "text": "Modul IOM1: Nicht funktionsfähig"
+  },
+  "7A11": {
+   "class": 4,
+   "text": "Modul IOM1: Nicht funktionsfähig"
+  },
+  "7A12": {
+   "class": 2,
+   "text": "Modul IOM1: das Modul IOM1 wird für Begrenzung von Geschwindigkeit oder Drehmoment über Analogeingang benötigt"
+  },
+  "7A14": {
+   "class": 4,
+   "text": "Modul IOM1: Das Modul IOM1 wird in Kombination mit dem Feldbusmodul PROFINET nicht unterstützt"
+  },
+  "8110": {
+   "class": 0,
+   "text": "CANopen: Überlauf interne Empfangs-Queue (Nachricht verloren)"
+  },
+  "8120": {
+   "class": 0,
+   "text": "CANopen: CAN Controller im Zustand Error Passive"
+  },
+  "8131": {
+   "class": 0,
+   "text": "CANopen: Heartbeat oder Life Guard Fehler erkannt"
+  },
+  "8140": {
+   "class": 0,
+   "text": "CANopen: CAN Controller war im Zustand ‚Bus-Off‘, Kommunikation ist wieder möglich"
+  },
+  "8141": {
+   "class": 2,
+   "text": "CANopen: CAN Controller im Zustand ‚Bus-Off‘"
+  },
+  "8142": {
+   "class": 0,
+   "text": "CANopen: CAN Controller im Zustand ‚Bus-Off‘"
+  },
+  "8281": {
+   "class": 0,
+   "text": "CANopen: RxPDO1 konnte nicht verarbeitet werden"
+  },
+  "8282": {
+   "class": 0,
+   "text": "CANopen: RxPDO2 konnte nicht verarbeitet werden"
+  },
+  "8283": {
+   "class": 0,
+   "text": "CANopen: RxPDO3 konnte nicht verarbeitet werden"
+  },
+  "8284": {
+   "class": 0,
+   "text": "CANopen: RxPDO4 konnte nicht verarbeitet werden"
+  },
+  "8291": {
+   "class": 0,
+   "text": "CANopen: TxPdo konnte nicht verarbeitet werden"
+  },
+  "8292": {
+   "class": 0,
+   "text": "CANopen: TxPdo konnte nicht verarbeitet werden"
+  },
+  "8293": {
+   "class": 0,
+   "text": "CANopen: TxPdo konnte nicht verarbeitet werden"
+  },
+  "8294": {
+   "class": 0,
+   "text": "CANopen: TxPdo konnte nicht verarbeitet werden"
+  },
+  "82A0": {
+   "class": 0,
+   "text": "CANopen: Initialisierung CANopen Stack"
+  },
+  "82A1": {
+   "class": 0,
+   "text": "CANopen: Überlauf interne Sende-Queue (Nachricht verloren)"
+  },
+  "82B1": {
+   "class": 0,
+   "text": "CANopen: Das Data-Tunneling-Protokoll ist nicht Modbus RTU"
+  },
+  "82B2": {
+   "class": 0,
+   "text": "CANopen: Datenframe wird noch bearbeitet"
+  },
+  "A060": {
+   "class": 2,
+   "text": "Berechnete Geschwindigkeit für Betriebsart Electronic Gear zu hoch"
+  },
+  "A061": {
+   "class": 2,
+   "text": "Positionsänderung im Sollwert bei Betriebsart Electronic Gear zu groß."
+  },
+  "A065": {
+   "class": 0,
+   "text": "Parameter können nicht geschrieben werden"
+  },
+  "A066": {
+   "class": 0,
+   "text": "Teach-In Position kann nicht übernommen werden"
+  },
+  "A067": {
+   "class": 1,
+   "text": "Unzulässiger Wert im Datensatz. Zusätzliche Informationen im Fehlerspeicher geben die Datensatznummer (niederwertiges Byte) und den Eintrag (höherwertiges …"
+  },
+  "A068": {
+   "class": 0,
+   "text": "Offset-Positionierung nicht möglich"
+  },
+  "A069": {
+   "class": 0,
+   "text": "Einstellen der Offsetposition ist nicht möglich"
+  },
+  "A06B": {
+   "class": 2,
+   "text": "Positionsabweichung bei Betriebsart Electronic Gear zu groß."
+  },
+  "A300": {
+   "class": 0,
+   "text": "Verzögerung nach HALT-Anforderung noch aktiv HALT wurde zu früh aufgehoben. Es wurde ein neuer Befehl bereits gesendet, bevor der Motorstillstand nach einem …"
+  },
+  "A301": {
+   "class": 0,
+   "text": "Antriebsverstärker im Betriebszustand Quick Stop Active Fehler der Fehlerklasse 1 erkannt. Antriebsverstärker mit Quick Stop angehalten. -"
+  },
+  "A302": {
+   "class": 1,
+   "text": "Stopp durch positiven Endschalter"
+  },
+  "A303": {
+   "class": 1,
+   "text": "Stopp durch negativen Endschalter"
+  },
+  "A304": {
+   "class": 1,
+   "text": "Stopp durch Referenzschalter"
+  },
+  "A305": {
+   "class": 0,
+   "text": "Aktivieren der Endstufe im Betriebszustand 'Not Ready To Switch On' nicht möglich Feldbus: Versuch, die Endstufe im Betriebszustand Not Ready to Switch On …"
+  },
+  "A306": {
+   "class": 1,
+   "text": "Stopp durch vom Anwender ausgelösten Software-Stopp"
+  },
+  "A307": {
+   "class": 0,
+   "text": "Stop durch internen Software-Stopp In den Betriebsarten Homing und Jog wird die Bewegung durch einen internen Software-Stop unterbrochen. Eine neue …"
+  },
+  "A308": {
+   "class": 0,
+   "text": "Der Antriebsverstärker befindet sich im Betriebszustand Fault oder Fault Reaction Active Fehler der Fehlerklasse 2 oder höher erkannt"
+  },
+  "A309": {
+   "class": 0,
+   "text": "Antriebsverstärker nicht im Betriebszustand Operation Enabled Es wurde ein Befehl gesendet, dessen Ausführung voraussetzt, dass der Antriebsverstärker sich …"
+  },
+  "A310": {
+   "class": 0,
+   "text": "Endstufe nicht aktiviert Befehl kann nicht ausgeführt werden, weil die Endstufe nicht aktiviert ist (Betriebszustand Operation Enabled oder Quick Stop …"
+  },
+  "A311": {
+   "class": 0,
+   "text": "Betriebsartwechsel aktiv Eine Startanforderung für eine Betriebsart wurde empfangen, während ein Wechsel der Betriebsart aktiv war. Vor dem Auslösen einer …"
+  },
+  "A312": {
+   "class": 0,
+   "text": "Profilgenerierung unterbrochen --"
+  },
+  "A313": {
+   "class": 0,
+   "text": "Positionsüberlauf, hierdurch ist der Nullpunkt nicht mehr gültig (ref_ok= 0) Die Grenzen des Bewegungsbereichs wurden überfahren und der Nullpunkt ist nicht"
+  },
+  "A314": {
+   "class": 0,
+   "text": "Kein gültiger Nullpunkt Der Befehl erfordert einen gültigen Nullpunkt (ref_ok=1). Einen gültigen Nullpunkt in der Betriebsart Homing definieren."
+  },
+  "A315": {
+   "class": 0,
+   "text": "Betriebsart Homing aktiv Der Befehl ist nicht zulässig, solange die Betriebsart Homing aktiv ist. Warten, bis die Referenzbewegung abgeschlossen ist."
+  },
+  "A316": {
+   "class": 0,
+   "text": "Überlauf bei Berechnung der Beschleunigung --"
+  },
+  "A317": {
+   "class": 0,
+   "text": "Motor nicht im Stillstand Es wurde ein Befehl gesendet, der nicht zulässig ist, solange der Motor sich nicht im Stillstand befindet. Beispiel: -Änderung …"
+  },
+  "A318": {
+   "class": 0,
+   "text": "Betriebsart aktiv (x_end = 0) Die Aktivierung einer neuen Betriebsart ist nicht möglich, so lange eine andere Betriebsart aktiv ist. Warten, bis der Befehl …"
+  },
+  "A319": {
+   "class": 1,
+   "text": "Manuelles Tuning/Autotuning: Bewegung aus dem Bereich heraus"
+  },
+  "A31A": {
+   "class": 0,
+   "text": "Manuelles Tuning/Autotuning: Amplitude/Offset zu hoch Amplitude plus Offset für Tuning überschreitet die internen Grenzwerte für Geschwindigkeit oder Strom."
+  },
+  "A31B": {
+   "class": 0,
+   "text": "Halt angefordert Befehl nicht erlaubt, wenn eine Halt-Anforderung vorliegt. Halt-Anforderung beenden und Befehl wiederholen."
+  },
+  "A31C": {
+   "class": 0,
+   "text": "Unzulässige Positionseinstellung bei Software-Endschalter Wert für negativen (positiven) Software-Endschalter ist größer (kleiner) als Wert für positiven …"
+  },
+  "A31D": {
+   "class": 0,
+   "text": "Geschwindigkeitsbereich überschritten (Parameter CTRL_v_ max, M_n_max) Die Geschwindigkeit wurde auf einen Wert gesetzt, der höher als die maximal zulässige …"
+  },
+  "A31E": {
+   "class": 1,
+   "text": "Stopp durch positiven Software-Endschalter"
+  },
+  "A31F": {
+   "class": 1,
+   "text": "Stopp durch negativen Software-Endschalter"
+  },
+  "A321": {
+   "class": 0,
+   "text": "Ungültige Einstellung für RS422-Positionsschnittstelle --"
+  },
+  "A322": {
+   "class": 0,
+   "text": "Fehler bei Rampenberechnung erkannt --"
+  },
+  "A323": {
+   "class": 3,
+   "text": "Systemfehler erkannt: Bearbeitungsfehler bei Generierung des Profils erkannt --"
+  },
+  "A324": {
+   "class": 1,
+   "text": "Fehler bei der Referenzierung erkannt. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "A325": {
+   "class": 1,
+   "text": "Anzufahrender Endschalter nicht aktiviert"
+  },
+  "A326": {
+   "class": 1,
+   "text": "Referenzschalter wurde nicht zwischen positivem Endschalter und negativem Endschalter gefunden."
+  },
+  "A329": {
+   "class": 1,
+   "text": "Mehr als ein Signal von positivem Endschalter/negativem Endschalter/ Referenzschalter aktiv"
+  },
+  "A32A": {
+   "class": 1,
+   "text": "Positiver Endschalter wurde bei Bewegung in negative Richtung ausgelöst."
+  },
+  "A32B": {
+   "class": 1,
+   "text": "Negativer Endschalter wurde bei Bewegung in positive Richtung ausgelöst."
+  },
+  "A32C": {
+   "class": 1,
+   "text": "Fehler bei Referenzschalter erkannt (Schaltersignal kurzzeitig aktiviert oder Schalter überfahren)"
+  },
+  "A32D": {
+   "class": 1,
+   "text": "Fehler bei positivem Endschalter erkannt (Schaltersignal kurzzeitig aktiviert oder Schalter überfahren)"
+  },
+  "A32E": {
+   "class": 1,
+   "text": "Fehler bei negativem Endschalter erkannt (Schaltersignal kurzzeitig aktiviert oder Schalter überfahren)"
+  },
+  "A32F": {
+   "class": 1,
+   "text": "Indexpuls nicht gefunden"
+  },
+  "A330": {
+   "class": 0,
+   "text": "Referenzbewegung auf Indexpuls nicht reproduzierbar. Indexpuls ist zu nahe am Schalter"
+  },
+  "A332": {
+   "class": 1,
+   "text": "Fehler bei Bewegung in der Betriebsart Jog erkannt. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "A333": {
+   "class": 3,
+   "text": "Systemfehler erkannt: ungültige interne Auswahl --"
+  },
+  "A334": {
+   "class": 2,
+   "text": "Zeitüberschreitung bei der Überwachung des Stillstandsfensters Positionsabweichung nach Bewegung ist größer als das Stillstandsfenster. Dies kann zum …"
+  },
+  "A336": {
+   "class": 1,
+   "text": "Systemfehler erkannt: Ruckbegrenzung mit Positionsoffset nach dem Ende der Bewegung. Zusätzliche Informationen im Fehlerspeicher geben das Offset in …"
+  },
+  "A337": {
+   "class": 0,
+   "text": "Fortsetzen der Betriebsart nicht möglich"
+  },
+  "A338": {
+   "class": 0,
+   "text": "Betriebsart nicht verfügbar"
+  },
+  "A339": {
+   "class": 0,
+   "text": "Keine Bearbeitung des Motorencoders ausgewählt oder schnelle Positionserfassung auf Indexpuls Motor aktiv"
+  },
+  "A33A": {
+   "class": 0,
+   "text": "Kein gültiger Nullpunkt (ref_ok=0)"
+  },
+  "A33C": {
+   "class": 0,
+   "text": "Funktion in dieser Betriebsart nicht verfügbar"
+  },
+  "A33D": {
+   "class": 0,
+   "text": "Bewegungsüberblendung ist bereits aktiv"
+  },
+  "A33E": {
+   "class": 0,
+   "text": "Keine Bewegung aktiviert"
+  },
+  "A33F": {
+   "class": 0,
+   "text": "Position der Bewegungsüberblendung nicht im Bereich der laufenden Bewegung"
+  },
+  "A340": {
+   "class": 1,
+   "text": "Fehler in Betriebsart Motion Sequence erkannt. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "A341": {
+   "class": 0,
+   "text": "Position der Bewegungsüberblendung bereits überschritten"
+  },
+  "A342": {
+   "class": 1,
+   "text": "Zielgeschwindigkeit wurde an der Position der Bewegungsüberblendung nicht erreicht."
+  },
+  "A343": {
+   "class": 0,
+   "text": "Bearbeitung nur bei linearer Rampe möglich"
+  },
+  "A347": {
+   "class": 0,
+   "text": "Zulässige Positionsabweichung überschritten"
+  },
+  "A348": {
+   "class": 1,
+   "text": "Keine Quelle für analoge Sollwerte gewählt"
+  },
+  "A349": {
+   "class": 0,
+   "text": "Positionseinstellung überschreitet die Grenzwerte des Systems Positionsskalierung von POSscaleDenom und POSscaleNum führt zu einem zu kleinen Skalierungsfaktor."
+  },
+  "A34A": {
+   "class": 0,
+   "text": "Geschwindigkeitseinstellung überschreitet die Grenzwerte des Systems Geschwindigkeitsskalierung von ‚VELscaleDenom‘ und ‚VELscaleNum‘ führt zu einem zu"
+  },
+  "A34B": {
+   "class": 0,
+   "text": "Rampeneinstellung überschreitet die Grenzwerte des Systems Die Rampenskalierung von ‚RAMPscaleDenom‘ und ‚RAMPscaleNum‘ führt zu einem zu kleinen …"
+  },
+  "A34C": {
+   "class": 0,
+   "text": "Auflösung der Skalierung zu hoch (Bereichsüberschreitung) --"
+  },
+  "A34D": {
+   "class": 0,
+   "text": "Funktion nicht verfügbar, wenn Modulo aktiv ist Diese Funktion kann nicht ausgeführt werden, wenn Modulo aktiv ist. Modulo deaktivieren, wenn die Funktion …"
+  },
+  "A34E": {
+   "class": 0,
+   "text": "Zielwert für Absolutbewegung ist nicht möglich mit dem definierten Modulo-Bereich und der Modulo-Bearbeitung. Bei Einstellung von ‚MOD_Absolute‘: Kürzeste …"
+  },
+  "A34F": {
+   "class": 0,
+   "text": "Zielposition außerhalb von Modulo-Bereich. Entsprechende Bewegung innerhalb des Modulo-Bereichs stattdessen ausgeführt. Mit der Einstellung von 'MOD_ …"
+  },
+  "A350": {
+   "class": 1,
+   "text": "Änderung für Ruckfilter Eingangsposition zu groß"
+  },
+  "A351": {
+   "class": 1,
+   "text": "Funktion kann mit diesem Positionsskalierungsfaktor nicht ausgeführt werden"
+  },
+  "A352": {
+   "class": 0,
+   "text": "Positionsliste aktiv --"
+  },
+  "A353": {
+   "class": 0,
+   "text": "Positionsliste nicht sortiert --"
+  },
+  "A354": {
+   "class": 0,
+   "text": "Positionsliste passt nicht zur Konfiguration des Modulo-Bereichs --"
+  },
+  "A355": {
+   "class": 1,
+   "text": "Fehler erkannt bei relativer Bewegung nach Capture. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "A356": {
+   "class": 0,
+   "text": "Funktion Relativbewegung nach Capture wurde keinem digitalen Eingang zugewiesen. -Die Funktion Relativbewegung nach Capture einem digitalen Eingang zuweisen."
+  },
+  "A357": {
+   "class": 0,
+   "text": "Verzögerung läuft noch Befehl ist während Verzögerung nicht zulässig. Warten, bis der Motor sich vollständig im Stillstand befindet."
+  },
+  "A358": {
+   "class": 1,
+   "text": "Zielposition mit der Funktion Relativbewegung nach Capture überfahren"
+  },
+  "A359": {
+   "class": 0,
+   "text": "Anforderung kann nicht bearbeitet werden, da die Relativbewegung nach Capture noch aktiv ist --"
+  },
+  "A35A": {
+   "class": 1,
+   "text": "Gewählter Datensatz kann nicht gestartet werden"
+  },
+  "A35B": {
+   "class": 0,
+   "text": "Modulo kann nicht aktiviert werden"
+  },
+  "A35E": {
+   "class": 0,
+   "text": "Der gewählte Skalierungsfaktor für Geschwindigkeit reduziert die Genauigkeit der Geschwindigkeitsskalierung. -Wert des Zählers und/oder des Nenners des …"
+  },
+  "A35F": {
+   "class": 0,
+   "text": "Der gewählte Rampenskalierungsfaktor reduziert die Genauigkeit der Rampenskalierung. -Wert des Zählers und/oder des Nenners des Skalierungsfaktors"
+  },
+  "B100": {
+   "class": 0,
+   "text": "RS485/Modbus: Unbestimmbarer Dienst"
+  },
+  "B101": {
+   "class": 1,
+   "text": "Falsche E/A-Datenkonfiguration. Zusätzliche Informationen im Fehlerspeicher geben die Modbus-Registeradresse an."
+  },
+  "B102": {
+   "class": 1,
+   "text": "Feldbusmodul: Allgemeiner Fehler erkannt"
+  },
+  "B103": {
+   "class": 2,
+   "text": "Feldbusmodul: Steuernder Kommunikationskanal wurde geschlossen"
+  },
+  "B104": {
+   "class": 2,
+   "text": "Feldbusmodul: Fehler in interner Kommunikation erkannt"
+  },
+  "B105": {
+   "class": 2,
+   "text": "Feldbusmodul: Zeitüberschreitung E/ A-Daten"
+  },
+  "B106": {
+   "class": 2,
+   "text": "Feldbusmodul: Mapping-Fehler E/A-Daten erkannt"
+  },
+  "B107": {
+   "class": 4,
+   "text": "Feldbusmodul: Fehler nicht-flüchtiger Speicher im Modul erkannt"
+  },
+  "B108": {
+   "class": 1,
+   "text": "Feldbusmodul: Aktive Bitübertragungsschicht des IOC passt nicht zur Bitübertragungsschicht des erkannten Feldbusmoduls."
+  },
+  "B120": {
+   "class": 2,
+   "text": "Zyklische Kommunikation: Falsche Zykluszeit"
+  },
+  "B121": {
+   "class": 2,
+   "text": "Zyklische Kommunikation: Synchronisationssignal fehlt"
+  },
+  "B122": {
+   "class": 2,
+   "text": "Zyklische Kommunikation: Falsche Synchronisation"
+  },
+  "B123": {
+   "class": 2,
+   "text": "Zyklische Kommunikation: Die Toleranz der gewählten Zykluszeit ist zu groß"
+  },
+  "B124": {
+   "class": 0,
+   "text": "Zyklische Kommunikation: Antriebsverstärker ist nicht synchron zum Mastertakt"
+  },
+  "B200": {
+   "class": 0,
+   "text": "RS485/Modbus: Protokollfehler erkannt"
+  },
+  "B201": {
+   "class": 2,
+   "text": "RS485/Modbus: Unterbrechung der Verbindung"
+  },
+  "B202": {
+   "class": 0,
+   "text": "RS485/Modbus: Unterbrechung der Verbindung"
+  },
+  "B203": {
+   "class": 0,
+   "text": "RS485/Modbus: Anzahl Monitorobjekte falsch"
+  },
+  "B312": {
+   "class": 2,
+   "text": "Profibus: Clear-Befehl mit Fehlerreaktion"
+  },
+  "B314": {
+   "class": 2,
+   "text": "Watchdog-Fehler mit Fehlerreaktion"
+  },
+  "B316": {
+   "class": 2,
+   "text": "Kommunikationsfehler mit Fehlerreaktion"
+  },
+  "B400": {
+   "class": 2,
+   "text": "CANopen: NMT-Reset bei aktiver Endstufe"
+  },
+  "B401": {
+   "class": 2,
+   "text": "CANopen: NMT-Stopp bei aktiver Endstufe"
+  },
+  "B402": {
+   "class": 0,
+   "text": "CAN PLL aktiv"
+  },
+  "B403": {
+   "class": 2,
+   "text": "Zu hohe Abweichung der Sync-Periode"
+  },
+  "B404": {
+   "class": 2,
+   "text": "Fehler erkannt bei Sync-Signal"
+  },
+  "B405": {
+   "class": 2,
+   "text": "Antriebsverstärker konnte nicht an den Mastertakt angepasst werden."
+  },
+  "B406": {
+   "class": 0,
+   "text": "Baudrate wird nicht unterstützt"
+  },
+  "B407": {
+   "class": 0,
+   "text": "Antriebsverstärker ist nicht synchron zum Mastertakt"
+  },
+  "B500": {
+   "class": 0,
+   "text": "DeviceNet: E/A-Daten konnten nicht verarbeitet werden"
+  },
+  "B501": {
+   "class": 2,
+   "text": "DeviceNet: Duplizierte MAC-ID"
+  },
+  "B502": {
+   "class": 2,
+   "text": "DeviceNet: Überlauf der Receive Queue"
+  },
+  "B503": {
+   "class": 2,
+   "text": "DeviceNet: Überlauf der Transmit Queue"
+  },
+  "B504": {
+   "class": 2,
+   "text": "DeviceNet: Fehler beim Senden einer E/A-Meldung erkannt"
+  },
+  "B505": {
+   "class": 2,
+   "text": "DeviceNet: CAN-Controller im Zustand Bus-off"
+  },
+  "B506": {
+   "class": 2,
+   "text": "DeviceNet: CAN Overflow (Meldung verloren)"
+  },
+  "B507": {
+   "class": 2,
+   "text": "DeviceNet: Reset-Anforderung, geänderte Baudrate oder geänderte MAC-ID"
+  },
+  "B508": {
+   "class": 2,
+   "text": "DeviceNet: Spannungsversorgung deaktiviert"
+  },
+  "B509": {
+   "class": 2,
+   "text": "DeviceNet: Timeout der expliziten Verbindung"
+  },
+  "B50A": {
+   "class": 2,
+   "text": "DeviceNet: Timeout der E/A-Verbindung"
+  },
+  "B50B": {
+   "class": 2,
+   "text": "DeviceNet: Explizite Verbindung beendet im Betriebszustand Operation Enabled"
+  },
+  "B50C": {
+   "class": 2,
+   "text": "DeviceNet: E/A-Verbindung im Betriebszustand Operation Enabled beendet"
+  },
+  "B600": {
+   "class": 2,
+   "text": "Ethernet: Netzwerküberlastung"
+  },
+  "B601": {
+   "class": 2,
+   "text": "Ethernet: Ethernet-Träger verloren"
+  },
+  "B602": {
+   "class": 2,
+   "text": "Ethernet: Doppelte IP-Adresse"
+  },
+  "B603": {
+   "class": 2,
+   "text": "Ethernet: Keine gültige IP-Adresse"
+  },
+  "B604": {
+   "class": 0,
+   "text": "Ethernet: DHCP/BOOTP"
+  },
+  "B605": {
+   "class": 2,
+   "text": "Ethernet FDR: Nicht konfigurierter Fehler erkannt"
+  },
+  "B606": {
+   "class": 2,
+   "text": "Ethernet FDR: Nicht behebbarer Fehler erkannt"
+  },
+  "B607": {
+   "class": 2,
+   "text": "Ethernet: E/A-Daten Idle"
+  },
+  "B610": {
+   "class": 2,
+   "text": "EtherCAT: Feldbus Watchdog. Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "B611": {
+   "class": 2,
+   "text": "EtherCAT: Ungültige E-/A-Daten. Zusätzliche Informationen im Fehlerspeicher geben die Modbus-Adresse an."
+  },
+  "B612": {
+   "class": 2,
+   "text": "EtherCAT: Keine Verbindung an Eingang und Ausgang"
+  },
+  "B613": {
+   "class": 2,
+   "text": "Ethernet: Ethernet-Träger Port 2 nicht verfügbar"
+  },
+  "B614": {
+   "class": 1,
+   "text": "EtherCAT: Allgemeiner Fehler erkannt Zusätzliche Informationen im Fehlerspeicher geben den detaillierten Fehlercode an."
+  },
+  "B700": {
+   "class": 0,
+   "text": "Antriebsprofil Lexium: Bei Aktivierung des Profils wurde weder dmControl noch refA noch refB gemappt. dmControl, refA oder refB wurden nicht gemappt. …"
+  },
+  "B702": {
+   "class": 1,
+   "text": "Ungenügende Geschwindigkeitsauflösung durch Geschwindigkeitsskalierung Bei der konfigurierten Geschwindigkeitsskalierung ist die Geschwindigkeitsauflösung in"
+  },
+  "B703": {
+   "class": 0,
+   "text": "Antriebsprofil Lexium: Schreibanforderung mit ungültigem Datentyp. --"
+  }
+ }
+}

@@ -82,6 +82,11 @@ def make_handler(service: DriveService):
                 return self._json(_list_ports())
             if path == "/api/params":
                 return self._json(service.param_list())
+            if path == "/api/device_info":
+                try:
+                    return self._json(service.device_info())
+                except LexiumError as exc:
+                    return self._json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
             if path == "/api/record.csv":
                 body = service.recording_csv().encode("utf-8-sig")
                 return self._send(200, body, "text/csv; charset=utf-8",
@@ -104,8 +109,21 @@ def make_handler(service: DriveService):
                 elif path == "/api/write":
                     value = service.write(data["name"], float(data["value"]))
                     return self._json({"name": data["name"], "value": value})
+                elif path == "/api/read_many":
+                    return self._json(service.read_many(list(data["names"])))
+                elif path == "/api/error_memory":
+                    return self._json(service.error_memory())
+                elif path == "/api/watch":
+                    service.set_watch(list(data.get("names", [])))
+                elif path == "/api/eeprom":
+                    service.save_eeprom()
+                elif path == "/api/jog":
+                    service.jog(int(data.get("direction", 0)), bool(data.get("fast")))
+                    return self._json({"ok": True})
                 elif path == "/api/control":
                     service.control(data.get("action", ""))
+                elif path == "/api/exclusive":
+                    service.set_exclusive(bool(data.get("on")))
                 elif path == "/api/record/start":
                     service.start_recording()
                 elif path == "/api/record/stop":

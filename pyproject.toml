@@ -22,7 +22,7 @@ lexium32u = "lexium32u_tool.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-lexium32u_tool = ["data/*.toml", "static/*"]
+lexium32u_tool = ["data/*.toml", "data/*.json", "static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

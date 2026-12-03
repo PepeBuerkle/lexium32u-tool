@@ -90,3 +90,44 @@ unit = "V"
 access = "r"
 description = "Spannung am DC-Bus"
 verified = true
+
+# --- Zugriffskanal und Steuerungsart (Handbuch Kap. Zugriffskanäle/Steuerungsart)
+
+[parameters._AccessInfo]
+display = "hex"
+address = 280
+type = "uint16"
+scale = 1
+unit = ""
+access = "r"
+description = "Zugriffskanal: High-Byte Kanal (3 = Modbus RS485), Low-Byte exklusiv (1 = ja)"
+verified = true
+
+# Schreiben = exklusiven Zugriff anfordern (wie Schalter in SoMove); gesperrt.
+[parameters.AccessExcl]
+address = 282
+type = "uint16"
+scale = 1
+unit = ""
+access = "rw"
+description = "Exklusiver Zugriff auf diesen Zugriffskanal (0 = nein, 1 = ja)"
+verified = false
+
+[parameters.AccessLock]
+address = 284
+type = "uint16"
+scale = 1
+unit = ""
+access = "rw"
+description = "Andere Zugriffskanäle sperren (0 = erlaubt, 1 = gesperrt)"
+verified = false
+
+# Persistente Einstellung, wirkt erst nach Aus-/Einschalten; gesperrt.
+[parameters.DEVcmdinterf]
+address = 1282
+type = "uint16"
+scale = 1
+unit = ""
+access = "rw"
+description = "Steuerungsart: 1 = Lokal (Signaleingänge), 2 = Feldbus"
+verified = false

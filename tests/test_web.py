@@ -52,29 +52,141 @@ def test_control_locked_by_default():
 
 def test_control_state_machine_with_simulator():
     svc = _service(control=True)
-    svc.control("fault_reset")
-    assert svc.state()["status"]["state"] == "Switch on disabled"
-    svc.control("enable")
-    assert svc.state()["status"]["state"] == "Operation enabled"
+    assert svc.control("fault_reset") == "Switch on disabled"
+    svc.set_exclusive(True)
+    assert svc.state()["exclusive"] and "exklusiv" in svc.state()["access_info"]
+    assert svc.control("enable") == "Operation enabled"
     svc.control("quick_stop")
     assert svc.state()["status"]["state"] == "Quick stop active"
-    svc.control("disable")
-    assert svc.state()["status"]["state"] == "Ready to switch on"
+    assert svc.control("disable") == "Ready to switch on"
     with pytest.raises(LexiumError, match="Unbekannte Aktion"):
         svc.control("spin")
     svc.disconnect()
 
 
+def test_enable_without_exclusive_reports_why():
+    svc = _service(control=True)
+    svc.control("fault_reset")
+    with pytest.raises(LexiumError, match="exklusiven Zugriff"):
+        svc.control("enable")
+    assert svc.state()["access_info"] == "Feldbus-Hauptkanal, nicht exklusiv"
+    svc.disconnect()
+
+
+def test_exclusive_locked_and_released_on_disconnect():
+    with pytest.raises(LexiumError, match="gesperrt"):
+        _service().set_exclusive(True)
+    drive = SimulatedDrive()
+    svc = DriveService(load_parameters(), poll_interval=60, control_enabled=True,
+                       client_factory=lambda cfg: LexiumClient(drive))
+    svc.connect({})
+    svc.set_exclusive(True)
+    assert drive.exclusive
+    svc.disconnect()
+    assert not drive.exclusive
+
+
 def test_write_rules():
     params = load_parameters()
     params["test"] = Parameter("test", 9000, "int32", access="rw", verified=True)
-    svc = DriveService(params, poll_interval=60)
+    locked = DriveService(params, poll_interval=60)
+    locked.connect({"simulate": True})
+    with pytest.raises(LexiumError, match="gesperrt"):
+        locked.write("test", 1)
+    locked.disconnect()
+
+    svc = DriveService(params, poll_interval=60, control_enabled=True)
     svc.connect({"simulate": True})
     assert svc.write("test", 1234) == 1234
-    with pytest.raises(LexiumError, match="Steuerwort"):
-        svc.write("DCOMcontrol", 6)
+    for name in ("DCOMcontrol", "AccessExcl", "JOGactivate", "PAReeprSave"):
+        with pytest.raises(LexiumError, match="Steuerungs-Funktionen"):
+            svc.write(name, 1)
     with pytest.raises(LexiumError, match="schreibgeschützt"):
         svc.write("_p_act", 1)
+    with pytest.raises(LexiumError, match="außerhalb"):
+        svc.write("JOGv_slow", 0)            # Minimum laut Handbuch 1
+    assert svc.write("JOGv_slow", 120) == 120
+    svc.disconnect()
+
+
+def test_parameter_database_loaded():
+    params = load_parameters()
+    assert len(params) > 700
+    jog = params["JOGv_slow"]
+    assert (jog.address, jog.min, jog.default, jog.group) == (10504, 1, 60, "Betriebsart Jog")
+    assert params["_I_act"].scale == 0.01 and params["_I_act"].unit == "Arms"
+    assert any(o["name"] == "Jog" for o in params["DCOMopmode"].options)
+
+
+def test_read_many_and_watch():
+    svc = _service()
+    values = svc.read_many(["JOGv_slow", "JOGv_fast", "_UDC_act"])
+    assert values["JOGv_slow"]["value"] == 60 and 300 < values["_UDC_act"]["value"] < 330
+    svc.set_watch(["JOGv_slow", "_IO_DI_act"])
+    svc.poll_once()
+    assert svc.state()["watch_values"]["JOGv_slow"]["value"] == 60
+    with pytest.raises(LexiumError, match="Unbekannte"):
+        svc.set_watch(["gibtsnicht"])
+    svc.disconnect()
+
+
+def test_device_info_and_error_memory():
+    svc = _service()
+    info = svc.device_info()
+    assert info["firmware"] == "PR0912.00 V01.23.45"
+    errors = svc.error_memory()
+    assert [e["code"] for e in errors] == ["1301", "7903"]
+    assert errors[0]["class"] == 4 and "STO" in errors[0]["text"]
+    assert svc.error_memory() == errors          # Lesezeiger wird jedes Mal zurückgesetzt
+    svc.disconnect()
+
+
+def test_status_extras():
+    svc = _service()
+    s = svc.state()
+    assert s["io"]["di"] == 0b000101 and s["control_mode"] in ("Feldbus", "–")
+    assert s["status"]["halt"] is False
+    svc.disconnect()
+
+
+def test_eeprom_requires_control():
+    with pytest.raises(LexiumError, match="gesperrt"):
+        _service().save_eeprom()
+    svc = _service(control=True)
+    svc.save_eeprom()
+    svc.disconnect()
+
+
+def _enabled_service():
+    svc = _service(control=True)
+    svc.control("fault_reset")
+    svc.set_exclusive(True)
+    svc.control("enable")
+    return svc
+
+
+def test_jog_requires_enabled_power_stage():
+    svc = _service(control=True)
+    with pytest.raises(LexiumError, match="Endstufe"):
+        svc.jog(1)
+    svc.disconnect()
+
+
+def test_jog_moves_and_watchdog_stops():
+    import time
+    svc = _enabled_service()
+    svc.jog(1)
+    assert svc.state()["opmode"]["name"] == "Jog"
+    for _ in range(6):                     # Browser hält die Taste: alle 0,1 s wiederholen
+        time.sleep(0.1)
+        svc.jog(1)
+    assert svc.read("_v_act") > 20
+    time.sleep(0.8)                        # keine Wiederholung mehr → Wächter stoppt
+    assert svc.state()["jogging"] == 0
+    assert any("Lebenszeichen" in e["text"] for e in svc.state()["comm_log"])
+    svc.jog(-1, fast=True)
+    svc.jog(0)
+    assert svc.state()["jogging"] == 0
     svc.disconnect()
 
 
@@ -113,7 +225,7 @@ def _req(url, body=None, headers=None):
 
 def test_index_and_api(server):
     status, html = _req(server + "/")
-    assert status == 200 and b"Lexium 32U Tool" in html
+    assert status == 200 and b"Lexium 32U" in html and b"Parameter" in html
     _, body = _req(server + "/api/params")
     assert any(p["name"] == "_DCOMstatus" for p in json.loads(body))
     _, body = _req(server + "/api/connect", {"simulate": True}, {"X-Lexium": "1"})

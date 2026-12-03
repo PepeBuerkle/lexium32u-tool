@@ -8,15 +8,24 @@ Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantr
 .venv/bin/lexium32u web
 ```
 
-Öffnet `http://127.0.0.1:8032/` im Browser. Dort: Verbindung per USB, Netzwerk oder Simulator; Status mit Fehler im Klartext; Live-Werte mit Verlauf; Aufzeichnung als CSV; Parameter lesen/schreiben.
+Öffnet `http://127.0.0.1:8032/` im Browser. Aufbau angelehnt an Lexium CT, Farben und Schriften im hellen Schneider-Electric-Design:
 
-**Steuerung** (Fault Reset, Endstufe ein/aus, Quick Stop) ist standardmäßig gesperrt. Freigabe nur bewusst mit:
+- **Werkzeugleiste:** Parameterdatei öffnen/speichern (JSON), Verbinden/Trennen (USB, Netzwerk, Simulator), Ansichten, EEPROM speichern
+- **Übersicht:** Betriebszustand, letzter Fehler im Klartext, Istwerte mit Verlauf, Inbetriebnahme Schritt für Schritt
+- **Parameter:** rund 725 Parameter aus dem Handbuch in Gruppen, Suche, Gruppe/alle laden, Änderungen gelb markiert, Bereichsprüfung, Gruppe/alle senden, CSV-Export
+- **Betriebsarten:** Jog (Tippbetrieb) mit Halte-Tasten; stoppt beim Loslassen und automatisch nach 0,4 s ohne Lebenszeichen
+- **Aufzeichnung, Ein-/Ausgänge, Geräteinfo, Fehlerspeicher, Objekt-Monitor**
+- **Steuerleiste unten:** exklusiver Zugriff, Betriebszustand, Enable, STOP (Quick Stop), Statusinfos, Kommunikationsfehler
+
+Logo: Die Kopfzeile zeigt eine offizielle Logodatei, wenn sie als `src/lexium32u_tool/static/logo.svg` abgelegt wird; sonst steht dort der Schriftzug „Schneider Electric“. Das Logo wird nicht nachgebaut.
+
+**Steuerung** (Fault Reset, Endstufe ein/aus, Quick Stop, Jog, Parameter schreiben, EEPROM) ist standardmäßig gesperrt. Freigabe nur bewusst mit:
 
 ```bash
 .venv/bin/lexium32u web --enable-control
 ```
 
-Jede Aktion muss im Browser bestätigt werden. Die Steuerung ist bisher nur mit dem Simulator getestet, nicht am echten Antrieb.
+Kritische Aktionen müssen im Browser bestätigt werden. Endstufe ein/aus ist am Prototyp getestet; Jog, Parameter senden und EEPROM bisher nur mit dem Simulator.
 Der Server lauscht nur auf diesem Rechner (127.0.0.1) und nimmt Befehle nur von der eigenen Seite an.
 
 ## Funktionen (Kommandozeile)

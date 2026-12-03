@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import json
 import tomllib
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from importlib import resources
 from pathlib import Path
 
 _TYPES = {
-    # name: (Anzahl Register, vorzeichenbehaftet)
+    # name: (Anzahl Register, vorzeichenbehaftet); 8-bit-Werte liegen in einem Register
+    "int8": (1, True),
+    "uint8": (1, False),
     "int16": (1, True),
     "uint16": (1, False),
     "int32": (2, True),
@@ -27,6 +30,14 @@ class Parameter:
     description: str = ""
     verified: bool = False
     display: str = "dec"  # "dec" oder "hex"
+    # aus dem Handbuch (lxm32_parameters.json); optional
+    short: str = ""
+    group: str = ""
+    min: float | None = None
+    max: float | None = None
+    default: float | None = None
+    persistent: bool = False
+    options: tuple = field(default=(), compare=False)
 
     def __post_init__(self) -> None:
         if self.type not in _TYPES:
@@ -71,8 +82,9 @@ class Parameter:
         bits = 16 * self.register_count
         if self.signed and raw >= 1 << (bits - 1):
             raw -= 1 << bits
-        value = raw * self.scale
-        return int(value) if float(value).is_integer() and isinstance(self.scale, int) else value
+        if isinstance(self.scale, int):
+            return raw * self.scale
+        return round(raw * self.scale, 6)
 
     def encode(self, value: float, *, high_word_first: bool = True, wide: bool = False) -> list[int]:
         """Wandelt einen skalierten Wert in 16-bit-Register zum Schreiben um.
@@ -80,24 +92,58 @@ class Parameter:
         wide: 16-bit-Typen als 32 bit senden (mit Vorzeichenerweiterung).
         """
         raw = round(value / self.scale)
-        bits = 16 * self.register_count
+        bits = {"int8": 8, "uint8": 8}.get(self.type, 16 * self.register_count)
         lo, hi = (-(1 << (bits - 1)), (1 << (bits - 1)) - 1) if self.signed else (0, (1 << bits) - 1)
         if not lo <= raw <= hi:
             raise ValueError(f"{self.name}: Rohwert {raw} außerhalb {lo}..{hi}")
+        if self.min is not None and value < self.min - 1e-9 or \
+                self.max is not None and value > self.max + 1e-9:
+            raise ValueError(f"{self.name}: Wert {value:g} außerhalb {self.min:g} … {self.max:g}")
         count = self.wire_count(wide)
         raw &= (1 << (16 * count)) - 1
         words = [(raw >> (16 * i)) & 0xFFFF for i in reversed(range(count))]
         return words if high_word_first else list(reversed(words))
 
 
-def load_parameters(path: Path | None = None) -> dict[str, Parameter]:
-    """Lädt die Parameterliste (Standard: mitgelieferte data/parameters.toml)."""
+    def option_name(self, value) -> str:
+        for opt in self.options:
+            if opt["value"] == value:
+                return opt["name"]
+        return ""
+
+
+_DB_FIELDS = {"address", "type", "scale", "unit", "access", "description", "short", "group",
+              "min", "max", "default", "persistent", "options"}
+
+
+def _from_db() -> dict[str, Parameter]:
+    text = resources.files("lexium32u_tool").joinpath("data/lxm32_parameters.json").read_text("utf-8")
+    params = {}
+    for entry in json.loads(text)["parameters"]:
+        fields = {k: v for k, v in entry.items() if k in _DB_FIELDS}
+        fields["options"] = tuple(fields.get("options") or ())
+        params[entry["name"]] = Parameter(name=entry["name"], verified=True, **fields)
+    return params
+
+
+def load_parameters(path: Path | None = None, *, with_database: bool = True) -> dict[str, Parameter]:
+    """Lädt die Parameter.
+
+    Basis ist die Datenbank aus dem LXM32M-Handbuch (data/lxm32_parameters.json,
+    gilt als geprüft). Einträge aus data/parameters.toml (oder `path`)
+    ergänzen oder überschreiben einzelne Felder, z. B. display oder verified.
+    """
+    params = _from_db() if with_database else {}
     if path is None:
         text = resources.files("lexium32u_tool").joinpath("data/parameters.toml").read_text("utf-8")
     else:
         text = Path(path).read_text("utf-8")
-    data = tomllib.loads(text)
-    return {
-        name: Parameter(name=name, **fields)
-        for name, fields in data.get("parameters", {}).items()
-    }
+    for name, fields in tomllib.loads(text).get("parameters", {}).items():
+        if name in params:
+            base = params[name]
+            merged = {k: getattr(base, k) for k in base.__dataclass_fields__ if k != "name"}
+            merged.update(fields)
+            params[name] = Parameter(name=name, **merged)
+        else:
+            params[name] = Parameter(name=name, **fields)
+    return params
