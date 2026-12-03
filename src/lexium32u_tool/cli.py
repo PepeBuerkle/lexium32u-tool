@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import errno
 import sys
 import time
 from datetime import datetime
@@ -23,7 +24,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
     conn = argparse.ArgumentParser(add_help=False)
     target = conn.add_mutually_exclusive_group(required=True)
-    target.add_argument("--serial", metavar="PORT", help="serieller/USB-Port, z. B. /dev/cu.usbmodem…")
+    target.add_argument("--serial", metavar="PORT", help="serieller/USB-Port, z. B. /dev/cu.usbmodem… (Mac) oder COM3 (Windows)")
     target.add_argument("--host", help="IP-Adresse des Antriebs (Modbus TCP)")
     conn.add_argument("--port", type=int, default=502, help="TCP-Port (Standard: 502)")
     conn.add_argument("--baud", type=int, default=19200, help="Baudrate seriell (Standard: 19200)")
@@ -112,13 +113,16 @@ def _client(args: argparse.Namespace) -> LexiumClient:
 def cmd_ports(_params, _args) -> None:
     from serial.tools import list_ports
 
+    from lexium32u_tool.connection import is_lexium_port
+
     ports = sorted(list_ports.comports(), key=lambda p: p.device)
     if not ports:
         print("Keine seriellen Ports gefunden.")
     for port in ports:
         usb = f"  USB {port.vid:04x}:{port.pid:04x}" if port.vid is not None else ""
-        hint = "  ← Lexium" if "lexium" in (port.product or "").lower() else ""
-        print(f"{port.device:<36} {port.manufacturer or ''} {port.product or ''}{usb}{hint}")
+        hint = "  ← Lexium" if is_lexium_port(port) else ""
+        text = " ".join(x for x in (port.manufacturer, port.product) if x) or port.description or ""
+        print(f"{port.device:<36} {text}{usb}{hint}")
 
 
 def cmd_params(params: dict[str, Parameter], _args) -> None:
@@ -191,7 +195,16 @@ def cmd_web(params, args) -> None:
     from lexium32u_tool.web import serve
 
     service = DriveService(params, poll_interval=args.interval, control_enabled=args.enable_control)
-    serve(service, port=args.port, open_browser=not args.no_browser)
+    try:
+        serve(service, port=args.port, open_browser=not args.no_browser)
+    except OSError as exc:
+        if exc.errno != errno.EADDRINUSE and getattr(exc, "winerror", None) != 10048:
+            raise
+        sys.exit(
+            f"Port {args.port} ist schon belegt – vermutlich läuft das Tool bereits.\n"
+            f"Im Browser öffnen: http://127.0.0.1:{args.port}/\n"
+            f"Oder anderen Port wählen: lexium32u web --port {args.port + 1}"
+        )
 
 
 COMMANDS = {

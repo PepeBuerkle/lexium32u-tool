@@ -252,3 +252,12 @@ def test_control_locked_over_http(server):
     with pytest.raises(urllib.error.HTTPError) as exc:
         _req(server + "/api/control", {"action": "enable"}, {"X-Lexium": "1"})
     assert exc.value.code == 400 and "gesperrt" in json.loads(exc.value.read())["error"]
+
+
+def test_lexium_port_detection_windows_and_mac():
+    from types import SimpleNamespace as P
+    from lexium32u_tool.connection import is_lexium_port
+    win = P(vid=0x1CBE, pid=0x0002, product=None, description="USB Serial Device (COM3)")
+    mac = P(vid=None, pid=None, product="Lexium32U", description="n/a")
+    other = P(vid=0x0403, pid=0x6001, product="FT232R", description="USB Serial Port (COM4)")
+    assert is_lexium_port(win) and is_lexium_port(mac) and not is_lexium_port(other)

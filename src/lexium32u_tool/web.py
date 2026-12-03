@@ -8,6 +8,7 @@ selben Browser den Antrieb nicht ansprechen können.
 from __future__ import annotations
 
 import json
+import signal
 import threading
 import webbrowser
 from http import HTTPStatus
@@ -22,6 +23,8 @@ _ALLOWED_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
 
 
 def _list_ports() -> list[dict]:
+    from lexium32u_tool.connection import is_lexium_port
+
     try:
         from serial.tools import list_ports
     except ImportError:
@@ -30,8 +33,8 @@ def _list_ports() -> list[dict]:
     for p in sorted(list_ports.comports(), key=lambda p: p.device):
         ports.append({
             "device": p.device,
-            "label": " ".join(x for x in (p.manufacturer, p.product) if x) or p.device,
-            "lexium": "lexium" in (p.product or "").lower(),
+            "label": " ".join(x for x in (p.manufacturer, p.product) if x) or p.description or p.device,
+            "lexium": is_lexium_port(p),
         })
     return ports
 
@@ -153,6 +156,11 @@ def serve(service: DriveService, port: int = 8032, open_browser: bool = True) ->
     print("Beenden mit Strg+C")
     if open_browser:
         threading.Timer(0.5, webbrowser.open, args=(url,)).start()
+
+    def _stop(*_):                    # SIGTERM (z. B. von der Mac-App) wie Strg+C behandeln
+        raise KeyboardInterrupt
+    if threading.current_thread() is threading.main_thread():
+        signal.signal(signal.SIGTERM, _stop)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

@@ -28,6 +28,22 @@ Logo: Die Kopfzeile zeigt eine offizielle Logodatei, wenn sie als `src/lexium32u
 Kritische Aktionen müssen im Browser bestätigt werden. Endstufe ein/aus ist am Prototyp getestet; Jog, Parameter senden und EEPROM bisher nur mit dem Simulator.
 Der Server lauscht nur auf diesem Rechner (127.0.0.1) und nimmt Befehle nur von der eigenen Seite an.
 
+## Mac-App
+
+```bash
+tools/build_mac_app.sh
+```
+
+Baut `dist/Lexium 32U.app` (Swift/WebKit, braucht nur die Xcode Command Line Tools). Die App
+startet den Server dieses Projektordners mit freigegebener Steuerung und zeigt die Oberfläche in
+einem eigenen Fenster – ohne Browser und ohne Internet. Ist Port 8032 belegt, nimmt sie einen freien Port.
+
+- Beenden (⌘Q oder Fenster schließen) trennt die Verbindung und gibt den exklusiven Zugriff frei.
+- Bestätigungsdialoge, Datei öffnen/speichern und CSV-Download laufen über die macOS-Dialoge.
+- Server-Protokoll: Menü Ansicht → Server-Protokoll öffnen (`~/Library/Logs/Lexium32U.log`).
+- Die App verweist fest auf diesen Projektordner. Nach dem Verschieben des Ordners neu bauen.
+- Das Symbol ist neutral gezeichnet, kein Firmenlogo.
+
 ## Funktionen (Kommandozeile)
 
 | Befehl    | Zweck |
@@ -43,10 +59,26 @@ Der Server lauscht nur auf diesem Rechner (127.0.0.1) und nimmt Befehle nur von 
 
 ## Installation
 
+### Mac / Linux
+
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 ```
+
+### Windows 10/11
+
+Python ab 3.11 von python.org installieren (Haken bei „Add python.exe to PATH“). Dann in PowerShell im Projektordner:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\pip install -e ".[dev]"
+.venv\Scripts\lexium32u web --enable-control
+```
+
+- Der LXM32U erscheint als virtueller COM-Port („USB Serial Device (COM3)“ o. ä.); Windows bringt den Treiber dafür mit (usbser). Im Verbindungsdialog ist er mit ★ markiert (Erkennung über USB-Kennung 1CBE:0002).
+- Kommandozeile: `--serial COM3` statt `/dev/cu.usbmodem…`; `lexium32u ports` listet die Ports.
+- Unter Windows bisher **nicht getestet**, weder mit dem Prototyp noch mit dem Simulator.
 
 ## Beispiele
 

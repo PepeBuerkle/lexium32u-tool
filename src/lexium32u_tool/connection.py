@@ -156,3 +156,15 @@ def _unit_keyword(backend: object) -> str:
         if name in params:
             return name
     return "slave"
+
+
+# USB-Kennung des LXM32U-Prototyps (am Mac gemessen). Unter Windows heißt der Port
+# meist nur "USB Serial Device (COMn)", daher zusätzlich über VID/PID erkennen.
+LEXIUM_USB_IDS = {(0x1CBE, 0x0002)}
+
+
+def is_lexium_port(port) -> bool:
+    """True, wenn ein Eintrag aus serial.tools.list_ports wie ein Lexium aussieht."""
+    if (port.vid, port.pid) in LEXIUM_USB_IDS:
+        return True
+    return "lexium" in f"{port.product or ''} {port.description or ''}".lower()

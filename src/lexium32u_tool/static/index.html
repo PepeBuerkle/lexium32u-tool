@@ -170,6 +170,10 @@ tr.diff td.name::after { content: " ≠"; color: var(--orange); }
 .opstate.fault { color: var(--magenta); }
 .stop { width: 64px; height: 44px; border-radius: 8px; border: 0; background: var(--magenta); color: #fff; font-weight: 700; letter-spacing: .05em; }
 .stop:disabled { opacity: .35; cursor: default; }
+.reset { height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--card-line); background: var(--bg);
+         color: var(--ink); font-weight: 700; white-space: nowrap; }
+.reset.alert { background: var(--yellow); border-color: var(--yellow); color: var(--ink-strong); }
+.reset:disabled { opacity: .35; cursor: default; }
 .info { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; font-size: 12px; }
 .info span:nth-child(odd) { color: var(--ink-2); }
 .info span:nth-child(even) { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -382,6 +386,10 @@ dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: fle
   <div class="cb">
     <span class="label">Endstufe</span>
     <button class="switch" id="cbEnable" disabled><i></i>Enable</button>
+  </div>
+  <div class="cb">
+    <span class="label">Fehler</span>
+    <button class="reset" id="cbReset" disabled title="Fehler quittieren (Fault Reset)">Fault Reset</button>
   </div>
   <div class="cb">
     <span class="label">Stopp</span>
@@ -767,10 +775,18 @@ $("cbEnable").onclick = async () => {
   const r = await run(() => api("/api/control", {action: on ? "enable" : "disable"}), on ? "Endstufe eingeschaltet" : "Endstufe ausgeschaltet"); if (r) render(r);
 };
 $("cbStop").onclick = async () => { jogStop(); const r = await run(() => api("/api/control", {action: "quick_stop"}), "Quick Stop ausgelöst"); if (r) render(r); };
-$("ovFaultReset").onclick = async () => {
-  if (!confirm("Fault Reset senden?")) return;
-  const r = await run(() => api("/api/control", {action: "fault_reset"}), "Fault Reset gesendet"); if (r) render(r);
-};
+async function faultReset() {
+  const er = S.error;
+  const hint = er && er.power_cycle ? "\n\nHinweis: Dieser Fehler lässt sich laut Handbuch nur durch Aus- und Einschalten zurücksetzen." : "";
+  if (!confirm(`Fault Reset senden?${er && er.code !== "0000" ? `\n\nFehler ${er.code}: ${er.text}` : ""}${hint}`)) return;
+  const r = await run(() => api("/api/control", {action: "fault_reset"}));
+  if (!r) return;
+  render(r);
+  if (r.status?.fault) toast(`Fehler steht weiter an (${r.error?.code}). Ursache beheben${r.error?.power_cycle ? " bzw. Antrieb aus- und einschalten" : ""}.`, true);
+  else toast("Fehler quittiert");
+}
+$("ovFaultReset").onclick = faultReset;
+$("cbReset").onclick = faultReset;
 
 // --- Darstellung ----------------------------------------------------------
 const KPI = [["_p_act", "Position"], ["_v_act", "Geschwindigkeit"], ["_I_act", "Motorstrom"], ["_UDC_act", "DC-Bus-Spannung"]];
@@ -808,6 +824,7 @@ function render(s) {
   $("cbState").textContent = st ? st.state : "–"; $("cbState").className = "opstate" + (st?.fault ? " fault" : "");
   $("cbEnable").classList.toggle("on", enabled); $("cbEnable").disabled = !ctl || !!st?.fault;
   $("cbStop").disabled = !ctl;
+  $("cbReset").disabled = !ctl || !st?.fault; $("cbReset").classList.toggle("alert", ctl && !!st?.fault);
   $("iHalt").textContent = st ? (st.halt ? "aktiv" : "nein") : "–";
   $("iPos").textContent = s.live?._p_act ? `${fmt(s.live._p_act.value)} ${s.live._p_act.unit}` : "–";
   $("iAccess").textContent = s.access_info || "–";
@@ -822,6 +839,7 @@ function render(s) {
   $("ovErrCard").className = "card errcard" + (hasErr && st?.fault ? " bad" : "");
   $("ovErrCode").textContent = er ? er.code : "–"; $("ovErrText").textContent = er ? er.text : "";
   $("ovFaultReset").disabled = !ctl || !st?.fault;
+  $("ovFaultReset").className = "btn" + (ctl && st?.fault ? " primary" : "");
   if (on) kpis($("ovKpis"), KPI); else $("ovKpis").innerHTML = "";
   $("ovInfo").innerHTML = `<span>Zugriffskanal</span><span>${esc(s.access_info || "–")}</span><span>Exklusiver Zugriff</span><span>${s.exclusive ? "ja" : "nein"}</span>
     <span>Steuerungsart</span><span>${esc(on ? s.control_mode : "–")}</span><span>Aktive Betriebsart</span><span>${esc(s.opmode?.name || "–")}</span>
