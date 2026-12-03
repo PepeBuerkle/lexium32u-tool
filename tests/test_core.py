@@ -9,7 +9,9 @@ from lexium32u_tool.parameters import Parameter, load_parameters
 
 def test_default_parameters_load():
     params = load_parameters()
-    assert "DCOMstatus" in params
+    assert "_DCOMstatus" in params
+    assert params["_DCOMstatus"].verified
+    assert not params["DCOMcontrol"].verified  # bewusst gesperrt
     assert params["_p_act"].register_count == 2
 
 
@@ -167,3 +169,21 @@ def test_exception_response_is_described():
 
     with pytest.raises(LexiumError, match="Ausnahme 3"):
         LexiumClient(Refusing()).read_registers(0, 1)
+
+
+# --- Fehlercodes -------------------------------------------------------
+
+def test_error_lookup():
+    from lexium32u_tool.errors import describe, load_errors
+
+    info = load_errors()[0x1301]
+    assert info.error_class == 4 and info.needs_power_cycle
+    assert "Aus- und Einschalten" in describe(0x1301)
+    assert describe(0) == "kein Fehler"
+    assert "Handbuch" in describe(0xFFFF)
+
+
+def test_lexium_status_bits():
+    s = StatusWord(0x6018)
+    assert s.state == "Fault"
+    assert s.active_bits == ["Fault", "Voltage enabled", "x_err", "x_end"]

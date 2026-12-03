@@ -12,6 +12,7 @@ from pathlib import Path
 from lexium32u_tool import __version__
 from lexium32u_tool.connection import LexiumClient, LexiumError
 from lexium32u_tool.ds402 import StatusWord
+from lexium32u_tool.errors import describe as describe_error
 from lexium32u_tool.parameters import Parameter, load_parameters
 
 
@@ -141,12 +142,12 @@ def cmd_raw(_params, args) -> None:
 
 def cmd_status(params, args) -> None:
     with _client(args) as client:
-        status = StatusWord(int(client.read(_lookup(params, "DCOMstatus"))))
+        status = StatusWord(int(client.read(_lookup(params, "_DCOMstatus"))))
         print(f"Statuswort : {status}")
         print(f"Aktive Bits: {', '.join(status.active_bits) or '-'}")
         if "_LastError" in params:
             err = int(client.read(params["_LastError"]))
-            print(f"Letzter Fehler: 0x{err:04X}" + ("" if err else " (kein Fehler)"))
+            print(f"Letzter Fehler: {err:04X} – {describe_error(err)}")
 
 
 def cmd_monitor(params, args) -> None:

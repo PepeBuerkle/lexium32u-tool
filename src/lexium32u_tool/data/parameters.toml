@@ -1,10 +1,13 @@
 # Parameterliste Lexium 32 (Modbus-Adressen)
 #
-# WICHTIG: Alle Adressen, Datentypen und Skalierungen MÜSSEN vor dem Einsatz
-# gegen das Produkthandbuch "LXM32M/A/C – Kapitel Parameter" bzw. das
-# Feldbushandbuch "Modbus TCP" der eingesetzten Firmware-Version geprüft werden.
-# Erst danach `verified = true` setzen. Schreibzugriffe auf ungeprüfte
-# Parameter werden vom Tool verweigert.
+# Quelle: Benutzerhandbuch "Lexium32M Servoantrieb", Dok.-Nr. 0198441113766.14
+# (07.2022), Kapitel Parameter. Laut Anwender ist der LXM32U baugleich.
+# Adressen, Datentypen und Skalierungen der Einträge unten wurden am
+# 2026-12-03 gegen dieses Handbuch geprüft und am LXM32U-Prototyp lesend
+# getestet.
+#
+# Neue Parameter erst nach Abgleich mit dem Handbuch auf `verified = true`
+# setzen. Schreibzugriffe auf ungeprüfte Parameter verweigert das Tool.
 #
 # Felder:
 #   address  Modbus-Registeradresse (dezimal, 0-basiert)
@@ -17,7 +20,11 @@
 #
 # LXM32U: Jeder Parameter wird als 32 bit (2 Register, High-Word zuerst)
 # gelesen, auch 16-bit-Typen (Zugriff mit 1 Register → Modbus-Ausnahme 3).
+# Das ist am Gerät ermittelt, nicht aus dem Handbuch.
 
+# Adresse laut Handbuch korrekt (CANopen 6040h). Bewusst gesperrt: Das
+# Steuerwort schaltet die Endstufe ein, und Schreiben über USB ist am
+# Prototyp noch nicht getestet. Freigabe nur mit --allow-unverified.
 [parameters.DCOMcontrol]
 display = "hex"
 address = 6914
@@ -25,18 +32,18 @@ type = "uint16"
 scale = 1
 unit = ""
 access = "rw"
-description = "DS402 Steuerwort (Controlword)"
+description = "DriveCom Steuerwort (Controlword)"
 verified = false
 
-[parameters.DCOMstatus]
+[parameters._DCOMstatus]
 display = "hex"
 address = 6916
 type = "uint16"
 scale = 1
 unit = ""
 access = "r"
-description = "DS402 Statuswort (Statusword)"
-verified = false
+description = "DriveCom Statuswort (Statusword)"
+verified = true
 
 [parameters._LastError]
 display = "hex"
@@ -45,8 +52,8 @@ type = "uint16"
 scale = 1
 unit = ""
 access = "r"
-description = "Zuletzt aufgetretener Fehlercode"
-verified = false
+description = "Fehlercode des zuletzt erkannten Fehlers (Klasse 1-4)"
+verified = true
 
 [parameters._p_act]
 address = 7706
@@ -54,8 +61,8 @@ type = "int32"
 scale = 1
 unit = "usr_p"
 access = "r"
-description = "Istposition in Anwendereinheiten"
-verified = false
+description = "Aktuelle Position"
+verified = true
 
 [parameters._v_act]
 address = 7744
@@ -63,17 +70,17 @@ type = "int32"
 scale = 1
 unit = "usr_v"
 access = "r"
-description = "Istgeschwindigkeit in Anwendereinheiten"
-verified = false
+description = "Aktuelle Geschwindigkeit"
+verified = true
 
 [parameters._I_act]
 address = 7686
 type = "int16"
 scale = 0.01
-unit = "A"
+unit = "Arms"
 access = "r"
 description = "Gesamt-Motorstrom"
-verified = false
+verified = true
 
 [parameters._UDC_act]
 address = 7198
@@ -82,4 +89,4 @@ scale = 0.1
 unit = "V"
 access = "r"
 description = "Spannung am DC-Bus"
-verified = false
+verified = true

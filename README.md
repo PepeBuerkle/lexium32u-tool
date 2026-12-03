@@ -50,11 +50,15 @@ Weitere Optionen: `--port` (502), `--timeout`, `--low-word-first` (Wortreihenfol
 Der LXM32U lässt Parameter nur als 32 bit (2 Register, High-Word zuerst) lesen; ein Zugriff mit 1 Register ergibt Modbus-Ausnahme 3.
 Das Tool überträgt deshalb jeden Parameter als 2 Register, auch 16-bit-Typen. Mit `--narrow` wird das für andere Geräte abgeschaltet.
 
-## ⚠️ Parameteradressen prüfen
+## Parameteradressen
 
-Die Adressen in [src/lexium32u_tool/data/parameters.toml](src/lexium32u_tool/data/parameters.toml) sind **Startwerte und nicht verifiziert**.
-Vor dem Einsatz jede Adresse, jeden Datentyp und jede Skalierung mit dem Lexium-32-Handbuch der eingesetzten Firmware abgleichen und dann `verified = true` setzen.
-Schreibzugriffe auf ungeprüfte Parameter verweigert das Tool, außer mit `--allow-unverified`.
+Die Einträge in [src/lexium32u_tool/data/parameters.toml](src/lexium32u_tool/data/parameters.toml) sind gegen das Benutzerhandbuch
+**Lexium32M Servoantrieb, Dok.-Nr. 0198441113766.14 (07.2022)** geprüft (der LXM32U ist baugleich) und am Prototyp lesend getestet.
+
+- Neue Parameter erst nach Abgleich mit dem Handbuch auf `verified = true` setzen. Schreibzugriffe auf ungeprüfte Parameter verweigert das Tool, außer mit `--allow-unverified`.
+- `DCOMcontrol` (Steuerwort) ist trotz korrekter Adresse **bewusst gesperrt**: Es schaltet die Endstufe ein, und Schreiben über USB ist am Prototyp noch nicht getestet.
+
+`status` zeigt zum letzten Fehlercode eine Kurzbeschreibung, sofern er in [data/errors.toml](src/lexium32u_tool/data/errors.toml) steht. Die vollständige Liste steht im Handbuch (Kapitel Fehlerbehebung).
 
 Eine eigene Liste lässt sich mit `--params-file meine_parameter.toml` laden.
 
@@ -66,7 +70,8 @@ src/lexium32u_tool/
   connection.py   Modbus-Client TCP/RTU (pymodbus)
   parameters.py   Parameterdefinitionen, Register ↔ Wert
   ds402.py        Auswertung des DS402-Statusworts
-  data/parameters.toml
+  errors.py       Fehlercodes nachschlagen
+  data/parameters.toml, data/errors.toml
 tests/            pytest (läuft ohne Hardware, mit Fake-Backend)
 ```
 

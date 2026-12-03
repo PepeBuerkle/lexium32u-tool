@@ -1,0 +1,18 @@
+# Fehlercodes Lexium 32 (Auswahl), sinngemäß nach dem Benutzerhandbuch
+# "Lexium32M Servoantrieb", Dok.-Nr. 0198441113766.14, Kapitel Fehlerbehebung.
+# Die vollständige Liste mit Ursachen und Abhilfe steht im Handbuch.
+#
+# Schlüssel: Fehlercode wie im Handbuch/Display (hexadezimal, ohne 0x).
+# class: Fehlerklasse 0-4 (4 = Zurücksetzen nur durch Aus- und Einschalten)
+
+[errors.1300]
+class = 3
+text = "STO ausgelöst, während die Endstufe aktiv war (Operation Enabled)"
+
+[errors.1301]
+class = 4
+text = "STO_A und STO_B hatten länger als 1 s unterschiedliche Pegel"
+
+[errors.1302]
+class = 0
+text = "STO ausgelöst bei deaktivierter Endstufe"

@@ -12,10 +12,15 @@ STATUS_BITS = {
     4: "Voltage enabled",
     5: "Quick stop",
     6: "Switch on disabled",
-    7: "Warning",
+    7: "Fehler Klasse 0 (Warnung)",
+    8: "HALT aktiv",
     9: "Remote",
     10: "Target reached",
     11: "Internal limit active",
+    12: "Betriebsartspezifisch",
+    13: "x_err",
+    14: "x_end",
+    15: "ref_ok",
 }
 
 # (Maske, Wert, Zustand) laut CiA 402
