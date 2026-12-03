@@ -168,3 +168,9 @@ def is_lexium_port(port) -> bool:
     if (port.vid, port.pid) in LEXIUM_USB_IDS:
         return True
     return "lexium" in f"{port.product or ''} {port.description or ''}".lower()
+
+
+def is_system_port(port) -> bool:
+    """Eingebaute macOS-Ports ohne Antrieb dahinter (Bluetooth, Debug-Konsole)."""
+    name = port.device.rsplit("/", 1)[-1].lower()
+    return any(k in name for k in ("bluetooth-incoming-port", "debug-console", "wlan-debug"))

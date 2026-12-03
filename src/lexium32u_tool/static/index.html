@@ -426,7 +426,8 @@ dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: fle
     </div>
     <div id="cm-serial" class="grid" style="gap:10px">
       <div class="field"><label for="cSerial">Port</label>
-        <div class="row"><select id="cSerial" style="flex:1"></select><button class="btn" id="cRefresh" title="Neu suchen">↻</button></div></div>
+        <div class="row"><select id="cSerial" style="flex:1"></select><button class="btn" id="cRefresh" title="Neu suchen">↻</button></div>
+        <small class="muted" id="cHint"></small></div>
       <div class="row">
         <div class="field" style="flex:1"><label for="cBaud">Baudrate</label>
           <select id="cBaud"><option>9600</option><option selected>19200</option><option>38400</option><option>115200</option></select></div>
@@ -494,15 +495,22 @@ document.querySelectorAll("#connTabs button").forEach(b => b.onclick = () => {
   connMode = b.dataset.mode;
   document.querySelectorAll("#connTabs button").forEach(x => x.classList.toggle("active", x === b));
   ["serial", "tcp", "sim"].forEach(m => $("cm-" + m).hidden = m !== connMode);
+  $("cGo").disabled = connMode === "serial" && !$("cSerial").value;
 });
+let portTimer = null;
 async function loadPorts() {
-  const ports = await api("/api/ports"); const sel = $("cSerial");
-  sel.innerHTML = ports.length ? "" : "<option value=''>Kein Port gefunden</option>";
-  for (const p of ports) {
-    const o = new Option((p.lexium ? "★ " : "") + p.device.replace("/dev/", "") + " – " + p.label, p.device);
-    if (p.lexium) o.selected = true; sel.add(o);
-  }
+  const ports = await api("/api/ports").catch(() => []); const sel = $("cSerial"), prev = sel.value;
+  sel.innerHTML = "";
+  for (const p of ports) sel.add(new Option((p.lexium ? "★ " : "") + p.device.replace("/dev/", "") + " – " + p.label, p.device));
+  const lex = ports.find(p => p.lexium);
+  sel.value = ports.some(p => p.device === prev) ? prev : (lex || ports[0])?.device || "";
+  sel.disabled = !ports.length;
+  if (!ports.length) sel.add(new Option("Kein USB-Gerät gefunden", ""));
+  $("cHint").textContent = !ports.length ? "Antrieb einschalten (24 V) und USB-C-Kabel stecken. Die Liste aktualisiert sich automatisch."
+    : lex ? "★ = Lexium erkannt" : "Kein Lexium erkannt – passenden Port wählen.";
+  if (connMode === "serial") $("cGo").disabled = !ports.length;
 }
+$("connDlg").addEventListener("close", () => { clearInterval(portTimer); portTimer = null; $("cGo").disabled = false; });
 $("cRefresh").onclick = loadPorts;
 $("cCancel").onclick = () => $("connDlg").close();
 $("cGo").onclick = async () => {
@@ -518,7 +526,7 @@ $("cGo").onclick = async () => {
 
 // --- Werkzeugleiste: Aktionen --------------------------------------------
 const ACT = {
-  connect: () => { loadPorts(); $("connDlg").showModal(); },
+  connect: () => { loadPorts(); clearInterval(portTimer); portTimer = setInterval(loadPorts, 2000); $("connDlg").showModal(); },
   disconnect: async () => render(await api("/api/disconnect", {})),
   eeprom: () => {
     if (!confirm("Aktuelle Parameterwerte dauerhaft im EEPROM des Antriebs speichern?")) return;

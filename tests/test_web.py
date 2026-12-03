@@ -261,3 +261,12 @@ def test_lexium_port_detection_windows_and_mac():
     mac = P(vid=None, pid=None, product="Lexium32U", description="n/a")
     other = P(vid=0x0403, pid=0x6001, product="FT232R", description="USB Serial Port (COM4)")
     assert is_lexium_port(win) and is_lexium_port(mac) and not is_lexium_port(other)
+
+
+def test_system_ports_hidden():
+    from types import SimpleNamespace as P
+    from lexium32u_tool.connection import is_system_port
+    assert is_system_port(P(device="/dev/cu.Bluetooth-Incoming-Port"))
+    assert is_system_port(P(device="/dev/cu.debug-console"))
+    assert not is_system_port(P(device="/dev/cu.usbmodem00000000011"))
+    assert not is_system_port(P(device="COM3"))

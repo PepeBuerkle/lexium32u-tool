@@ -23,7 +23,7 @@ _ALLOWED_HOSTS = {"127.0.0.1", "localhost", "[::1]"}
 
 
 def _list_ports() -> list[dict]:
-    from lexium32u_tool.connection import is_lexium_port
+    from lexium32u_tool.connection import is_lexium_port, is_system_port
 
     try:
         from serial.tools import list_ports
@@ -31,6 +31,8 @@ def _list_ports() -> list[dict]:
         return []
     ports = []
     for p in sorted(list_ports.comports(), key=lambda p: p.device):
+        if is_system_port(p):
+            continue
         ports.append({
             "device": p.device,
             "label": " ".join(x for x in (p.manufacturer, p.product) if x) or p.description or p.device,
