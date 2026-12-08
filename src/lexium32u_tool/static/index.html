@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lexium 32U Inbetriebnahme</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("lexium-theme") || "light";</script>
 <style>
 /* Farben und Schriften: helle Variante (Company Story light 2026, Skill marketing-schneider-electric).
    Anordnung der Software-Oberfläche: Empfehlung, nicht aus der Quelle. */
@@ -15,14 +16,32 @@
   --head: "Century Gothic", CenturyGothic, Arial, sans-serif;
   --body: "Trebuchet MS", Arial, sans-serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
+  --title: #404040; --accent-text: #0A2F24; --on-green: #0A2F24;
+  --mod-bg: #FFF6CC; --bad-bg: #F9E5EC; --bad-line: #F0C4D3; --bad-card: #FDF6F8; --bad-text: #B10043;
+  --toast-bg: #0A2F24; --toast-ink: #FFFFFF; --page: var(--bg-2);
+}
+/* Dunkle Variante: Farben und Schrift beobachtet in AGM 2026 (Hintergrund #011D0F → #095E3B, #0A2F24,
+   Titel #5EFF59, Text #E7FFD9/#FFFFFF, Akzent #3DCD58, Poppins). Flächen-, Linien- und Sekundärtöne
+   sowie das hellere Magenta für Fehlertext: Empfehlung (nicht aus Quelle), für Lesbarkeit auf Dunkel. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0A2F24; --bg-2: #011D0F; --line: #1C4636; --card-line: #2A5C48;
+  --ink: #E7FFD9; --ink-2: #A9C9B5; --ink-strong: #FFFFFF; --grey: #9FA0A4;
+  --green-soft: rgba(61, 205, 88, .20);
+  --title: #5EFF59; --accent-text: #5EFF59; --on-green: #0A2F24;
+  --mod-bg: rgba(255, 209, 0, .20); --bad-bg: rgba(177, 0, 67, .30); --bad-line: #B10043;
+  --bad-card: rgba(177, 0, 67, .14); --bad-text: #FF7AA6;
+  --toast-bg: #E7FFD9; --toast-ink: #0A2F24;
+  --page: linear-gradient(160deg, #011D0F 0%, #04281A 55%, #095E3B 100%);
+  --head: Poppins, Arial, sans-serif; --body: Poppins, Arial, sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
-body { font: 14px/1.45 var(--body); color: var(--ink); background: var(--bg-2);
+body { font: 14px/1.45 var(--body); color: var(--ink); background: var(--page); background-attachment: fixed;
        display: grid; grid-template-rows: auto auto 1fr auto auto; }
 h1, h2, h3 { font-family: var(--head); font-weight: 400; color: var(--ink); margin: 0; }
 button { font: inherit; cursor: pointer; }
-input, select { font: inherit; color: var(--ink); }
+input, select { font: inherit; color: var(--ink); background: var(--bg); }
 .muted { color: var(--ink-2); }
 .mono { font-family: var(--mono); }
 [hidden] { display: none !important; }
@@ -32,10 +51,11 @@ header { display: flex; align-items: center; gap: 18px; padding: 10px 22px; back
          border-bottom: 1px solid var(--line); }
 .logo-slot { height: 30px; display: flex; align-items: center; }
 .logo-slot img { height: 30px; }
-.brand { font-family: var(--body); font-weight: 700; color: var(--green-dark); font-size: 14px; letter-spacing: .01em; }
+.brand { font-family: var(--body); font-weight: 700; color: var(--accent-text); font-size: 14px; letter-spacing: .01em; }
 header h1 { font-size: 20px; }
 header h1 span { color: var(--green); }
-.conn-pill { margin-left: auto; display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+.theme { margin-left: auto; font-weight: 400; }
+.conn-pill { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
              background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; }
 .conn-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--grey); }
 .conn-pill.on .dot { background: var(--green); }
@@ -49,15 +69,15 @@ header h1 span { color: var(--green); }
       border: 0; background: transparent; border-radius: 8px; color: var(--ink); font-size: 12px; }
 .tb svg { width: 22px; height: 22px; stroke: var(--ink); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tb:hover:not(:disabled) { background: var(--bg-2); }
-.tb.active { background: var(--green-soft); color: var(--green-dark); }
-.tb.active svg { stroke: var(--green-dark); }
+.tb.active { background: var(--green-soft); color: var(--accent-text); }
+.tb.active svg { stroke: var(--accent-text); }
 .tb:disabled { opacity: .35; cursor: default; }
 
 /* Arbeitsbereich */
 main { overflow: auto; padding: 22px; min-height: 0; }
 .view { max-width: 1500px; margin: 0 auto; }
 .view-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 16px; flex-wrap: wrap; }
-.view-head h2 { font-size: 24px; }
+.view-head h2 { font-size: 24px; color: var(--title); }
 .view-head .sub { color: var(--green); font-family: var(--head); font-size: 15px; }
 .view-head .actions { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
 .card { background: var(--bg); border: 1px solid var(--card-line); border-radius: 10px; padding: 16px 18px; }
@@ -70,7 +90,7 @@ main { overflow: auto; padding: 22px; min-height: 0; }
 .btn { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--card-line); background: var(--bg);
        color: var(--ink); font-weight: 700; font-size: 13px; }
 .btn:hover:not(:disabled) { border-color: var(--green); }
-.btn.primary { background: var(--green); border-color: var(--green); color: var(--green-dark); }
+.btn.primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
 .btn.dark { background: var(--green-dark); border-color: var(--green-dark); color: #fff; }
 .btn.danger { background: var(--magenta); border-color: var(--magenta); color: #fff; }
 .btn:disabled { opacity: .4; cursor: default; }
@@ -81,21 +101,21 @@ main { overflow: auto; padding: 22px; min-height: 0; }
 .kpi .val small { font-size: 14px; color: var(--ink-2); font-weight: 400; margin-left: 4px; }
 .kpi .name { font-size: 13px; color: var(--ink); margin-top: 2px; }
 .kpi canvas { width: 100%; height: 44px; display: block; margin-top: 8px; }
-.state-big { font-family: var(--head); font-size: 30px; color: var(--green-dark); }
-.state-big.fault { color: var(--magenta); }
+.state-big { font-family: var(--head); font-size: 30px; color: var(--accent-text); }
+.state-big.fault { color: var(--bad-text); }
 .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
 .chip { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
-.chip.bad { background: #F9E5EC; border-color: #F0C4D3; color: var(--magenta); }
-.errcard.bad { border-color: #F0C4D3; background: #FDF6F8; }
+.chip.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-text); }
+.errcard.bad { border-color: var(--bad-line); background: var(--bad-card); }
 .errcode { font-family: var(--mono); font-size: 26px; font-weight: 700; color: var(--ink-strong); }
-.errcard.bad .errcode { color: var(--magenta); }
+.errcard.bad .errcode { color: var(--bad-text); }
 
 /* Schritte (wie "Simply Start") */
 .steps { counter-reset: s; display: grid; gap: 8px; }
 .step { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
 .step::before { counter-increment: s; content: counter(s); width: 26px; height: 26px; border-radius: 50%;
                 display: grid; place-items: center; font-weight: 700; background: var(--bg-2); color: var(--ink-2); flex: none; }
-.step.done::before { content: "✓"; background: var(--green); color: var(--green-dark); }
+.step.done::before { content: "✓"; background: var(--green); color: var(--on-green); }
 .step .t { flex: 1; } .step .t small { display: block; color: var(--ink-2); }
 
 /* Parameterfenster */
@@ -106,7 +126,7 @@ main { overflow: auto; padding: 22px; min-height: 0; }
 .tree button { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; border: 0; background: none;
                padding: 6px 8px; border-radius: 6px; color: var(--ink); font-size: 13px; }
 .tree button:hover { background: var(--bg-2); }
-.tree button.active { background: var(--green-soft); color: var(--green-dark); font-weight: 700; }
+.tree button.active { background: var(--green-soft); color: var(--accent-text); font-weight: 700; }
 .tree button .n { margin-left: auto; font-size: 11px; color: var(--ink-2); }
 .tree button .mark { width: 7px; height: 7px; border-radius: 50%; background: var(--magenta); }
 .ptable-wrap { background: var(--bg); border: 1px solid var(--card-line); border-radius: 10px; overflow: auto; max-height: calc(100vh - 330px); }
@@ -118,7 +138,7 @@ td.num { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
 td.name { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--ink-strong); white-space: nowrap; }
 td.val input, td.val select { width: 150px; padding: 4px 7px; border: 1px solid var(--card-line); border-radius: 5px; background: var(--bg); }
 td.val .ro { display: inline-block; min-width: 150px; padding: 4px 7px; border-radius: 5px; background: var(--bg-2); color: var(--ink-2); font-family: var(--mono); font-size: 12px; }
-tr.mod td.val input, tr.mod td.val select { background: #FFF6CC; border-color: var(--yellow); }
+tr.mod td.val input, tr.mod td.val select { background: var(--mod-bg); border-color: var(--yellow); }
 tr.err td.val .ro, tr.err td.val input { border-color: var(--magenta); }
 tr.diff td.name::after { content: " ≠"; color: var(--orange); }
 .progress { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 8px; }
@@ -128,12 +148,20 @@ tr.diff td.name::after { content: " ≠"; color: var(--orange); }
 .tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--card-line); margin-bottom: 16px; }
 .tabs button { border: 0; background: none; padding: 9px 16px; font-weight: 700; color: var(--ink-2);
                border-bottom: 3px solid transparent; margin-bottom: -1px; }
-.tabs button.active { color: var(--green-dark); border-bottom-color: var(--green); }
+.tabs button.active { color: var(--accent-text); border-bottom-color: var(--green); }
 .tabs button:disabled { opacity: .45; cursor: default; }
+.mstatus { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-bottom: 16px; }
+.mstatus > div { display: grid; gap: 2px; min-width: 110px; }
+.mstatus b { font-size: 16px; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+.mstatus .btn { margin-left: auto; }
+.mhint { margin: -6px 0 14px; }
+.seg { display: inline-flex; border: 1px solid var(--card-line); border-radius: 6px; overflow: hidden; width: max-content; }
+.seg button { border: 0; background: var(--bg); color: var(--ink); padding: 6px 16px; font-weight: 700; }
+.seg button.active { background: var(--green-soft); color: var(--accent-text); }
 .jog { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 26px 0; }
 .jogbtn { width: 120px; height: 120px; border-radius: 50%; border: 2px solid var(--green); background: var(--bg);
-          font-size: 40px; color: var(--green-dark); user-select: none; touch-action: none; }
-.jogbtn.on { background: var(--green); }
+          font-size: 40px; color: var(--accent-text); user-select: none; touch-action: none; }
+.jogbtn.on { background: var(--green); color: var(--on-green); }
 .jogbtn:disabled { border-color: var(--line); color: var(--grey); }
 .field { display: grid; gap: 4px; }
 .field label { font-size: 12px; color: var(--ink-2); }
@@ -166,8 +194,8 @@ tr.diff td.name::after { content: " ≠"; color: var(--orange); }
 .switch.on i { background: var(--green); } .switch.on i::after { left: 21px; }
 .switch.warn.on i { background: var(--orange); }
 .switch:disabled { opacity: .4; cursor: default; }
-.opstate { font-family: var(--head); font-size: 17px; color: var(--green-dark); white-space: nowrap; }
-.opstate.fault { color: var(--magenta); }
+.opstate { font-family: var(--head); font-size: 17px; color: var(--accent-text); white-space: nowrap; }
+.opstate.fault { color: var(--bad-text); }
 .stop { width: 64px; height: 44px; border-radius: 8px; border: 0; background: var(--magenta); color: #fff; font-weight: 700; letter-spacing: .05em; }
 .stop:disabled { opacity: .35; cursor: default; }
 .reset { height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--card-line); background: var(--bg);
@@ -177,12 +205,12 @@ tr.diff td.name::after { content: " ≠"; color: var(--orange); }
 .info { display: grid; grid-template-columns: auto 1fr; gap: 1px 12px; font-size: 12px; }
 .info span:nth-child(odd) { color: var(--ink-2); }
 .info span:nth-child(even) { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.commlog { font-family: var(--mono); font-size: 11px; color: var(--magenta); max-height: 58px; overflow: auto; }
+.commlog { font-family: var(--mono); font-size: 11px; color: var(--bad-text); max-height: 58px; overflow: auto; }
 .commlog .none { color: var(--ink-2); font-family: var(--body); }
 .statusbar { display: flex; gap: 18px; padding: 4px 16px; font-size: 12px; color: var(--ink-2); background: var(--bg-2);
              border-top: 1px solid var(--line); }
 .statusbar .lock { color: var(--orange); font-weight: 700; }
-.statusbar .free { color: var(--green-dark); font-weight: 700; }
+.statusbar .free { color: var(--accent-text); font-weight: 700; }
 .statusbar .right { margin-left: auto; }
 
 /* Dialog und Meldungen */
@@ -193,7 +221,7 @@ dialog .dh h3 { font-size: 18px; }
 dialog .db { padding: 16px 20px; display: grid; gap: 12px; }
 dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: flex; justify-content: flex-end; gap: 8px; }
 .toast { position: fixed; right: 20px; bottom: 120px; max-width: 420px; padding: 12px 16px; border-radius: 8px;
-         background: var(--green-dark); color: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.2); font-size: 13px;
+         background: var(--toast-bg); color: var(--toast-ink); box-shadow: 0 8px 30px rgba(0,0,0,.2); font-size: 13px;
          opacity: 0; transform: translateY(10px); transition: all .2s; pointer-events: none; z-index: 10; }
 .toast.show { opacity: 1; transform: none; }
 .toast.bad { background: var(--magenta); }
@@ -205,7 +233,8 @@ dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: fle
 <header>
   <div class="logo-slot"><img src="/static/logo.svg" alt="Schneider Electric" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'brand',textContent:'Schneider Electric'}))"></div>
   <h1>Lexium 32U <span>Inbetriebnahme</span></h1>
-  <div class="conn-pill" id="connPill"><span class="dot"></span><span id="connText">Nicht verbunden</span></div>
+  <button class="switch theme" id="themeBtn" title="Zwischen heller und dunkler Darstellung wechseln"><i></i>Dunkel</button>
+  <div class="conn-pill" id="connPill" style="margin-left:0"><span class="dot"></span><span id="connText">Nicht verbunden</span></div>
 </header>
 
 <nav class="toolbar" id="toolbar">
@@ -290,13 +319,23 @@ dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: fle
   <!-- Betriebsarten -->
   <section class="view" id="v-modes" hidden>
     <div class="view-head"><h2>Betriebsarten</h2><span class="sub" id="mSub">Aktive Betriebsart: –</span></div>
-    <div class="tabs">
-      <button class="active">Jog (Tippbetrieb)</button>
-      <button disabled title="Folgt in einer späteren Version">Profile Velocity</button>
-      <button disabled title="Folgt in einer späteren Version">Profile Position</button>
-      <button disabled title="Folgt in einer späteren Version">Homing</button>
+    <div class="card mstatus">
+      <div><span class="label">Bewegung</span><b id="msMotion">–</b></div>
+      <div><span class="label">Ziel erreicht</span><b id="msReached">–</b></div>
+      <div><span class="label">Referenziert</span><b id="msRef">–</b></div>
+      <div><span class="label">Position</span><b id="msPos">–</b></div>
+      <div><span class="label">Geschwindigkeit</span><b id="msVel">–</b></div>
+      <button class="btn danger" id="mStop" disabled>Bewegung stoppen</button>
     </div>
-    <div class="grid g2">
+    <div class="tabs" id="modeTabs">
+      <button data-tab="jog" class="active">Jog (Tippbetrieb)</button>
+      <button data-tab="pp">Profile Position</button>
+      <button data-tab="pv">Profile Velocity</button>
+      <button data-tab="hm">Homing</button>
+    </div>
+    <p class="muted mhint" id="jogHint"></p>
+
+    <div class="grid g2 mpanel" id="mt-jog">
       <div class="card">
         <h3>Manuellfahrt</h3>
         <p class="muted" style="margin:0">Taste gedrückt halten, um den Motor zu bewegen. Loslassen stoppt. Bricht die Verbindung ab, stoppt der Antrieb automatisch nach 0,4 s.</p>
@@ -307,14 +346,67 @@ dialog .df { padding: 12px 20px; border-top: 1px solid var(--line); display: fle
         <div class="row" style="justify-content:center">
           <button class="switch" id="jogFast"><i></i>Schnell</button>
         </div>
-        <p class="muted" id="jogHint" style="text-align:center;margin-top:14px"></p>
       </div>
       <div class="card">
         <h3>Einstellungen Jog</h3>
-        <div class="grid" style="gap:12px" id="jogParams"></div>
-        <div class="grid g4" style="margin-top:18px" id="jogKpis"></div>
+        <div class="grid" style="gap:12px" data-params="JOGv_slow JOGv_fast JOGmethod JOGstep"></div>
       </div>
     </div>
+
+    <div class="grid g2 mpanel" id="mt-pp" hidden>
+      <div class="card">
+        <h3>Positionieren</h3>
+        <div class="grid" style="gap:12px">
+          <div class="field"><label for="ppPos">Zielposition <span class="mono">PPp_target</span> · <span data-unit="PPp_target"></span></label><input id="ppPos" inputmode="decimal"></div>
+          <div class="field"><label for="ppVel">Geschwindigkeit <span class="mono">PPv_target</span> · <span data-unit="PPv_target"></span></label><input id="ppVel" inputmode="decimal"></div>
+          <div class="seg" id="ppKind"><button data-k="abs" class="active">Absolut</button><button data-k="rel">Relativ</button></div>
+          <div class="row"><button class="btn primary" id="ppStart" disabled>Positionierung starten</button>
+            <button class="btn" id="ppHere" title="Aktuelle Position als Ziel übernehmen">Istposition übernehmen</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Einstellungen Profile Position</h3>
+        <div class="grid" style="gap:12px" data-params="PPoption RAMP_v_acc RAMP_v_dec RAMP_v_max"></div>
+      </div>
+    </div>
+
+    <div class="grid g2 mpanel" id="mt-pv" hidden>
+      <div class="card">
+        <h3>Drehzahl vorgeben</h3>
+        <div class="grid" style="gap:12px">
+          <div class="field"><label for="pvVel">Zielgeschwindigkeit <span class="mono">PVv_target</span> · <span data-unit="PVv_target"></span> (negativ = Gegenrichtung)</label><input id="pvVel" inputmode="decimal"></div>
+          <div class="row"><button class="btn primary" id="pvStart" disabled>Übernehmen und drehen</button></div>
+          <p class="muted" style="margin:0">Der Motor dreht, bis „Bewegung stoppen“ gedrückt wird. Reagiert die Oberfläche länger als <span data-timeout></span> s nicht, bremst der Antrieb auf 0.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Einstellungen Profile Velocity</h3>
+        <div class="grid" style="gap:12px" data-params="RAMP_v_acc RAMP_v_dec RAMP_v_max"></div>
+      </div>
+    </div>
+
+    <div class="grid g2 mpanel" id="mt-hm" hidden>
+      <div class="card">
+        <h3>Referenzfahrt</h3>
+        <div class="grid" style="gap:12px">
+          <div class="field"><label for="hmMethod">Homing-Methode <span class="mono">HMmethod</span></label><select id="hmMethod"></select></div>
+          <div class="row" id="hmSpeeds">
+            <div class="field" style="flex:1"><label for="hmV">Suchgeschwindigkeit <span class="mono">HMv</span> · <span data-unit="HMv"></span></label><input id="hmV" inputmode="decimal"></div>
+            <div class="field" style="flex:1"><label for="hmVout">Freifahren <span class="mono">HMv_out</span> · <span data-unit="HMv_out"></span></label><input id="hmVout" inputmode="decimal"></div>
+          </div>
+          <div class="field" id="hmSetBox" hidden><label for="hmSet">Maßsetzposition <span class="mono">HMp_setP</span> · <span data-unit="HMp_setP"></span></label><input id="hmSet" inputmode="decimal" value="0"></div>
+          <div class="row"><button class="btn primary" id="hmStart" disabled>Referenzfahrt starten</button></div>
+          <p class="muted" style="margin:0" id="hmNote"></p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Einstellungen Homing</h3>
+        <div class="grid" style="gap:12px" data-params="HMp_home HMdis HMsrchdis"></div>
+      </div>
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:14px">Start über das Steuerwort DCOMcontrol: Bit 4 neuer Sollwert bzw. Homing starten, Bit 5 sofort übernehmen, Bit 6 relativ, Bit 8 Halt.
+      Das Benutzerhandbuch beschreibt diese Bits nur als „betriebsartspezifisch“; die Belegung folgt dem Antriebsprofil CiA 402 (DriveCom). Bisher nur mit dem Simulator getestet –
+      am Antrieb zuerst mit kleiner Geschwindigkeit und freiem Fahrbereich prüfen.</p>
   </section>
 
   <!-- Aufzeichnung -->
@@ -484,11 +576,21 @@ function show(v) {
   document.querySelectorAll(".tb[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === v));
   if (v === "params") renderTree(), renderTable();
   if (v === "device" && S.connected && !$("devTable").children.length) loadDevice();
-  if (v === "modes") renderJogParams();
+  if (v === "modes") openModes();
   if (v === "io") renderIO();
   if (v === "monitor") renderMonitor();
 }
 document.querySelectorAll(".tb[data-view]").forEach(b => b.onclick = () => show(b.dataset.view));
+
+// --- Hell / Dunkel ---------------------------------------------------------
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem("lexium-theme", t);
+  $("themeBtn").classList.toggle("on", t === "dark");
+  if (view === "record") renderChart();
+  if (S.connected) kpis($("ovKpis"), KPI);
+}
+$("themeBtn").onclick = () => applyTheme(dark() ? "light" : "dark");
 
 // --- Verbindung ----------------------------------------------------------
 document.querySelectorAll("#connTabs button").forEach(b => b.onclick = () => {
@@ -650,28 +752,93 @@ $("pExport").onclick = () => {
   download("lexium32u_parameter.csv", "﻿" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(";")).join("\n"), "text/csv");
 };
 
-// --- Betriebsarten: Jog ---------------------------------------------------
-const JOG_PARAMS = ["JOGv_slow", "JOGv_fast", "JOGmethod", "JOGstep"];
-async function renderJogParams() {
-  const box = $("jogParams");
-  box.innerHTML = JOG_PARAMS.filter(n => PBY[n]).map(n => {
+// --- Betriebsarten ------------------------------------------------------
+let modeTab = "jog", modeInfo = null;
+async function renderParamEditor(box) {
+  const names = box.dataset.params.split(" ").filter(n => PBY[n]);
+  box.innerHTML = names.map(n => {
     const p = PBY[n];
+    const ro = !p.writable || !S.control_enabled;
     const input = p.options.length
-      ? `<select data-j="${n}">${p.options.map(o => `<option value="${o.value}">${esc(o.text || o.name)}</option>`).join("")}</select>`
-      : `<input data-j="${n}" inputmode="decimal">`;
+      ? `<select data-j="${n}" ${ro ? "disabled" : ""}>${p.options.map(o => `<option value="${o.value}">${o.value} · ${esc(o.text || o.name)}</option>`).join("")}</select>`
+      : `<input data-j="${n}" inputmode="decimal" ${ro ? "disabled" : ""} title="${esc(range(p))}">`;
     return `<div class="row"><div class="field" style="flex:1"><label>${esc(p.short)} <span class="mono">${n}</span>${p.unit ? " · " + esc(p.unit) : ""}</label>${input}</div>
-      <button class="btn" data-js="${n}">Übernehmen</button></div>`;
+      ${ro ? "" : `<button class="btn" data-js="${n}">Übernehmen</button>`}</div>`;
   }).join("");
   if (S.connected) {
-    const r = await run(() => api("/api/read_many", {names: JOG_PARAMS}));
+    const r = await run(() => api("/api/read_many", {names}));
     for (const [n, x] of Object.entries(r || {})) { const el = box.querySelector(`[data-j="${n}"]`); if (el && "value" in x) { el.value = x.value; values[n] = x.value; } }
   }
   box.querySelectorAll("[data-js]").forEach(b => b.onclick = async () => {
-    const n = b.dataset.js, v = +box.querySelector(`[data-j="${n}"]`).value;
+    const n = b.dataset.js, v = +box.querySelector(`[data-j="${n}"]`).value.replace(",", ".");
     const r = await run(() => api("/api/write", {name: n, value: v}), `${n} übernommen`);
     if (r) values[n] = r.value;
   });
 }
+async function openModes() {
+  if (!modeInfo) {
+    modeInfo = await api("/api/modes").catch(() => null);
+    if (modeInfo) {
+      $("hmMethod").innerHTML = modeInfo.homing_methods.map(m => `<option value="${m.value}">${m.value} · ${esc(m.text)}</option>`).join("");
+      document.querySelectorAll("[data-timeout]").forEach(e => e.textContent = String(modeInfo.timeout).replace(".", ","));
+    }
+  }
+  document.querySelectorAll("[data-unit]").forEach(e => e.textContent = PBY[e.dataset.unit]?.unit || "–");
+  showModeTab(modeTab);
+}
+async function showModeTab(tab) {
+  modeTab = tab;
+  document.querySelectorAll("#modeTabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  document.querySelectorAll(".mpanel").forEach(p => p.hidden = p.id !== "mt-" + tab);
+  const panel = $("mt-" + tab);
+  panel.querySelectorAll("[data-params]").forEach(renderParamEditor);
+  if (!S.connected) return;
+  const pre = {pp: ["PPp_target", "PPv_target"], pv: ["PVv_target"], hm: ["HMmethod", "HMv", "HMv_out", "HMp_setP"]}[tab];
+  if (!pre) return;
+  const r = await api("/api/read_many", {names: pre}).catch(() => ({}));
+  const v = (n) => r[n]?.value ?? "";
+  if (tab === "pp") { $("ppPos").value = v("PPp_target"); $("ppVel").value = v("PPv_target"); }
+  if (tab === "pv") $("pvVel").value = v("PVv_target");
+  if (tab === "hm") { if (v("HMmethod") !== "") $("hmMethod").value = v("HMmethod"); $("hmV").value = v("HMv"); $("hmVout").value = v("HMv_out"); $("hmSet").value = v("HMp_setP") || 0; hmMethodChanged(); }
+}
+document.querySelectorAll("#modeTabs button").forEach(b => b.onclick = () => { jogStop(); showModeTab(b.dataset.tab); });
+let ppKind = "abs";
+document.querySelectorAll("#ppKind button").forEach(b => b.onclick = () => {
+  ppKind = b.dataset.k; document.querySelectorAll("#ppKind button").forEach(x => x.classList.toggle("active", x === b));
+});
+$("ppHere").onclick = () => { if (S.live?._p_act) { $("ppPos").value = S.live._p_act.value; if (ppKind === "rel") $("ppKind").firstElementChild.click(); } };
+function hmMethodChanged() {
+  const m = +$("hmMethod").value, set = m === 35;
+  $("hmSpeeds").hidden = set; $("hmSetBox").hidden = !set;
+  $("hmStart").textContent = set ? "Maß setzen" : "Referenzfahrt starten";
+  $("hmNote").textContent = set ? "Setzt die aktuelle Position auf den eingegebenen Wert. Der Motor bewegt sich nicht."
+    : "Der Motor fährt den Schalter bzw. Indexpuls der gewählten Methode an. Endschalter und Referenzschalter müssen angeschlossen und richtig konfiguriert sein.";
+}
+$("hmMethod").onchange = hmMethodChanged;
+const num = (id) => { const t = $(id).value.trim().replace(",", "."); return t === "" ? NaN : +t; };
+async function startMotion(mode, values, question) {
+  for (const [k, v] of Object.entries(values)) if (typeof v === "number" && isNaN(v)) return toast(`Bitte einen Wert für ${k} eingeben`, true);
+  if (!confirm(question + "\n\nNur fortfahren, wenn der Fahrbereich frei und gesichert ist. Anhalten mit „Bewegung stoppen“ oder STOP.")) return;
+  const r = await run(() => api("/api/motion", {mode, ...values})); if (r) render(r);
+}
+$("ppStart").onclick = () => {
+  const pos = num("ppPos"), vel = num("ppVel"), u = PBY.PPp_target?.unit || "";
+  startMotion("pp", {position: pos, velocity: vel, relative: ppKind === "rel"},
+    `POSITIONIEREN?\n\n${ppKind === "rel" ? `Relativ um ${fmt(pos)} ${u}` : `Auf Position ${fmt(pos)} ${u}`} mit ${fmt(vel)} ${PBY.PPv_target?.unit || ""}.`);
+};
+$("pvStart").onclick = () => {
+  const vel = num("pvVel");
+  startMotion("pv", {velocity: vel}, `MOTOR DREHEN?\n\nZielgeschwindigkeit ${fmt(vel)} ${PBY.PVv_target?.unit || ""}. Der Motor dreht weiter, bis er gestoppt wird.`);
+};
+$("hmStart").onclick = () => {
+  const m = +$("hmMethod").value, text = $("hmMethod").selectedOptions[0]?.textContent || m;
+  if (m === 35) return startMotion("hm", {method: 35, position: num("hmSet")}, `MASS SETZEN?\n\nDie aktuelle Position wird auf ${fmt(num("hmSet"))} ${PBY.HMp_setP?.unit || ""} gesetzt. Der Motor bewegt sich nicht.`);
+  const vals = {method: m};
+  if (!isNaN(num("hmV"))) vals.velocity = num("hmV");
+  if (!isNaN(num("hmVout"))) vals.velocity_out = num("hmVout");
+  startMotion("hm", vals, `REFERENZFAHRT STARTEN?\n\nMethode ${text}.`);
+};
+$("mStop").onclick = async () => { jogStop(); const r = await run(() => api("/api/motion/stop", {}), "Bewegung wird angehalten"); if (r) render(r); };
 let jogTimer = null, jogFast = false;
 function jogStart(dir, btn) {
   if (btn.disabled) return;
@@ -745,9 +912,12 @@ $("monAddBtn").onclick = () => {
 };
 
 // --- Aufzeichnung ---------------------------------------------------------
-const COLORS = ["#3DCD58", "#42B4E6", "#E47F00", "#B10043", "#0A2F24", "#9FA0A4", "#FFD100", "#8AE19B"];
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const dark = () => document.documentElement.dataset.theme === "dark";
+const chartColors = () => ["#3DCD58", "#42B4E6", "#E47F00", dark() ? "#FF7AA6" : "#B10043", dark() ? "#E7FFD9" : "#0A2F24", "#9FA0A4", "#FFD100", "#8AE19B"];
 let hidden = new Set();
 function renderChart() {
+  const COLORS = chartColors();
   const hist = S.history || [];
   const chans = [...new Set(hist.flatMap(h => Object.keys(h).filter(k => k !== "time")))];
   $("legend").innerHTML = chans.map((c, i) => `<label><input type="checkbox" data-c="${c}" ${hidden.has(c) ? "" : "checked"}><i style="background:${COLORS[i % COLORS.length]}"></i>${esc(c)}
@@ -756,7 +926,7 @@ function renderChart() {
   const cv = $("chart"), dpr = devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
   cv.width = w * dpr; cv.height = h * dpr;
   const g = cv.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
-  g.strokeStyle = "#E8E8E8"; g.lineWidth = 1;
+  g.strokeStyle = css("--line"); g.lineWidth = 1;
   for (let i = 0; i <= 4; i++) { const y = 10 + i * (h - 20) / 4; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
   chans.forEach((c, i) => {
     if (hidden.has(c)) return;
@@ -864,12 +1034,19 @@ function render(s) {
   $("steps").querySelectorAll("[data-step]").forEach(b => b.onclick = steps[+b.dataset.step][3]);
   // Betriebsarten
   $("mSub").textContent = "Aktive Betriebsart: " + (s.opmode?.name || "–");
-  const canJog = ctl && enabled;
+  const MOTION = {pp: "Profile Position läuft", pv: "Profile Velocity läuft", hm: "Referenzfahrt läuft"};
+  $("msMotion").textContent = !on ? "–" : s.motion ? MOTION[s.motion] : s.jogging ? "Tippbetrieb" : "keine";
+  $("msReached").textContent = st ? (st.target_reached ? "ja" : "nein") : "–";
+  $("msRef").textContent = st ? (st.ref_ok ? "ja" : "nein") : "–";
+  $("msPos").textContent = s.live?._p_act ? `${fmt(s.live._p_act.value)} ${s.live._p_act.unit}` : "–";
+  $("msVel").textContent = s.live?._v_act ? `${fmt(s.live._v_act.value)} ${s.live._v_act.unit}` : "–";
+  $("mStop").disabled = !ctl;
+  ["ppStart", "pvStart", "hmStart"].forEach(id => $(id).disabled = !(ctl && enabled) || !!s.jogging);
+  const canJog = ctl && enabled && !s.motion;
   $("jogPos").disabled = $("jogNeg").disabled = !canJog;
   if (!canJog && jogTimer !== null) jogStop();
   $("jogHint").textContent = !s.control_enabled ? "Steuerung gesperrt – Tool mit --enable-control starten."
-    : !on ? "Nicht verbunden." : !s.exclusive ? "Zuerst exklusiven Zugriff holen (unten links)." : !enabled ? "Endstufe einschalten (Schalter „Enable“ unten)." : "Bereit.";
-  if (view === "modes") kpis($("jogKpis"), [["_v_act", "Geschwindigkeit"], ["_p_act", "Position"]]);
+    : !on ? "Nicht verbunden." : !s.exclusive ? "Zuerst exklusiven Zugriff holen (unten links)." : !enabled ? "Endstufe einschalten (Schalter „Enable“ unten)." : s.motion ? "Bewegung läuft – zum Wechseln erst stoppen." : "Bereit.";
   if (view === "io") renderIO();
   if (view === "monitor") renderMonitor();
   if (view === "record") renderChart();
@@ -884,6 +1061,7 @@ async function tick() {
 (async () => {
   P = await api("/api/params"); PBY = Object.fromEntries(P.map(p => [p.name, p]));
   $("paramNames").innerHTML = P.map(p => `<option value="${p.name}">${esc(p.short)}</option>`).join("");
+  $("themeBtn").classList.toggle("on", dark());
   show("overview"); tick();
 })();
 </script>

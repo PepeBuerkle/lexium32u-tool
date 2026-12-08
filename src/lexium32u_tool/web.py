@@ -82,7 +82,10 @@ def make_handler(service: DriveService):
                 html = resources.files("lexium32u_tool").joinpath("static/index.html").read_bytes()
                 return self._send(200, html, "text/html; charset=utf-8")
             if path == "/api/state":
+                service.touch()                       # Lebenszeichen für den Bewegungswächter
                 return self._json(service.state())
+            if path == "/api/modes":
+                return self._json(service.mode_info())
             if path == "/api/ports":
                 return self._json(_list_ports())
             if path == "/api/params":
@@ -125,6 +128,10 @@ def make_handler(service: DriveService):
                 elif path == "/api/jog":
                     service.jog(int(data.get("direction", 0)), bool(data.get("fast")))
                     return self._json({"ok": True})
+                elif path == "/api/motion":
+                    service.motion(str(data.get("mode", "")), dict(data))
+                elif path == "/api/motion/stop":
+                    service.stop_motion()
                 elif path == "/api/control":
                     service.control(data.get("action", ""))
                 elif path == "/api/exclusive":

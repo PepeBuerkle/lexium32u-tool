@@ -270,3 +270,87 @@ def test_system_ports_hidden():
     assert is_system_port(P(device="/dev/cu.debug-console"))
     assert not is_system_port(P(device="/dev/cu.usbmodem00000000011"))
     assert not is_system_port(P(device="COM3"))
+
+
+# --- Betriebsarten Profile Position / Velocity / Homing -----------------
+
+def test_homing_methods_from_manual():
+    info = _service().mode_info()
+    methods = {m["value"]: m["text"] for m in info["homing_methods"]}
+    assert len(methods) == 23 and methods[35] == "Positionseinstellung" and "LIMP" in methods[18]
+    assert info["params"]["PPv_target"]["unit"] == "usr_v"
+
+
+def test_motion_requires_control_and_enabled_drive():
+    with pytest.raises(LexiumError, match="gesperrt"):
+        _service().motion("pp", {"position": 0, "velocity": 60})
+    svc = _service(control=True)
+    with pytest.raises(LexiumError, match="Endstufe"):
+        svc.motion("pv", {"velocity": 60})
+    svc.disconnect()
+
+
+def _wait_for(check, timeout=5.0, svc=None):
+    import time
+    end = time.monotonic() + timeout
+    while time.monotonic() < end:
+        if svc:
+            svc.touch()                                      # Oberfläche fragt weiter ab
+        if check():
+            return True
+        time.sleep(0.05)
+    return False
+
+
+def test_profile_position_absolute_and_relative():
+    svc = _enabled_service()
+    assert svc.motion("pp", {"position": 20000, "velocity": 600}) == "Profile Position"
+    assert svc.state()["opmode"]["name"] == "ProfilePosition"
+    assert _wait_for(lambda: (svc.poll_once(), svc.state()["motion"] is None)[1], svc=svc)
+    assert svc.read("_p_act") == 20000 and svc.state()["status"]["target_reached"]
+    svc.motion("pp", {"position": -5000, "velocity": 600, "relative": True})
+    assert _wait_for(lambda: svc.read("_p_act") == 15000, svc=svc)
+    with pytest.raises(LexiumError, match="außerhalb"):
+        svc.motion("pp", {"position": 0, "velocity": 0})      # PPv_target min. 1
+    svc.disconnect()
+
+
+def test_profile_velocity_stop_and_watchdog():
+    import time
+    svc = _enabled_service()
+    svc.motion("pv", {"velocity": 120})
+    assert _wait_for(lambda: svc.read("_v_act") > 100, svc=svc)
+    with pytest.raises(LexiumError, match="laufende Bewegung"):
+        svc.jog(1)
+    svc.stop_motion()
+    assert _wait_for(lambda: abs(svc.read("_v_act")) < 5)
+    svc.motion("pv", {"velocity": -80})
+    svc.touch()
+    time.sleep(2.0)                                          # Oberfläche meldet sich nicht mehr
+    assert svc.state()["motion"] is None
+    assert any("kein Lebenszeichen von der Oberfläche" in e["text"] for e in svc.state()["comm_log"])
+    assert _wait_for(lambda: abs(svc.read("_v_act")) < 5)
+    svc.disconnect()
+
+
+def test_homing_and_position_setting():
+    svc = _enabled_service()
+    assert not svc.state()["status"]["ref_ok"]
+    svc.motion("hm", {"method": 35, "position": 1234})
+    svc.poll_once()
+    assert svc.read("_p_act") == 1234 and svc.state()["status"]["ref_ok"]
+    svc.motion("hm", {"method": 17, "velocity": 50})
+    assert _wait_for(lambda: (svc.poll_once(), svc.state()["motion"] is None)[1], svc=svc)
+    assert svc.read("_p_act") == 0 and svc.state()["status"]["ref_ok"]   # HMp_home = 0
+    with pytest.raises(LexiumError, match="gibt es laut Handbuch nicht"):
+        svc.motion("hm", {"method": 5})
+    svc.disconnect()
+
+
+def test_motion_over_http(server):
+    _req(server + "/api/connect", {"simulate": True}, {"X-Lexium": "1"})
+    _, body = _req(server + "/api/modes")
+    assert len(json.loads(body)["homing_methods"]) == 23
+    with pytest.raises(urllib.error.HTTPError) as exc:
+        _req(server + "/api/motion", {"mode": "pv", "velocity": 10}, {"X-Lexium": "1"})
+    assert exc.value.code == 400 and "gesperrt" in json.loads(exc.value.read())["error"]

@@ -37,6 +37,20 @@ ERR_RESET = 15114
 ERR_NUMBER = 15362
 ERR_FIELDS = {15364: "class", 15366: "time", 15368: "qual", 15370: "cycl", 15372: "etime"}
 FIRMWARE = {258: 91200, 260: 123, 264: 45}
+PV_TARGET = 6938
+PP_P_TARGET = 6940
+PP_V_TARGET = 6942
+PP_OPTION = 6960
+HM_METHOD = 6936
+HM_V = 10248
+HM_P_SETP = 6956
+HM_P_HOME = 10262
+POS_PER_V = 16384 / 60       # usr_p je s bei 1 usr_v (Standardskalierung: 16384 usr_p/U, usr_v = 1/min)
+_HM_NEGATIVE = {1, 11, 12, 13, 14, 17, 27, 28, 29, 30, 33}
+
+
+def _s32(value: int) -> int:
+    return value - (1 << 32) if value & 0x80000000 else value
 
 
 def _defaults() -> dict[int, int]:
@@ -81,6 +95,10 @@ class SimulatedDrive:
         self.memory = _defaults()
         self.opmode = 0
         self.jog_bits = 0
+        self.pp_target: float | None = None
+        self.pp_ack = False
+        self.homing_since: float | None = None
+        self.homed = False
         self.error_log = [
             {"code": 0x1301, "class": 4, "time": 3600, "qual": 0, "cycl": 0, "etime": 0},
             {"code": 0x7903, "class": 3, "time": 5400, "qual": 3, "cycl": 0, "etime": 0},
@@ -135,10 +153,28 @@ class SimulatedDrive:
             return _Response()
 
     # --- Simulation ------------------------------------------------------
+    def _status(self) -> int:
+        word = _STATUS_WORDS[self.state]
+        if self.homed:
+            word |= 0x8000                                # ref_ok
+        if self.state != "operation_enabled":
+            return word
+        standstill = abs(self.velocity) < 1
+        halt = self._last_control & 0x0100
+        reached = {1: self.pp_target is None, 3: abs(self.velocity - self._pv_target()) < 1,
+                   6: self.homing_since is None}.get(self.opmode, standstill)
+        if halt:
+            reached = standstill
+        bit12 = {1: self.pp_ack, 3: standstill, 6: self.homed and self.homing_since is None}.get(self.opmode, False)
+        return word | (0x0400 if reached else 0) | (0x1000 if bit12 else 0) | (0x4000 if standstill else 0)
+
+    def _pv_target(self) -> float:
+        return _s32(self.memory.get(PV_TARGET, 0))
+
     def _value(self, addr: int) -> int:
         t = time.monotonic() - self._t0
         if addr == STATUS:
-            return _STATUS_WORDS[self.state]
+            return self._status()
         if addr == LAST_ERROR:
             return self.last_error
         if addr == CONTROL:
@@ -189,16 +225,59 @@ class SimulatedDrive:
         dt = now - getattr(self, "_last_step", now)
         self._last_step = now
         target = 0.0
-        if self.state == "operation_enabled":
+        if self.state == "operation_enabled" and not self._last_control & 0x0100:   # Bit 8 Halt
             if self.opmode == -1 and self.jog_bits & 3:
                 speed = self.memory.get(JOG_V_FAST if self.jog_bits & 4 else JOG_V_SLOW, 60)
                 target = speed if self.jog_bits & 1 else -speed
-        self.velocity += (target - self.velocity) * min(1.0, dt * 2)
-        self.position += self.velocity * dt
+            elif self.opmode == 3:
+                target = self._pv_target()
+            elif self.opmode == 1 and self.pp_target is not None:
+                dist = self.pp_target - self.position
+                if abs(dist) < 20 and abs(self.velocity) < 3:
+                    self.position, self.velocity, self.pp_target = self.pp_target, 0.0, None
+                    return
+                vmax = self.memory.get(PP_V_TARGET, 60)
+                step = min(vmax, abs(dist) / POS_PER_V * 4)          # Bremsrampe vor dem Ziel
+                self.velocity = math.copysign(step, dist)
+                move = self.velocity * dt * POS_PER_V
+                self.position = self.pp_target if abs(move) >= abs(dist) else self.position + move
+                return
+            elif self.opmode == 6 and self.homing_since is not None:
+                if now - self.homing_since < 1.2:
+                    method = self.memory.get(HM_METHOD, 18)
+                    speed = self.memory.get(HM_V, 60)
+                    target = -speed if method in _HM_NEGATIVE else speed
+                else:                                   # Schalter "gefunden"
+                    self.position = _s32(self.memory.get(HM_P_HOME, 0))
+                    self.velocity, self.homing_since, self.homed = 0.0, None, True
+                    return
+        elif self.state != "operation_enabled":
+            self.pp_target = self.homing_since = None
+        self.velocity += (target - self.velocity) * min(1.0, dt * 4)
+        self.position += self.velocity * dt * POS_PER_V
 
     def _control(self, word: int) -> None:
         rising_reset = word & 0x0080 and not self._last_control & 0x0080
+        rising_start = word & 0x0010 and not self._last_control & 0x0010
         self._last_control = word
+        self.pp_ack = bool(word & 0x0010) and self.pp_ack
+        if self.state == "operation_enabled" and rising_start:
+            self._advance()
+            if self.opmode == 1:                       # neuer Sollwert (Bit 6: relativ)
+                target = _s32(self.memory.get(PP_P_TARGET, 0))
+                if word & 0x0040:
+                    base = self.position if self.memory.get(PP_OPTION, 0) == 2 or self.pp_target is None \
+                        else self.pp_target
+                    target += base
+                self.pp_target, self.pp_ack = float(target), True
+            elif self.opmode == 6:
+                if self.memory.get(HM_METHOD, 18) == 35:   # Maßsetzen ohne Bewegung
+                    self.position = _s32(self.memory.get(HM_P_SETP, 0))
+                    self.homed = True
+                else:
+                    self.homed, self.homing_since = False, time.monotonic()
+        if self.opmode == 6 and self.homing_since is not None and not word & 0x0010:
+            self.homing_since = None                   # Bit 4 weg → Homing abgebrochen
         if self.state == "fault":
             if rising_reset:
                 self.state = "switch_on_disabled"

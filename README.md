@@ -2,18 +2,26 @@
 
 Kommunikations- und Diagnosetool für Schneider Electric **Lexium 32** Servoantriebe über **USB-C (Modbus RTU)** oder **Netzwerk (Modbus TCP)**.
 
+> **Für Entwickler:** Aufbau des Codes, Abläufe, Sicherheitskonzept und Anleitungen für Änderungen stehen in [docs/ENTWICKLUNG.md](docs/ENTWICKLUNG.md).
+
 ## Browser-Oberfläche
 
 ```bash
 .venv/bin/lexium32u web
 ```
 
-Öffnet `http://127.0.0.1:8032/` im Browser. Aufbau angelehnt an Lexium CT, Farben und Schriften im hellen Schneider-Electric-Design:
+Öffnet `http://127.0.0.1:8032/` im Browser. Aufbau angelehnt an Lexium CT, Farben und Schriften im Schneider-Electric-Design – hell oder dunkel, umschaltbar oben rechts (die Wahl wird gespeichert):
 
 - **Werkzeugleiste:** Parameterdatei öffnen/speichern (JSON), Verbinden/Trennen (USB, Netzwerk, Simulator), Ansichten, EEPROM speichern
 - **Übersicht:** Betriebszustand, letzter Fehler im Klartext, Istwerte mit Verlauf, Inbetriebnahme Schritt für Schritt
 - **Parameter:** rund 725 Parameter aus dem Handbuch in Gruppen, Suche, Gruppe/alle laden, Änderungen gelb markiert, Bereichsprüfung, Gruppe/alle senden, CSV-Export
-- **Betriebsarten:** Jog (Tippbetrieb) mit Halte-Tasten; stoppt beim Loslassen und automatisch nach 0,4 s ohne Lebenszeichen
+- **Betriebsarten:**
+  - Jog (Tippbetrieb) mit Halte-Tasten; stoppt beim Loslassen und automatisch nach 0,4 s ohne Lebenszeichen
+  - Profile Position: Zielposition absolut oder relativ, Geschwindigkeit
+  - Profile Velocity: Drehzahl vorgeben, „Bewegung stoppen“ bremst auf 0
+  - Homing: alle 23 Methoden aus dem Handbuch, Methode 35 = Maß setzen ohne Bewegung
+  - Wächter: Fragt die Oberfläche 1,5 s lang nicht mehr ab (Fenster geschlossen, Absturz), hält der Antrieb an
+  - Start über Bits 4–6 im Steuerwort nach CiA 402 (DriveCom); das Benutzerhandbuch nennt sie nur „betriebsartspezifisch“. Bisher nur im Simulator getestet. Profile Torque ist bewusst nicht eingebaut.
 - **Aufzeichnung, Ein-/Ausgänge, Geräteinfo, Fehlerspeicher, Objekt-Monitor**
 - **Steuerleiste unten:** exklusiver Zugriff, Betriebszustand, Enable, STOP (Quick Stop), Statusinfos, Kommunikationsfehler
 

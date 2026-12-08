@@ -98,7 +98,9 @@ class Parameter:
             raise ValueError(f"{self.name}: Rohwert {raw} außerhalb {lo}..{hi}")
         if self.min is not None and value < self.min - 1e-9 or \
                 self.max is not None and value > self.max + 1e-9:
-            raise ValueError(f"{self.name}: Wert {value:g} außerhalb {self.min:g} … {self.max:g}")
+            lo_txt = "…" if self.min is None else f"{self.min:g}"
+            hi_txt = "…" if self.max is None else f"{self.max:g}"
+            raise ValueError(f"{self.name}: Wert {value:g} außerhalb {lo_txt} … {hi_txt}")
         count = self.wire_count(wide)
         raw &= (1 << (16 * count)) - 1
         words = [(raw >> (16 * i)) & 0xFFFF for i in reversed(range(count))]
